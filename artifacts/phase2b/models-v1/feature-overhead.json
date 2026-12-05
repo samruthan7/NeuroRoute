@@ -1,0 +1,128 @@
+{
+  "batch_run_wall_ms": [
+    6064.07950000721,
+    4243.11520000629,
+    4043.92329999246,
+    4861.92740000843,
+    4038.40040000796,
+    4093.65769999567,
+    4085.93760000076,
+    4136.19900000049,
+    4176.90320000111,
+    4125.5525000015,
+    3991.61090000416,
+    4087.17149999575,
+    4083.71629999601,
+    5984.27419998916,
+    4129.44999999308
+  ],
+  "lexical_extract_median_ms": 0.06330000178422779,
+  "lexical_extract_p90_ms": 0.12840000272262841,
+  "lexical_measurements": 2400,
+  "pairs": [
+    {
+      "baseline_plus_embed_delta_ms": 8645.51810000557,
+      "baseline_qwen_load_ns": 7032400,
+      "baseline_qwen_resident_before": [
+        "qwen2.5:1.5b"
+      ],
+      "baseline_qwen_wall_ms": 1739.07939999481,
+      "embed_resident_after": [],
+      "embed_resident_before": [
+        "qwen2.5:1.5b"
+      ],
+      "embedding_collector_ms": 9042.91540000122,
+      "embedding_provider_load_ms": 3984.9197,
+      "embedding_run_wall_ms": 5626.42709999636,
+      "eviction_observed": true,
+      "post_embedding_qwen_load_ns": 3050727500,
+      "post_embedding_qwen_resident_before": [],
+      "post_embedding_qwen_wall_ms": 4758.17040000402,
+      "route": "qwen-fast",
+      "status": {
+        "embedding-after": "completed",
+        "embedding-baseline": "completed",
+        "embedding-single": "completed"
+      },
+      "task_id": "polynomial-value-01"
+    },
+    {
+      "baseline_plus_embed_delta_ms": 9345.73530001217,
+      "baseline_qwen_load_ns": 9570400,
+      "baseline_qwen_resident_before": [
+        "qwen2.5:1.5b"
+      ],
+      "baseline_qwen_wall_ms": 1910.57459999865,
+      "embed_resident_after": [],
+      "embed_resident_before": [
+        "qwen2.5:1.5b"
+      ],
+      "embedding_collector_ms": 9263.625599996885,
+      "embedding_provider_load_ms": 3970.4452,
+      "embedding_run_wall_ms": 5659.75260001142,
+      "eviction_observed": true,
+      "post_embedding_qwen_load_ns": 3877443600,
+      "post_embedding_qwen_resident_before": [],
+      "post_embedding_qwen_wall_ms": 5596.5572999994,
+      "route": "qwen-fast",
+      "status": {
+        "embedding-after": "completed",
+        "embedding-baseline": "completed",
+        "embedding-single": "completed"
+      },
+      "task_id": "grant-eligibility-05"
+    },
+    {
+      "baseline_plus_embed_delta_ms": 12650.52379999543,
+      "baseline_qwen_load_ns": 8936100,
+      "baseline_qwen_resident_before": [
+        "qwen2.5:7b"
+      ],
+      "baseline_qwen_wall_ms": 1727.22440000507,
+      "embed_resident_after": [],
+      "embed_resident_before": [
+        "qwen2.5:7b"
+      ],
+      "embedding_collector_ms": 9143.595200002892,
+      "embedding_provider_load_ms": 3832.5898,
+      "embedding_run_wall_ms": 5423.26609999873,
+      "eviction_observed": true,
+      "post_embedding_qwen_load_ns": 7050447500,
+      "post_embedding_qwen_resident_before": [],
+      "post_embedding_qwen_wall_ms": 8954.48210000177,
+      "route": "qwen-strong",
+      "status": {
+        "embedding-after": "completed",
+        "embedding-baseline": "completed",
+        "embedding-single": "completed"
+      },
+      "task_id": "polynomial-value-01"
+    },
+    {
+      "baseline_plus_embed_delta_ms": 12043.387400015501,
+      "baseline_qwen_load_ns": 7538900,
+      "baseline_qwen_resident_before": [
+        "qwen2.5:7b"
+      ],
+      "baseline_qwen_wall_ms": 3256.95159999304,
+      "embed_resident_after": [],
+      "embed_resident_before": [
+        "qwen2.5:7b"
+      ],
+      "embedding_collector_ms": 8474.526200006949,
+      "embedding_provider_load_ms": 4023.8048,
+      "embedding_run_wall_ms": 5398.03120000579,
+      "eviction_observed": true,
+      "post_embedding_qwen_load_ns": 7815214200,
+      "post_embedding_qwen_resident_before": [],
+      "post_embedding_qwen_wall_ms": 9902.30780000275,
+      "route": "qwen-strong",
+      "status": {
+        "embedding-after": "completed",
+        "embedding-baseline": "completed",
+        "embedding-single": "completed"
+      },
+      "task_id": "grant-eligibility-05"
+    }
+  ]
+}

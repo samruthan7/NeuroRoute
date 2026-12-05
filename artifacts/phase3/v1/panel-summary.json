@@ -1,0 +1,121 @@
+[
+  {
+    "case": "arithmetic",
+    "status": "completed",
+    "correct": true,
+    "total_ms": 354.30529998848215,
+    "trace": "local-panel-rerun.jsonl",
+    "classification": "correct_success"
+  },
+  {
+    "case": "fraction",
+    "status": "completed",
+    "correct": true,
+    "total_ms": 329.03779999469407,
+    "trace": "local-panel-rerun.jsonl",
+    "classification": "correct_success"
+  },
+  {
+    "case": "algebra",
+    "status": "completed",
+    "correct": true,
+    "total_ms": 392.61539999279194,
+    "trace": "local-panel-rerun.jsonl",
+    "classification": "correct_success"
+  },
+  {
+    "case": "negative",
+    "status": "completed",
+    "correct": true,
+    "total_ms": 384.4212999974843,
+    "trace": "local-panel-rerun.jsonl",
+    "classification": "correct_success"
+  },
+  {
+    "case": "power",
+    "status": "completed",
+    "correct": true,
+    "total_ms": 369.89509998238645,
+    "trace": "local-panel-rerun.jsonl",
+    "classification": "correct_success"
+  },
+  {
+    "case": "unsafe-input",
+    "status": "failed",
+    "correct": null,
+    "total_ms": 355.6766000110656,
+    "trace": "local-panel-rerun.jsonl",
+    "classification": "expected_validation_failure"
+  },
+  {
+    "case": "parallel-arithmetic",
+    "status": "completed",
+    "correct": true,
+    "total_ms": 389.7276000061538,
+    "trace": "local-panel-rerun.jsonl",
+    "classification": "correct_success"
+  },
+  {
+    "case": "parallel-algebra",
+    "status": "completed",
+    "correct": true,
+    "total_ms": 397.8540999814868,
+    "trace": "local-panel-rerun.jsonl",
+    "classification": "correct_success"
+  },
+  {
+    "case": "short-attempt-budget",
+    "status": "rejected",
+    "reason": "attempt_budget",
+    "trace": "local-panel-rerun.jsonl",
+    "classification": "expected_budget_rejection"
+  },
+  {
+    "case": "deadline",
+    "status": "timed_out",
+    "correct": null,
+    "total_ms": 101.58129999763332,
+    "trace": "local-panel-rerun.jsonl",
+    "classification": "expected_timeout"
+  },
+  {
+    "case": "language-capital",
+    "status": "completed",
+    "correct": true,
+    "total_ms": 4938.271600025473,
+    "trace": "local-panel-rerun.jsonl",
+    "classification": "correct_success"
+  },
+  {
+    "case": "language-reasoning",
+    "status": "completed",
+    "correct": true,
+    "total_ms": 177.0801999955438,
+    "trace": "local-panel-rerun.jsonl",
+    "classification": "correct_success"
+  },
+  {
+    "case": "assisted",
+    "status": "completed",
+    "correct": true,
+    "total_ms": 1045.835700002499,
+    "trace": "local-panel-rerun.jsonl",
+    "classification": "correct_success"
+  },
+  {
+    "case": "limited-language",
+    "status": "completed",
+    "correct": true,
+    "total_ms": 186.3588999840431,
+    "trace": "local-panel-rerun.jsonl",
+    "classification": "correct_success"
+  },
+  {
+    "case": "evidence",
+    "correct": true,
+    "status": "completed",
+    "graph_wall_ms": 23550.992600008612,
+    "trace": "live-evidence.json",
+    "classification": "correct_success"
+  }
+]

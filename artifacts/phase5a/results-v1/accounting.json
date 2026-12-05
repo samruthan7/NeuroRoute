@@ -1,0 +1,30 @@
+{
+  "ablations.sqlite": {
+    "expected": 85,
+    "infrastructure": {
+      "submission_request": 85
+    },
+    "journal_sha256": "66fc368faae6fa0e88e66dc7eb5df89e9b30d07f10b107ec08404c712311e167",
+    "pre_dispatch_errors": {
+      "graph_route_infeasible": 58
+    },
+    "statuses": {
+      "abstained": 22,
+      "completed": 4,
+      "pre_dispatch_rejection": 58,
+      "timed_out": 1
+    }
+  },
+  "outcomes.sqlite": {
+    "expected": 150,
+    "infrastructure": {
+      "submission_request": 150
+    },
+    "journal_sha256": "c1241b59926c942ce1993809190e4047c247b9243c13feaf4e6bfe3a12ae4056",
+    "pre_dispatch_errors": {},
+    "statuses": {
+      "abstained": 50,
+      "completed": 100
+    }
+  }
+}

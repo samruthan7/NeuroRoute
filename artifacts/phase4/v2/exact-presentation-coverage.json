@@ -1,0 +1,2967 @@
+{
+  "by_category": {
+    "algebra": {
+      "accepted": 0,
+      "answers": 40,
+      "correct_rejected": 3
+    },
+    "arithmetic": {
+      "accepted": 9,
+      "answers": 20,
+      "correct_rejected": 0
+    },
+    "classification": {
+      "accepted": 0,
+      "answers": 20,
+      "correct_rejected": 17
+    },
+    "evidence_grounded": {
+      "accepted": 0,
+      "answers": 40,
+      "correct_rejected": 23
+    },
+    "factual": {
+      "accepted": 0,
+      "answers": 19,
+      "correct_rejected": 8
+    },
+    "instruction_following": {
+      "accepted": 0,
+      "answers": 10,
+      "correct_rejected": 0
+    },
+    "logic": {
+      "accepted": 0,
+      "answers": 30,
+      "correct_rejected": 16
+    },
+    "multi_step": {
+      "accepted": 0,
+      "answers": 30,
+      "correct_rejected": 0
+    },
+    "structured": {
+      "accepted": 0,
+      "answers": 29,
+      "correct_rejected": 3
+    }
+  },
+  "changes": [],
+  "grouped_reliability": {
+    "calibration": "raw_grouped_oof_diagnostics_only",
+    "deterministic_policy": {
+      "accepted": 9,
+      "accepted_answer_accuracy": 1.0,
+      "correct_abstentions": 159,
+      "correct_accepted": 9,
+      "coverage": 0.037815126050420166,
+      "false_accepts": 0,
+      "incorrect_abstentions": 70
+    },
+    "folds": [
+      {
+        "training_families": 20,
+        "validation_families": 4,
+        "validation_rows": 40
+      },
+      {
+        "training_families": 19,
+        "validation_families": 5,
+        "validation_rows": 49
+      },
+      {
+        "training_families": 19,
+        "validation_families": 5,
+        "validation_rows": 49
+      },
+      {
+        "training_families": 19,
+        "validation_families": 5,
+        "validation_rows": 50
+      },
+      {
+        "training_families": 19,
+        "validation_families": 5,
+        "validation_rows": 50
+      }
+    ],
+    "learned_estimator_promoted": false,
+    "model_parameters": {
+      "gradient_boosting": {
+        "ccp_alpha": 0.0,
+        "criterion": "friedman_mse",
+        "init": null,
+        "learning_rate": 0.1,
+        "loss": "log_loss",
+        "max_depth": 2,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 10,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 40,
+        "n_iter_no_change": null,
+        "random_state": 42,
+        "subsample": 1.0,
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "logistic_regression": {
+        "C": 0.25,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": null,
+        "max_iter": 500,
+        "multi_class": "deprecated",
+        "n_jobs": null,
+        "penalty": "l2",
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "random_forest": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 3,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 10,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 64,
+        "n_jobs": null,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "probability_challengers": {
+      "empirical": {
+        "by_category": {
+          "algebra": {
+            "accuracy": 0.925,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.14384610283228366,
+            "confusion_matrix": [
+              [
+                37,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.47465358851592426,
+            "pr_auc_average_precision": 0.08333333333333334,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.36486486486486486,
+            "support": 40
+          },
+          "arithmetic": {
+            "accuracy": 0.55,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.2519668732030444,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                9,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.696836701065253,
+            "pr_auc_average_precision": 0.9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.9545454545454545,
+            "support": 20
+          },
+          "classification": {
+            "accuracy": 0.15,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.3901832935602765,
+            "confusion_matrix": [
+              [
+                3,
+                0
+              ],
+              [
+                17,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.9852904619483756,
+            "pr_auc_average_precision": 0.9382352941176471,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.7941176470588236,
+            "support": 20
+          },
+          "evidence_grounded": {
+            "accuracy": 0.425,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.3149666145415183,
+            "confusion_matrix": [
+              [
+                17,
+                0
+              ],
+              [
+                23,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.8323475047482652,
+            "pr_auc_average_precision": 0.5532608695652174,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.4744245524296675,
+            "support": 40
+          },
+          "factual": {
+            "accuracy": 0.5789473684210527,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.2642511628866406,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.7272465755358993,
+            "pr_auc_average_precision": 0.3657894736842105,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.26136363636363635,
+            "support": 19
+          },
+          "instruction_following": {
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "brier_score": 0.119539384336804,
+            "confusion_matrix": [
+              [
+                10,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": null,
+            "log_loss": 0.4242576074575316,
+            "pr_auc_average_precision": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": null,
+            "support": 10
+          },
+          "logic": {
+            "accuracy": 0.4666666666666667,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.2878846300812755,
+            "confusion_matrix": [
+              [
+                14,
+                0
+              ],
+              [
+                16,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.7735570252535737,
+            "pr_auc_average_precision": 0.5447916666666667,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.5223214285714286,
+            "support": 30
+          },
+          "multi_step": {
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "brier_score": 0.12096770800804113,
+            "confusion_matrix": [
+              [
+                30,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": null,
+            "log_loss": 0.42737219257037135,
+            "pr_auc_average_precision": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": null,
+            "support": 30
+          },
+          "structured": {
+            "accuracy": 0.896551724137931,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.14637658643738458,
+            "confusion_matrix": [
+              [
+                26,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.4784554038918208,
+            "pr_auc_average_precision": 0.08650937689050213,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.2564102564102564,
+            "support": 29
+          }
+        },
+        "calibration_bins": [
+          {
+            "count": 238,
+            "mean_estimate": 0.33158752432845046,
+            "observed_correct": 0.3319327731092437
+          }
+        ],
+        "overall": {
+          "accuracy": 0.6680672268907563,
+          "balanced_accuracy": 0.5,
+          "brier_score": 0.22656373578906033,
+          "confusion_matrix": [
+            [
+              159,
+              0
+            ],
+            [
+              79,
+              0
+            ]
+          ],
+          "f1": 0.0,
+          "false_acceptance_rate": 0.0,
+          "false_rejection_rate": 1.0,
+          "log_loss": 0.6465795430595743,
+          "pr_auc_average_precision": 0.28647626139063215,
+          "precision": 0.0,
+          "recall": 0.0,
+          "roc_auc": 0.39220603455138925,
+          "support": 238
+        },
+        "risk_coverage": [
+          {
+            "accepted": 50,
+            "coverage": 0.21008403361344538,
+            "false_acceptances": 38,
+            "selective_risk": 0.76,
+            "threshold": 0.35638297872340424
+          },
+          {
+            "accepted": 100,
+            "coverage": 0.42016806722689076,
+            "false_acceptances": 74,
+            "selective_risk": 0.74,
+            "threshold": 0.34574468085106386
+          },
+          {
+            "accepted": 140,
+            "coverage": 0.5882352941176471,
+            "false_acceptances": 103,
+            "selective_risk": 0.7357142857142858,
+            "threshold": 0.3434343434343434
+          },
+          {
+            "accepted": 189,
+            "coverage": 0.7941176470588235,
+            "false_acceptances": 134,
+            "selective_risk": 0.708994708994709,
+            "threshold": 0.32275132275132273
+          },
+          {
+            "accepted": 238,
+            "coverage": 1.0,
+            "false_acceptances": 159,
+            "selective_risk": 0.6680672268907563,
+            "threshold": 0.291005291005291
+          }
+        ]
+      },
+      "gradient_boosting": {
+        "by_category": {
+          "algebra": {
+            "accuracy": 0.75,
+            "balanced_accuracy": 0.40540540540540543,
+            "brier_score": 0.17635669613967614,
+            "confusion_matrix": [
+              [
+                30,
+                7
+              ],
+              [
+                3,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.1891891891891892,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.515812944695857,
+            "pr_auc_average_precision": 0.10264550264550265,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.4549549549549549,
+            "support": 40
+          },
+          "arithmetic": {
+            "accuracy": 0.55,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.3236617076248912,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                9,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.9029552851303085,
+            "pr_auc_average_precision": 0.9291666666666667,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.9090909090909091,
+            "support": 20
+          },
+          "classification": {
+            "accuracy": 0.15,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.34217555458414245,
+            "confusion_matrix": [
+              [
+                3,
+                0
+              ],
+              [
+                17,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.8824953625656127,
+            "pr_auc_average_precision": 0.7516042780748663,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.1568627450980392,
+            "support": 20
+          },
+          "evidence_grounded": {
+            "accuracy": 0.65,
+            "balanced_accuracy": 0.6649616368286444,
+            "brier_score": 0.21194142496014456,
+            "confusion_matrix": [
+              [
+                13,
+                4
+              ],
+              [
+                10,
+                13
+              ]
+            ],
+            "f1": 0.65,
+            "false_acceptance_rate": 0.23529411764705882,
+            "false_rejection_rate": 0.43478260869565216,
+            "log_loss": 0.607428523263429,
+            "pr_auc_average_precision": 0.7504328020642681,
+            "precision": 0.7647058823529411,
+            "recall": 0.5652173913043478,
+            "roc_auc": 0.7749360613810742,
+            "support": 40
+          },
+          "factual": {
+            "accuracy": 0.7894736842105263,
+            "balanced_accuracy": 0.75,
+            "brier_score": 0.15850307516658071,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                4,
+                4
+              ]
+            ],
+            "f1": 0.6666666666666666,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 0.5,
+            "log_loss": 0.46363891360870835,
+            "pr_auc_average_precision": 0.9184409340659341,
+            "precision": 1.0,
+            "recall": 0.5,
+            "roc_auc": 0.9261363636363636,
+            "support": 19
+          },
+          "instruction_following": {
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "brier_score": 0.006534069466181911,
+            "confusion_matrix": [
+              [
+                10,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": null,
+            "log_loss": 0.08416554616833273,
+            "pr_auc_average_precision": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": null,
+            "support": 10
+          },
+          "logic": {
+            "accuracy": 0.4666666666666667,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.3094484868188719,
+            "confusion_matrix": [
+              [
+                14,
+                0
+              ],
+              [
+                16,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.873822744217737,
+            "pr_auc_average_precision": 0.5425857843137255,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.4955357142857143,
+            "support": 30
+          },
+          "multi_step": {
+            "accuracy": 0.8666666666666667,
+            "balanced_accuracy": 0.8666666666666667,
+            "brier_score": 0.09066874513177876,
+            "confusion_matrix": [
+              [
+                26,
+                4
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.13333333333333333,
+            "false_rejection_rate": null,
+            "log_loss": 0.3225154531168693,
+            "pr_auc_average_precision": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": null,
+            "support": 30
+          },
+          "structured": {
+            "accuracy": 0.896551724137931,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.11837103181005307,
+            "confusion_matrix": [
+              [
+                26,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.3989380725578045,
+            "pr_auc_average_precision": 0.367816091954023,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.6666666666666666,
+            "support": 29
+          }
+        },
+        "calibration_bins": [
+          {
+            "count": 112,
+            "mean_estimate": 0.1076918446067079,
+            "observed_correct": 0.16964285714285715
+          },
+          {
+            "count": 27,
+            "mean_estimate": 0.29991614386514,
+            "observed_correct": 0.4444444444444444
+          },
+          {
+            "count": 84,
+            "mean_estimate": 0.4788654503024145,
+            "observed_correct": 0.5
+          },
+          {
+            "count": 15,
+            "mean_estimate": 0.7243102343188873,
+            "observed_correct": 0.4
+          }
+        ],
+        "overall": {
+          "accuracy": 0.6764705882352942,
+          "balanced_accuracy": 0.5604251253881061,
+          "brier_score": 0.19899935332777904,
+          "confusion_matrix": [
+            [
+              144,
+              15
+            ],
+            [
+              62,
+              17
+            ]
+          ],
+          "f1": 0.3063063063063063,
+          "false_acceptance_rate": 0.09433962264150944,
+          "false_rejection_rate": 0.7848101265822784,
+          "log_loss": 0.5787765399863578,
+          "pr_auc_average_precision": 0.5013181216141476,
+          "precision": 0.53125,
+          "recall": 0.21518987341772153,
+          "roc_auc": 0.7159063768808216,
+          "support": 238
+        },
+        "risk_coverage": [
+          {
+            "accepted": 1,
+            "coverage": 0.004201680672268907,
+            "false_acceptances": 0,
+            "selective_risk": 0.0,
+            "threshold": 0.7881279262916727
+          },
+          {
+            "accepted": 3,
+            "coverage": 0.012605042016806723,
+            "false_acceptances": 1,
+            "selective_risk": 0.3333333333333333,
+            "threshold": 0.783482967573064
+          },
+          {
+            "accepted": 5,
+            "coverage": 0.02100840336134454,
+            "false_acceptances": 2,
+            "selective_risk": 0.4,
+            "threshold": 0.7647443498488576
+          },
+          {
+            "accepted": 9,
+            "coverage": 0.037815126050420166,
+            "false_acceptances": 5,
+            "selective_risk": 0.5555555555555556,
+            "threshold": 0.7623424138371282
+          },
+          {
+            "accepted": 10,
+            "coverage": 0.04201680672268908,
+            "false_acceptances": 6,
+            "selective_risk": 0.6,
+            "threshold": 0.6974196446313983
+          },
+          {
+            "accepted": 13,
+            "coverage": 0.0546218487394958,
+            "false_acceptances": 9,
+            "selective_risk": 0.6923076923076923,
+            "threshold": 0.6714002933236682
+          },
+          {
+            "accepted": 15,
+            "coverage": 0.06302521008403361,
+            "false_acceptances": 9,
+            "selective_risk": 0.6,
+            "threshold": 0.6095403868484387
+          },
+          {
+            "accepted": 19,
+            "coverage": 0.07983193277310924,
+            "false_acceptances": 9,
+            "selective_risk": 0.47368421052631576,
+            "threshold": 0.5821804392717648
+          },
+          {
+            "accepted": 20,
+            "coverage": 0.08403361344537816,
+            "false_acceptances": 9,
+            "selective_risk": 0.45,
+            "threshold": 0.5770248039879236
+          },
+          {
+            "accepted": 25,
+            "coverage": 0.10504201680672269,
+            "false_acceptances": 14,
+            "selective_risk": 0.56,
+            "threshold": 0.5304120065445362
+          },
+          {
+            "accepted": 26,
+            "coverage": 0.1092436974789916,
+            "false_acceptances": 15,
+            "selective_risk": 0.5769230769230769,
+            "threshold": 0.5274776917705005
+          },
+          {
+            "accepted": 32,
+            "coverage": 0.13445378151260504,
+            "false_acceptances": 15,
+            "selective_risk": 0.46875,
+            "threshold": 0.5219143755634461
+          },
+          {
+            "accepted": 33,
+            "coverage": 0.13865546218487396,
+            "false_acceptances": 16,
+            "selective_risk": 0.48484848484848486,
+            "threshold": 0.49737662432074153
+          },
+          {
+            "accepted": 45,
+            "coverage": 0.18907563025210083,
+            "false_acceptances": 21,
+            "selective_risk": 0.4666666666666667,
+            "threshold": 0.49253507862785334
+          },
+          {
+            "accepted": 48,
+            "coverage": 0.20168067226890757,
+            "false_acceptances": 24,
+            "selective_risk": 0.5,
+            "threshold": 0.4774649307170833
+          },
+          {
+            "accepted": 49,
+            "coverage": 0.20588235294117646,
+            "false_acceptances": 24,
+            "selective_risk": 0.4897959183673469,
+            "threshold": 0.47683386660360855
+          },
+          {
+            "accepted": 52,
+            "coverage": 0.2184873949579832,
+            "false_acceptances": 26,
+            "selective_risk": 0.5,
+            "threshold": 0.47226948102953387
+          },
+          {
+            "accepted": 61,
+            "coverage": 0.25630252100840334,
+            "false_acceptances": 29,
+            "selective_risk": 0.47540983606557374,
+            "threshold": 0.4700640934194072
+          },
+          {
+            "accepted": 72,
+            "coverage": 0.3025210084033613,
+            "false_acceptances": 35,
+            "selective_risk": 0.4861111111111111,
+            "threshold": 0.46848288183974296
+          },
+          {
+            "accepted": 73,
+            "coverage": 0.3067226890756303,
+            "false_acceptances": 36,
+            "selective_risk": 0.4931506849315068,
+            "threshold": 0.46509110742759924
+          },
+          {
+            "accepted": 74,
+            "coverage": 0.31092436974789917,
+            "false_acceptances": 37,
+            "selective_risk": 0.5,
+            "threshold": 0.4602839980478706
+          },
+          {
+            "accepted": 78,
+            "coverage": 0.3277310924369748,
+            "false_acceptances": 39,
+            "selective_risk": 0.5,
+            "threshold": 0.4600284648638108
+          },
+          {
+            "accepted": 79,
+            "coverage": 0.3319327731092437,
+            "false_acceptances": 39,
+            "selective_risk": 0.4936708860759494,
+            "threshold": 0.4453956555625565
+          },
+          {
+            "accepted": 88,
+            "coverage": 0.3697478991596639,
+            "false_acceptances": 44,
+            "selective_risk": 0.5,
+            "threshold": 0.4366680008475187
+          },
+          {
+            "accepted": 98,
+            "coverage": 0.4117647058823529,
+            "false_acceptances": 51,
+            "selective_risk": 0.5204081632653061,
+            "threshold": 0.431955061324304
+          },
+          {
+            "accepted": 99,
+            "coverage": 0.41596638655462187,
+            "false_acceptances": 51,
+            "selective_risk": 0.5151515151515151,
+            "threshold": 0.4297568343797161
+          },
+          {
+            "accepted": 100,
+            "coverage": 0.42016806722689076,
+            "false_acceptances": 51,
+            "selective_risk": 0.51,
+            "threshold": 0.39491681386063615
+          },
+          {
+            "accepted": 101,
+            "coverage": 0.42436974789915966,
+            "false_acceptances": 51,
+            "selective_risk": 0.504950495049505,
+            "threshold": 0.3848491724125751
+          },
+          {
+            "accepted": 105,
+            "coverage": 0.4411764705882353,
+            "false_acceptances": 51,
+            "selective_risk": 0.4857142857142857,
+            "threshold": 0.37232490417790737
+          },
+          {
+            "accepted": 110,
+            "coverage": 0.46218487394957986,
+            "false_acceptances": 51,
+            "selective_risk": 0.4636363636363636,
+            "threshold": 0.3450604546670027
+          },
+          {
+            "accepted": 121,
+            "coverage": 0.5084033613445378,
+            "false_acceptances": 62,
+            "selective_risk": 0.512396694214876,
+            "threshold": 0.26877650028462835
+          },
+          {
+            "accepted": 125,
+            "coverage": 0.5252100840336135,
+            "false_acceptances": 66,
+            "selective_risk": 0.528,
+            "threshold": 0.23440467293497347
+          },
+          {
+            "accepted": 126,
+            "coverage": 0.5294117647058824,
+            "false_acceptances": 66,
+            "selective_risk": 0.5238095238095238,
+            "threshold": 0.20920781316811995
+          },
+          {
+            "accepted": 129,
+            "coverage": 0.542016806722689,
+            "false_acceptances": 66,
+            "selective_risk": 0.5116279069767442,
+            "threshold": 0.18630771870542998
+          },
+          {
+            "accepted": 142,
+            "coverage": 0.5966386554621849,
+            "false_acceptances": 79,
+            "selective_risk": 0.5563380281690141,
+            "threshold": 0.17686771278701813
+          },
+          {
+            "accepted": 146,
+            "coverage": 0.6134453781512605,
+            "false_acceptances": 79,
+            "selective_risk": 0.541095890410959,
+            "threshold": 0.1766189740251896
+          },
+          {
+            "accepted": 147,
+            "coverage": 0.6176470588235294,
+            "false_acceptances": 79,
+            "selective_risk": 0.5374149659863946,
+            "threshold": 0.15570420859136258
+          },
+          {
+            "accepted": 151,
+            "coverage": 0.634453781512605,
+            "false_acceptances": 83,
+            "selective_risk": 0.5496688741721855,
+            "threshold": 0.15435601587973918
+          },
+          {
+            "accepted": 158,
+            "coverage": 0.6638655462184874,
+            "false_acceptances": 90,
+            "selective_risk": 0.569620253164557,
+            "threshold": 0.1449818434160676
+          },
+          {
+            "accepted": 162,
+            "coverage": 0.680672268907563,
+            "false_acceptances": 94,
+            "selective_risk": 0.5802469135802469,
+            "threshold": 0.12856138657635832
+          },
+          {
+            "accepted": 164,
+            "coverage": 0.6890756302521008,
+            "false_acceptances": 96,
+            "selective_risk": 0.5853658536585366,
+            "threshold": 0.11705119088338417
+          },
+          {
+            "accepted": 184,
+            "coverage": 0.773109243697479,
+            "false_acceptances": 109,
+            "selective_risk": 0.592391304347826,
+            "threshold": 0.11480991616789502
+          },
+          {
+            "accepted": 185,
+            "coverage": 0.7773109243697479,
+            "false_acceptances": 109,
+            "selective_risk": 0.5891891891891892,
+            "threshold": 0.10729962998914377
+          },
+          {
+            "accepted": 190,
+            "coverage": 0.7983193277310925,
+            "false_acceptances": 113,
+            "selective_risk": 0.5947368421052631,
+            "threshold": 0.10444890136700406
+          },
+          {
+            "accepted": 194,
+            "coverage": 0.8151260504201681,
+            "false_acceptances": 117,
+            "selective_risk": 0.6030927835051546,
+            "threshold": 0.10382166024924047
+          },
+          {
+            "accepted": 195,
+            "coverage": 0.819327731092437,
+            "false_acceptances": 118,
+            "selective_risk": 0.6051282051282051,
+            "threshold": 0.09977042433417324
+          },
+          {
+            "accepted": 196,
+            "coverage": 0.8235294117647058,
+            "false_acceptances": 119,
+            "selective_risk": 0.6071428571428571,
+            "threshold": 0.09344368657628192
+          },
+          {
+            "accepted": 204,
+            "coverage": 0.8571428571428571,
+            "false_acceptances": 127,
+            "selective_risk": 0.6225490196078431,
+            "threshold": 0.08517675716192942
+          },
+          {
+            "accepted": 210,
+            "coverage": 0.8823529411764706,
+            "false_acceptances": 133,
+            "selective_risk": 0.6333333333333333,
+            "threshold": 0.07624341920285008
+          },
+          {
+            "accepted": 211,
+            "coverage": 0.8865546218487395,
+            "false_acceptances": 134,
+            "selective_risk": 0.6350710900473934,
+            "threshold": 0.059287480273006565
+          },
+          {
+            "accepted": 213,
+            "coverage": 0.8949579831932774,
+            "false_acceptances": 135,
+            "selective_risk": 0.6338028169014085,
+            "threshold": 0.0585691321997647
+          },
+          {
+            "accepted": 217,
+            "coverage": 0.9117647058823529,
+            "false_acceptances": 139,
+            "selective_risk": 0.6405529953917051,
+            "threshold": 0.05657058624430552
+          },
+          {
+            "accepted": 218,
+            "coverage": 0.9159663865546218,
+            "false_acceptances": 140,
+            "selective_risk": 0.6422018348623854,
+            "threshold": 0.054699298785403215
+          },
+          {
+            "accepted": 219,
+            "coverage": 0.9201680672268907,
+            "false_acceptances": 140,
+            "selective_risk": 0.639269406392694,
+            "threshold": 0.05229780639046981
+          },
+          {
+            "accepted": 221,
+            "coverage": 0.9285714285714286,
+            "false_acceptances": 142,
+            "selective_risk": 0.6425339366515838,
+            "threshold": 0.04869671569236695
+          },
+          {
+            "accepted": 222,
+            "coverage": 0.9327731092436975,
+            "false_acceptances": 143,
+            "selective_risk": 0.6441441441441441,
+            "threshold": 0.0479014981427
+          },
+          {
+            "accepted": 227,
+            "coverage": 0.9537815126050421,
+            "false_acceptances": 148,
+            "selective_risk": 0.6519823788546255,
+            "threshold": 0.046249079812868986
+          },
+          {
+            "accepted": 228,
+            "coverage": 0.957983193277311,
+            "false_acceptances": 149,
+            "selective_risk": 0.6535087719298246,
+            "threshold": 0.04438408144006484
+          },
+          {
+            "accepted": 231,
+            "coverage": 0.9705882352941176,
+            "false_acceptances": 152,
+            "selective_risk": 0.658008658008658,
+            "threshold": 0.04375645096417557
+          },
+          {
+            "accepted": 235,
+            "coverage": 0.9873949579831933,
+            "false_acceptances": 156,
+            "selective_risk": 0.6638297872340425,
+            "threshold": 0.03506416212046311
+          },
+          {
+            "accepted": 236,
+            "coverage": 0.9915966386554622,
+            "false_acceptances": 157,
+            "selective_risk": 0.6652542372881356,
+            "threshold": 0.034454321110023854
+          },
+          {
+            "accepted": 237,
+            "coverage": 0.9957983193277311,
+            "false_acceptances": 158,
+            "selective_risk": 0.6666666666666666,
+            "threshold": 0.03359818171378584
+          },
+          {
+            "accepted": 238,
+            "coverage": 1.0,
+            "false_acceptances": 159,
+            "selective_risk": 0.6680672268907563,
+            "threshold": 0.01713227975032709
+          }
+        ]
+      },
+      "logistic_regression": {
+        "by_category": {
+          "algebra": {
+            "accuracy": 0.875,
+            "balanced_accuracy": 0.6261261261261262,
+            "brier_score": 0.14313474788578712,
+            "confusion_matrix": [
+              [
+                34,
+                3
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "f1": 0.2857142857142857,
+            "false_acceptance_rate": 0.08108108108108109,
+            "false_rejection_rate": 0.6666666666666666,
+            "log_loss": 0.4653469987001653,
+            "pr_auc_average_precision": 0.3055555555555556,
+            "precision": 0.25,
+            "recall": 0.3333333333333333,
+            "roc_auc": 0.8918918918918919,
+            "support": 40
+          },
+          "arithmetic": {
+            "accuracy": 0.55,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.27209486656578286,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                9,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.7413148840663195,
+            "pr_auc_average_precision": 0.6494949494949496,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.6464646464646465,
+            "support": 20
+          },
+          "classification": {
+            "accuracy": 0.15,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.38570282722711813,
+            "confusion_matrix": [
+              [
+                3,
+                0
+              ],
+              [
+                17,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.9773012569456749,
+            "pr_auc_average_precision": 0.8904412848730825,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.5196078431372548,
+            "support": 20
+          },
+          "evidence_grounded": {
+            "accuracy": 0.425,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.3063284216026183,
+            "confusion_matrix": [
+              [
+                17,
+                0
+              ],
+              [
+                23,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.8009544447517708,
+            "pr_auc_average_precision": 0.8251513546315058,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.8222506393861893,
+            "support": 40
+          },
+          "factual": {
+            "accuracy": 0.5789473684210527,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.25582772145840965,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.684784684295698,
+            "pr_auc_average_precision": 0.5079521173271173,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.6306818181818181,
+            "support": 19
+          },
+          "instruction_following": {
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "brier_score": 0.08191365239525131,
+            "confusion_matrix": [
+              [
+                10,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": null,
+            "log_loss": 0.3351182993055868,
+            "pr_auc_average_precision": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": null,
+            "support": 10
+          },
+          "logic": {
+            "accuracy": 0.5333333333333333,
+            "balanced_accuracy": 0.5446428571428572,
+            "brier_score": 0.26655642173205524,
+            "confusion_matrix": [
+              [
+                10,
+                4
+              ],
+              [
+                10,
+                6
+              ]
+            ],
+            "f1": 0.46153846153846156,
+            "false_acceptance_rate": 0.2857142857142857,
+            "false_rejection_rate": 0.625,
+            "log_loss": 0.7290848687599407,
+            "pr_auc_average_precision": 0.561875,
+            "precision": 0.6,
+            "recall": 0.375,
+            "roc_auc": 0.5,
+            "support": 30
+          },
+          "multi_step": {
+            "accuracy": 0.9666666666666667,
+            "balanced_accuracy": 0.9666666666666667,
+            "brier_score": 0.1852628313226908,
+            "confusion_matrix": [
+              [
+                29,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.03333333333333333,
+            "false_rejection_rate": null,
+            "log_loss": 0.546691405226113,
+            "pr_auc_average_precision": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": null,
+            "support": 30
+          },
+          "structured": {
+            "accuracy": 0.7241379310344828,
+            "balanced_accuracy": 0.40384615384615385,
+            "brier_score": 0.18840215247862394,
+            "confusion_matrix": [
+              [
+                21,
+                5
+              ],
+              [
+                3,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.19230769230769232,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.5657244000076141,
+            "pr_auc_average_precision": 0.1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.2692307692307693,
+            "support": 29
+          }
+        },
+        "calibration_bins": [
+          {
+            "count": 21,
+            "mean_estimate": 0.09577742442108994,
+            "observed_correct": 0.0
+          },
+          {
+            "count": 141,
+            "mean_estimate": 0.3009913377786221,
+            "observed_correct": 0.46099290780141844
+          },
+          {
+            "count": 76,
+            "mean_estimate": 0.4607865730658911,
+            "observed_correct": 0.18421052631578946
+          }
+        ],
+        "overall": {
+          "accuracy": 0.6428571428571429,
+          "balanced_accuracy": 0.5034232943237004,
+          "brier_score": 0.234590688657895,
+          "confusion_matrix": [
+            [
+              146,
+              13
+            ],
+            [
+              72,
+              7
+            ]
+          ],
+          "f1": 0.1414141414141414,
+          "false_acceptance_rate": 0.08176100628930817,
+          "false_rejection_rate": 0.9113924050632911,
+          "log_loss": 0.6557385225747641,
+          "pr_auc_average_precision": 0.3094706252271155,
+          "precision": 0.35,
+          "recall": 0.08860759493670886,
+          "roc_auc": 0.4689515165989969,
+          "support": 238
+        },
+        "risk_coverage": [
+          {
+            "accepted": 1,
+            "coverage": 0.004201680672268907,
+            "false_acceptances": 1,
+            "selective_risk": 1.0,
+            "threshold": 0.5149918381150859
+          },
+          {
+            "accepted": 20,
+            "coverage": 0.08403361344537816,
+            "false_acceptances": 13,
+            "selective_risk": 0.65,
+            "threshold": 0.5008982297301403
+          },
+          {
+            "accepted": 21,
+            "coverage": 0.08823529411764706,
+            "false_acceptances": 14,
+            "selective_risk": 0.6666666666666666,
+            "threshold": 0.4900242548004685
+          },
+          {
+            "accepted": 25,
+            "coverage": 0.10504201680672269,
+            "false_acceptances": 18,
+            "selective_risk": 0.72,
+            "threshold": 0.4868031938745078
+          },
+          {
+            "accepted": 35,
+            "coverage": 0.14705882352941177,
+            "false_acceptances": 28,
+            "selective_risk": 0.8,
+            "threshold": 0.4775267688263677
+          },
+          {
+            "accepted": 39,
+            "coverage": 0.1638655462184874,
+            "false_acceptances": 30,
+            "selective_risk": 0.7692307692307693,
+            "threshold": 0.4650573567287402
+          },
+          {
+            "accepted": 52,
+            "coverage": 0.2184873949579832,
+            "false_acceptances": 43,
+            "selective_risk": 0.8269230769230769,
+            "threshold": 0.4450183240398192
+          },
+          {
+            "accepted": 53,
+            "coverage": 0.22268907563025211,
+            "false_acceptances": 44,
+            "selective_risk": 0.8301886792452831,
+            "threshold": 0.44473257026682095
+          },
+          {
+            "accepted": 55,
+            "coverage": 0.23109243697478993,
+            "false_acceptances": 46,
+            "selective_risk": 0.8363636363636363,
+            "threshold": 0.4316958959127312
+          },
+          {
+            "accepted": 64,
+            "coverage": 0.2689075630252101,
+            "false_acceptances": 50,
+            "selective_risk": 0.78125,
+            "threshold": 0.43113741174874554
+          },
+          {
+            "accepted": 69,
+            "coverage": 0.28991596638655465,
+            "false_acceptances": 55,
+            "selective_risk": 0.7971014492753623,
+            "threshold": 0.41946243658392307
+          },
+          {
+            "accepted": 72,
+            "coverage": 0.3025210084033613,
+            "false_acceptances": 58,
+            "selective_risk": 0.8055555555555556,
+            "threshold": 0.40732717544664926
+          },
+          {
+            "accepted": 76,
+            "coverage": 0.31932773109243695,
+            "false_acceptances": 62,
+            "selective_risk": 0.8157894736842105,
+            "threshold": 0.40552355373366045
+          },
+          {
+            "accepted": 78,
+            "coverage": 0.3277310924369748,
+            "false_acceptances": 62,
+            "selective_risk": 0.7948717948717948,
+            "threshold": 0.3982815671337646
+          },
+          {
+            "accepted": 80,
+            "coverage": 0.33613445378151263,
+            "false_acceptances": 62,
+            "selective_risk": 0.775,
+            "threshold": 0.39376116636878805
+          },
+          {
+            "accepted": 82,
+            "coverage": 0.3445378151260504,
+            "false_acceptances": 64,
+            "selective_risk": 0.7804878048780488,
+            "threshold": 0.39021958971236204
+          },
+          {
+            "accepted": 83,
+            "coverage": 0.3487394957983193,
+            "false_acceptances": 64,
+            "selective_risk": 0.7710843373493976,
+            "threshold": 0.3892588809491547
+          },
+          {
+            "accepted": 86,
+            "coverage": 0.36134453781512604,
+            "false_acceptances": 66,
+            "selective_risk": 0.7674418604651163,
+            "threshold": 0.3847754013132825
+          },
+          {
+            "accepted": 87,
+            "coverage": 0.36554621848739494,
+            "false_acceptances": 67,
+            "selective_risk": 0.7701149425287356,
+            "threshold": 0.38031140545631864
+          },
+          {
+            "accepted": 88,
+            "coverage": 0.3697478991596639,
+            "false_acceptances": 68,
+            "selective_risk": 0.7727272727272727,
+            "threshold": 0.37164608518011055
+          },
+          {
+            "accepted": 89,
+            "coverage": 0.3739495798319328,
+            "false_acceptances": 68,
+            "selective_risk": 0.7640449438202247,
+            "threshold": 0.37144451267640777
+          },
+          {
+            "accepted": 90,
+            "coverage": 0.37815126050420167,
+            "false_acceptances": 69,
+            "selective_risk": 0.7666666666666667,
+            "threshold": 0.3599863760955602
+          },
+          {
+            "accepted": 95,
+            "coverage": 0.39915966386554624,
+            "false_acceptances": 73,
+            "selective_risk": 0.7684210526315789,
+            "threshold": 0.35966840705910863
+          },
+          {
+            "accepted": 98,
+            "coverage": 0.4117647058823529,
+            "false_acceptances": 74,
+            "selective_risk": 0.7551020408163265,
+            "threshold": 0.3555968564851517
+          },
+          {
+            "accepted": 99,
+            "coverage": 0.41596638655462187,
+            "false_acceptances": 75,
+            "selective_risk": 0.7575757575757576,
+            "threshold": 0.3496631586756105
+          },
+          {
+            "accepted": 104,
+            "coverage": 0.4369747899159664,
+            "false_acceptances": 78,
+            "selective_risk": 0.75,
+            "threshold": 0.3496267615092182
+          },
+          {
+            "accepted": 105,
+            "coverage": 0.4411764705882353,
+            "false_acceptances": 79,
+            "selective_risk": 0.7523809523809524,
+            "threshold": 0.34537783567205854
+          },
+          {
+            "accepted": 109,
+            "coverage": 0.4579831932773109,
+            "false_acceptances": 80,
+            "selective_risk": 0.7339449541284404,
+            "threshold": 0.3435456744971809
+          },
+          {
+            "accepted": 113,
+            "coverage": 0.47478991596638653,
+            "false_acceptances": 82,
+            "selective_risk": 0.7256637168141593,
+            "threshold": 0.33940717341481597
+          },
+          {
+            "accepted": 116,
+            "coverage": 0.48739495798319327,
+            "false_acceptances": 85,
+            "selective_risk": 0.7327586206896551,
+            "threshold": 0.33267382643049803
+          },
+          {
+            "accepted": 118,
+            "coverage": 0.4957983193277311,
+            "false_acceptances": 86,
+            "selective_risk": 0.7288135593220338,
+            "threshold": 0.3316926845152014
+          },
+          {
+            "accepted": 121,
+            "coverage": 0.5084033613445378,
+            "false_acceptances": 86,
+            "selective_risk": 0.7107438016528925,
+            "threshold": 0.3293350391865961
+          },
+          {
+            "accepted": 123,
+            "coverage": 0.5168067226890757,
+            "false_acceptances": 86,
+            "selective_risk": 0.6991869918699187,
+            "threshold": 0.3248553791336949
+          },
+          {
+            "accepted": 124,
+            "coverage": 0.5210084033613446,
+            "false_acceptances": 87,
+            "selective_risk": 0.7016129032258065,
+            "threshold": 0.3239183913061932
+          },
+          {
+            "accepted": 126,
+            "coverage": 0.5294117647058824,
+            "false_acceptances": 87,
+            "selective_risk": 0.6904761904761905,
+            "threshold": 0.32072415063323806
+          },
+          {
+            "accepted": 128,
+            "coverage": 0.5378151260504201,
+            "false_acceptances": 87,
+            "selective_risk": 0.6796875,
+            "threshold": 0.3200492646503966
+          },
+          {
+            "accepted": 129,
+            "coverage": 0.542016806722689,
+            "false_acceptances": 87,
+            "selective_risk": 0.6744186046511628,
+            "threshold": 0.31662082119141477
+          },
+          {
+            "accepted": 130,
+            "coverage": 0.5462184873949579,
+            "false_acceptances": 87,
+            "selective_risk": 0.6692307692307692,
+            "threshold": 0.3125458344607525
+          },
+          {
+            "accepted": 133,
+            "coverage": 0.5588235294117647,
+            "false_acceptances": 89,
+            "selective_risk": 0.6691729323308271,
+            "threshold": 0.3124202968367869
+          },
+          {
+            "accepted": 136,
+            "coverage": 0.5714285714285714,
+            "false_acceptances": 92,
+            "selective_risk": 0.6764705882352942,
+            "threshold": 0.3120373246442769
+          },
+          {
+            "accepted": 139,
+            "coverage": 0.5840336134453782,
+            "false_acceptances": 95,
+            "selective_risk": 0.6834532374100719,
+            "threshold": 0.30448258288891794
+          },
+          {
+            "accepted": 140,
+            "coverage": 0.5882352941176471,
+            "false_acceptances": 95,
+            "selective_risk": 0.6785714285714286,
+            "threshold": 0.3030902072794827
+          },
+          {
+            "accepted": 143,
+            "coverage": 0.6008403361344538,
+            "false_acceptances": 96,
+            "selective_risk": 0.6713286713286714,
+            "threshold": 0.3011485472885543
+          },
+          {
+            "accepted": 146,
+            "coverage": 0.6134453781512605,
+            "false_acceptances": 98,
+            "selective_risk": 0.6712328767123288,
+            "threshold": 0.30049512434366465
+          },
+          {
+            "accepted": 147,
+            "coverage": 0.6176470588235294,
+            "false_acceptances": 98,
+            "selective_risk": 0.6666666666666666,
+            "threshold": 0.30006991718612747
+          },
+          {
+            "accepted": 150,
+            "coverage": 0.6302521008403361,
+            "false_acceptances": 101,
+            "selective_risk": 0.6733333333333333,
+            "threshold": 0.2942402526886312
+          },
+          {
+            "accepted": 154,
+            "coverage": 0.6470588235294118,
+            "false_acceptances": 101,
+            "selective_risk": 0.6558441558441559,
+            "threshold": 0.29262463766451363
+          },
+          {
+            "accepted": 156,
+            "coverage": 0.6554621848739496,
+            "false_acceptances": 101,
+            "selective_risk": 0.6474358974358975,
+            "threshold": 0.29065152064850924
+          },
+          {
+            "accepted": 158,
+            "coverage": 0.6638655462184874,
+            "false_acceptances": 102,
+            "selective_risk": 0.6455696202531646,
+            "threshold": 0.2901118813479506
+          },
+          {
+            "accepted": 159,
+            "coverage": 0.6680672268907563,
+            "false_acceptances": 103,
+            "selective_risk": 0.6477987421383647,
+            "threshold": 0.287854220951615
+          },
+          {
+            "accepted": 160,
+            "coverage": 0.6722689075630253,
+            "false_acceptances": 103,
+            "selective_risk": 0.64375,
+            "threshold": 0.2864754589658402
+          },
+          {
+            "accepted": 162,
+            "coverage": 0.680672268907563,
+            "false_acceptances": 105,
+            "selective_risk": 0.6481481481481481,
+            "threshold": 0.28399560754628783
+          },
+          {
+            "accepted": 172,
+            "coverage": 0.7226890756302521,
+            "false_acceptances": 112,
+            "selective_risk": 0.6511627906976745,
+            "threshold": 0.2831758708358258
+          },
+          {
+            "accepted": 173,
+            "coverage": 0.726890756302521,
+            "false_acceptances": 113,
+            "selective_risk": 0.653179190751445,
+            "threshold": 0.28176777193739705
+          },
+          {
+            "accepted": 174,
+            "coverage": 0.7310924369747899,
+            "false_acceptances": 114,
+            "selective_risk": 0.6551724137931034,
+            "threshold": 0.2810141653103253
+          },
+          {
+            "accepted": 176,
+            "coverage": 0.7394957983193278,
+            "false_acceptances": 116,
+            "selective_risk": 0.6590909090909091,
+            "threshold": 0.28016836902050635
+          },
+          {
+            "accepted": 177,
+            "coverage": 0.7436974789915967,
+            "false_acceptances": 116,
+            "selective_risk": 0.655367231638418,
+            "threshold": 0.27931803107953773
+          },
+          {
+            "accepted": 178,
+            "coverage": 0.7478991596638656,
+            "false_acceptances": 117,
+            "selective_risk": 0.6573033707865169,
+            "threshold": 0.2772115499653691
+          },
+          {
+            "accepted": 179,
+            "coverage": 0.7521008403361344,
+            "false_acceptances": 118,
+            "selective_risk": 0.659217877094972,
+            "threshold": 0.2727151004501488
+          },
+          {
+            "accepted": 180,
+            "coverage": 0.7563025210084033,
+            "false_acceptances": 118,
+            "selective_risk": 0.6555555555555556,
+            "threshold": 0.27234928312753326
+          },
+          {
+            "accepted": 181,
+            "coverage": 0.7605042016806722,
+            "false_acceptances": 118,
+            "selective_risk": 0.6519337016574586,
+            "threshold": 0.26530480871020407
+          },
+          {
+            "accepted": 182,
+            "coverage": 0.7647058823529411,
+            "false_acceptances": 118,
+            "selective_risk": 0.6483516483516484,
+            "threshold": 0.26516840106808065
+          },
+          {
+            "accepted": 183,
+            "coverage": 0.7689075630252101,
+            "false_acceptances": 118,
+            "selective_risk": 0.644808743169399,
+            "threshold": 0.2634734420253186
+          },
+          {
+            "accepted": 184,
+            "coverage": 0.773109243697479,
+            "false_acceptances": 119,
+            "selective_risk": 0.6467391304347826,
+            "threshold": 0.26232932514915497
+          },
+          {
+            "accepted": 185,
+            "coverage": 0.7773109243697479,
+            "false_acceptances": 120,
+            "selective_risk": 0.6486486486486487,
+            "threshold": 0.2582280517546272
+          },
+          {
+            "accepted": 186,
+            "coverage": 0.7815126050420168,
+            "false_acceptances": 120,
+            "selective_risk": 0.6451612903225806,
+            "threshold": 0.25584976951483485
+          },
+          {
+            "accepted": 187,
+            "coverage": 0.7857142857142857,
+            "false_acceptances": 121,
+            "selective_risk": 0.6470588235294118,
+            "threshold": 0.2555591022566729
+          },
+          {
+            "accepted": 188,
+            "coverage": 0.7899159663865546,
+            "false_acceptances": 121,
+            "selective_risk": 0.6436170212765957,
+            "threshold": 0.2484557255382936
+          },
+          {
+            "accepted": 192,
+            "coverage": 0.8067226890756303,
+            "false_acceptances": 125,
+            "selective_risk": 0.6510416666666666,
+            "threshold": 0.24795885833708609
+          },
+          {
+            "accepted": 193,
+            "coverage": 0.8109243697478992,
+            "false_acceptances": 125,
+            "selective_risk": 0.6476683937823834,
+            "threshold": 0.2479100141155717
+          },
+          {
+            "accepted": 196,
+            "coverage": 0.8235294117647058,
+            "false_acceptances": 125,
+            "selective_risk": 0.6377551020408163,
+            "threshold": 0.24643857553007947
+          },
+          {
+            "accepted": 198,
+            "coverage": 0.8319327731092437,
+            "false_acceptances": 126,
+            "selective_risk": 0.6363636363636364,
+            "threshold": 0.24628839708003417
+          },
+          {
+            "accepted": 199,
+            "coverage": 0.8361344537815126,
+            "false_acceptances": 127,
+            "selective_risk": 0.6381909547738693,
+            "threshold": 0.2456060387619695
+          },
+          {
+            "accepted": 200,
+            "coverage": 0.8403361344537815,
+            "false_acceptances": 128,
+            "selective_risk": 0.64,
+            "threshold": 0.2444514609158568
+          },
+          {
+            "accepted": 203,
+            "coverage": 0.8529411764705882,
+            "false_acceptances": 128,
+            "selective_risk": 0.6305418719211823,
+            "threshold": 0.2395684193943085
+          },
+          {
+            "accepted": 204,
+            "coverage": 0.8571428571428571,
+            "false_acceptances": 129,
+            "selective_risk": 0.6323529411764706,
+            "threshold": 0.2386906093834248
+          },
+          {
+            "accepted": 205,
+            "coverage": 0.8613445378151261,
+            "false_acceptances": 129,
+            "selective_risk": 0.6292682926829268,
+            "threshold": 0.231421135004215
+          },
+          {
+            "accepted": 206,
+            "coverage": 0.865546218487395,
+            "false_acceptances": 129,
+            "selective_risk": 0.6262135922330098,
+            "threshold": 0.22919224943332334
+          },
+          {
+            "accepted": 208,
+            "coverage": 0.8739495798319328,
+            "false_acceptances": 131,
+            "selective_risk": 0.6298076923076923,
+            "threshold": 0.22649691978185077
+          },
+          {
+            "accepted": 209,
+            "coverage": 0.8781512605042017,
+            "false_acceptances": 131,
+            "selective_risk": 0.6267942583732058,
+            "threshold": 0.22346950052622347
+          },
+          {
+            "accepted": 213,
+            "coverage": 0.8949579831932774,
+            "false_acceptances": 135,
+            "selective_risk": 0.6338028169014085,
+            "threshold": 0.22053643658858688
+          },
+          {
+            "accepted": 214,
+            "coverage": 0.8991596638655462,
+            "false_acceptances": 136,
+            "selective_risk": 0.6355140186915887,
+            "threshold": 0.21825911601826464
+          },
+          {
+            "accepted": 215,
+            "coverage": 0.9033613445378151,
+            "false_acceptances": 137,
+            "selective_risk": 0.6372093023255814,
+            "threshold": 0.2173452627521717
+          },
+          {
+            "accepted": 216,
+            "coverage": 0.907563025210084,
+            "false_acceptances": 137,
+            "selective_risk": 0.6342592592592593,
+            "threshold": 0.21571440110805445
+          },
+          {
+            "accepted": 217,
+            "coverage": 0.9117647058823529,
+            "false_acceptances": 138,
+            "selective_risk": 0.6359447004608295,
+            "threshold": 0.20195579538644695
+          },
+          {
+            "accepted": 218,
+            "coverage": 0.9159663865546218,
+            "false_acceptances": 139,
+            "selective_risk": 0.6376146788990825,
+            "threshold": 0.19363075208078917
+          },
+          {
+            "accepted": 219,
+            "coverage": 0.9201680672268907,
+            "false_acceptances": 140,
+            "selective_risk": 0.639269406392694,
+            "threshold": 0.18534252249366134
+          },
+          {
+            "accepted": 220,
+            "coverage": 0.9243697478991597,
+            "false_acceptances": 141,
+            "selective_risk": 0.6409090909090909,
+            "threshold": 0.17785986232060605
+          },
+          {
+            "accepted": 221,
+            "coverage": 0.9285714285714286,
+            "false_acceptances": 142,
+            "selective_risk": 0.6425339366515838,
+            "threshold": 0.17206304574056008
+          },
+          {
+            "accepted": 222,
+            "coverage": 0.9327731092436975,
+            "false_acceptances": 143,
+            "selective_risk": 0.6441441441441441,
+            "threshold": 0.1675248439042535
+          },
+          {
+            "accepted": 223,
+            "coverage": 0.9369747899159664,
+            "false_acceptances": 144,
+            "selective_risk": 0.6457399103139013,
+            "threshold": 0.14323901529055713
+          },
+          {
+            "accepted": 224,
+            "coverage": 0.9411764705882353,
+            "false_acceptances": 145,
+            "selective_risk": 0.6473214285714286,
+            "threshold": 0.13774904330719948
+          },
+          {
+            "accepted": 225,
+            "coverage": 0.9453781512605042,
+            "false_acceptances": 146,
+            "selective_risk": 0.6488888888888888,
+            "threshold": 0.1224980196714235
+          },
+          {
+            "accepted": 226,
+            "coverage": 0.9495798319327731,
+            "false_acceptances": 147,
+            "selective_risk": 0.6504424778761062,
+            "threshold": 0.11644657284094999
+          },
+          {
+            "accepted": 227,
+            "coverage": 0.9537815126050421,
+            "false_acceptances": 148,
+            "selective_risk": 0.6519823788546255,
+            "threshold": 0.1034545751099074
+          },
+          {
+            "accepted": 228,
+            "coverage": 0.957983193277311,
+            "false_acceptances": 149,
+            "selective_risk": 0.6535087719298246,
+            "threshold": 0.0885291574452839
+          },
+          {
+            "accepted": 229,
+            "coverage": 0.9621848739495799,
+            "false_acceptances": 150,
+            "selective_risk": 0.6550218340611353,
+            "threshold": 0.08494465762682545
+          },
+          {
+            "accepted": 230,
+            "coverage": 0.9663865546218487,
+            "false_acceptances": 151,
+            "selective_risk": 0.6565217391304348,
+            "threshold": 0.08426958151876196
+          },
+          {
+            "accepted": 231,
+            "coverage": 0.9705882352941176,
+            "false_acceptances": 152,
+            "selective_risk": 0.658008658008658,
+            "threshold": 0.08076337357283883
+          },
+          {
+            "accepted": 232,
+            "coverage": 0.9747899159663865,
+            "false_acceptances": 153,
+            "selective_risk": 0.6594827586206896,
+            "threshold": 0.032175218818804696
+          },
+          {
+            "accepted": 233,
+            "coverage": 0.9789915966386554,
+            "false_acceptances": 154,
+            "selective_risk": 0.6609442060085837,
+            "threshold": 0.03037907179802745
+          },
+          {
+            "accepted": 234,
+            "coverage": 0.9831932773109243,
+            "false_acceptances": 155,
+            "selective_risk": 0.6623931623931624,
+            "threshold": 0.029949613678091222
+          },
+          {
+            "accepted": 235,
+            "coverage": 0.9873949579831933,
+            "false_acceptances": 156,
+            "selective_risk": 0.6638297872340425,
+            "threshold": 0.02907393651486577
+          },
+          {
+            "accepted": 236,
+            "coverage": 0.9915966386554622,
+            "false_acceptances": 157,
+            "selective_risk": 0.6652542372881356,
+            "threshold": 0.028828889949609623
+          },
+          {
+            "accepted": 237,
+            "coverage": 0.9957983193277311,
+            "false_acceptances": 158,
+            "selective_risk": 0.6666666666666666,
+            "threshold": 0.0026038647478960125
+          },
+          {
+            "accepted": 238,
+            "coverage": 1.0,
+            "false_acceptances": 159,
+            "selective_risk": 0.6680672268907563,
+            "threshold": 2.944119763193337e-07
+          }
+        ]
+      },
+      "random_forest": {
+        "by_category": {
+          "algebra": {
+            "accuracy": 0.9,
+            "balanced_accuracy": 0.4864864864864865,
+            "brier_score": 0.17243895923296962,
+            "confusion_matrix": [
+              [
+                36,
+                1
+              ],
+              [
+                3,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.02702702702702703,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.5325970039678432,
+            "pr_auc_average_precision": 0.19696969696969696,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.6531531531531531,
+            "support": 40
+          },
+          "arithmetic": {
+            "accuracy": 0.55,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.2750155927938808,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                9,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.7479102110175704,
+            "pr_auc_average_precision": 0.4155945419103314,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.25252525252525254,
+            "support": 20
+          },
+          "classification": {
+            "accuracy": 0.15,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.3547039914860201,
+            "confusion_matrix": [
+              [
+                3,
+                0
+              ],
+              [
+                17,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.9090081901138415,
+            "pr_auc_average_precision": 0.8550306095288794,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.411764705882353,
+            "support": 20
+          },
+          "evidence_grounded": {
+            "accuracy": 0.45,
+            "balanced_accuracy": 0.5217391304347826,
+            "brier_score": 0.26514645610028553,
+            "confusion_matrix": [
+              [
+                17,
+                0
+              ],
+              [
+                22,
+                1
+              ]
+            ],
+            "f1": 0.08333333333333333,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 0.9565217391304348,
+            "log_loss": 0.7209458133818327,
+            "pr_auc_average_precision": 0.7418875395850879,
+            "precision": 1.0,
+            "recall": 0.043478260869565216,
+            "roc_auc": 0.7327365728900255,
+            "support": 40
+          },
+          "factual": {
+            "accuracy": 0.5789473684210527,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.21956783754452286,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.6211888894060736,
+            "pr_auc_average_precision": 0.6882867132867133,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.7443181818181818,
+            "support": 19
+          },
+          "instruction_following": {
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "brier_score": 0.13499876449386652,
+            "confusion_matrix": [
+              [
+                10,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": null,
+            "log_loss": 0.45532090775328615,
+            "pr_auc_average_precision": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": null,
+            "support": 10
+          },
+          "logic": {
+            "accuracy": 0.4666666666666667,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.2731573162992756,
+            "confusion_matrix": [
+              [
+                14,
+                0
+              ],
+              [
+                16,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.7412217208641754,
+            "pr_auc_average_precision": 0.6177218614718616,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.5848214285714286,
+            "support": 30
+          },
+          "multi_step": {
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "brier_score": 0.13506877362066183,
+            "confusion_matrix": [
+              [
+                30,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": null,
+            "log_loss": 0.44645501003547267,
+            "pr_auc_average_precision": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": null,
+            "support": 30
+          },
+          "structured": {
+            "accuracy": 0.896551724137931,
+            "balanced_accuracy": 0.5,
+            "brier_score": 0.1412453852727516,
+            "confusion_matrix": [
+              [
+                26,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 1.0,
+            "log_loss": 0.46708246690536187,
+            "pr_auc_average_precision": 0.367816091954023,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.6666666666666666,
+            "support": 29
+          }
+        },
+        "calibration_bins": [
+          {
+            "count": 10,
+            "mean_estimate": 0.14702883932955096,
+            "observed_correct": 0.0
+          },
+          {
+            "count": 138,
+            "mean_estimate": 0.32641166112525477,
+            "observed_correct": 0.3333333333333333
+          },
+          {
+            "count": 90,
+            "mean_estimate": 0.4276109898926932,
+            "observed_correct": 0.36666666666666664
+          }
+        ],
+        "overall": {
+          "accuracy": 0.6680672268907563,
+          "balanced_accuracy": 0.5031844598360004,
+          "brier_score": 0.21832976356185183,
+          "confusion_matrix": [
+            [
+              158,
+              1
+            ],
+            [
+              78,
+              1
+            ]
+          ],
+          "f1": 0.024691358024691357,
+          "false_acceptance_rate": 0.006289308176100629,
+          "false_rejection_rate": 0.9873417721518988,
+          "log_loss": 0.6252587065550776,
+          "pr_auc_average_precision": 0.3589717944053507,
+          "precision": 0.5,
+          "recall": 0.012658227848101266,
+          "roc_auc": 0.5648833691585065,
+          "support": 238
+        },
+        "risk_coverage": [
+          {
+            "accepted": 2,
+            "coverage": 0.008403361344537815,
+            "false_acceptances": 1,
+            "selective_risk": 0.5,
+            "threshold": 0.5132838754278515
+          },
+          {
+            "accepted": 3,
+            "coverage": 0.012605042016806723,
+            "false_acceptances": 2,
+            "selective_risk": 0.6666666666666666,
+            "threshold": 0.49919767861273223
+          },
+          {
+            "accepted": 4,
+            "coverage": 0.01680672268907563,
+            "false_acceptances": 3,
+            "selective_risk": 0.75,
+            "threshold": 0.49640221351148295
+          },
+          {
+            "accepted": 5,
+            "coverage": 0.02100840336134454,
+            "false_acceptances": 4,
+            "selective_risk": 0.8,
+            "threshold": 0.48454924111273223
+          },
+          {
+            "accepted": 8,
+            "coverage": 0.03361344537815126,
+            "false_acceptances": 6,
+            "selective_risk": 0.75,
+            "threshold": 0.4755209041229397
+          },
+          {
+            "accepted": 12,
+            "coverage": 0.05042016806722689,
+            "false_acceptances": 10,
+            "selective_risk": 0.8333333333333334,
+            "threshold": 0.4692054124721746
+          },
+          {
+            "accepted": 16,
+            "coverage": 0.06722689075630252,
+            "false_acceptances": 12,
+            "selective_risk": 0.75,
+            "threshold": 0.4613167849758738
+          },
+          {
+            "accepted": 22,
+            "coverage": 0.09243697478991597,
+            "false_acceptances": 17,
+            "selective_risk": 0.7727272727272727,
+            "threshold": 0.4423174596328427
+          },
+          {
+            "accepted": 24,
+            "coverage": 0.10084033613445378,
+            "false_acceptances": 19,
+            "selective_risk": 0.7916666666666666,
+            "threshold": 0.4329618653544416
+          },
+          {
+            "accepted": 25,
+            "coverage": 0.10504201680672269,
+            "false_acceptances": 19,
+            "selective_risk": 0.76,
+            "threshold": 0.4328362557971276
+          },
+          {
+            "accepted": 27,
+            "coverage": 0.1134453781512605,
+            "false_acceptances": 19,
+            "selective_risk": 0.7037037037037037,
+            "threshold": 0.43029815417842066
+          },
+          {
+            "accepted": 28,
+            "coverage": 0.11764705882352941,
+            "false_acceptances": 19,
+            "selective_risk": 0.6785714285714286,
+            "threshold": 0.4251109072148579
+          },
+          {
+            "accepted": 31,
+            "coverage": 0.13025210084033614,
+            "false_acceptances": 19,
+            "selective_risk": 0.6129032258064516,
+            "threshold": 0.4211645890835785
+          },
+          {
+            "accepted": 39,
+            "coverage": 0.1638655462184874,
+            "false_acceptances": 27,
+            "selective_risk": 0.6923076923076923,
+            "threshold": 0.4170422272256843
+          },
+          {
+            "accepted": 41,
+            "coverage": 0.1722689075630252,
+            "false_acceptances": 29,
+            "selective_risk": 0.7073170731707317,
+            "threshold": 0.4160738577381891
+          },
+          {
+            "accepted": 43,
+            "coverage": 0.18067226890756302,
+            "false_acceptances": 31,
+            "selective_risk": 0.7209302325581395,
+            "threshold": 0.4149195784589098
+          },
+          {
+            "accepted": 52,
+            "coverage": 0.2184873949579832,
+            "false_acceptances": 35,
+            "selective_risk": 0.6730769230769231,
+            "threshold": 0.4147963991819248
+          },
+          {
+            "accepted": 54,
+            "coverage": 0.226890756302521,
+            "false_acceptances": 35,
+            "selective_risk": 0.6481481481481481,
+            "threshold": 0.4141386482668925
+          },
+          {
+            "accepted": 65,
+            "coverage": 0.27310924369747897,
+            "false_acceptances": 46,
+            "selective_risk": 0.7076923076923077,
+            "threshold": 0.41376241062991953
+          },
+          {
+            "accepted": 68,
+            "coverage": 0.2857142857142857,
+            "false_acceptances": 46,
+            "selective_risk": 0.6764705882352942,
+            "threshold": 0.41232078425991436
+          },
+          {
+            "accepted": 72,
+            "coverage": 0.3025210084033613,
+            "false_acceptances": 48,
+            "selective_risk": 0.6666666666666666,
+            "threshold": 0.4101950829976423
+          },
+          {
+            "accepted": 73,
+            "coverage": 0.3067226890756303,
+            "false_acceptances": 49,
+            "selective_risk": 0.6712328767123288,
+            "threshold": 0.4101805267557782
+          },
+          {
+            "accepted": 79,
+            "coverage": 0.3319327731092437,
+            "false_acceptances": 51,
+            "selective_risk": 0.6455696202531646,
+            "threshold": 0.4097629078471838
+          },
+          {
+            "accepted": 84,
+            "coverage": 0.35294117647058826,
+            "false_acceptances": 54,
+            "selective_risk": 0.6428571428571429,
+            "threshold": 0.40851729973018513
+          },
+          {
+            "accepted": 87,
+            "coverage": 0.36554621848739494,
+            "false_acceptances": 55,
+            "selective_risk": 0.632183908045977,
+            "threshold": 0.40629068562496157
+          },
+          {
+            "accepted": 88,
+            "coverage": 0.3697478991596639,
+            "false_acceptances": 55,
+            "selective_risk": 0.625,
+            "threshold": 0.40363820476340306
+          },
+          {
+            "accepted": 89,
+            "coverage": 0.3739495798319328,
+            "false_acceptances": 56,
+            "selective_risk": 0.6292134831460674,
+            "threshold": 0.40256685259734853
+          },
+          {
+            "accepted": 90,
+            "coverage": 0.37815126050420167,
+            "false_acceptances": 57,
+            "selective_risk": 0.6333333333333333,
+            "threshold": 0.40243460916757173
+          },
+          {
+            "accepted": 92,
+            "coverage": 0.3865546218487395,
+            "false_acceptances": 57,
+            "selective_risk": 0.6195652173913043,
+            "threshold": 0.3964858957768329
+          },
+          {
+            "accepted": 93,
+            "coverage": 0.3907563025210084,
+            "false_acceptances": 57,
+            "selective_risk": 0.6129032258064516,
+            "threshold": 0.3956253842505825
+          },
+          {
+            "accepted": 94,
+            "coverage": 0.3949579831932773,
+            "false_acceptances": 58,
+            "selective_risk": 0.6170212765957447,
+            "threshold": 0.39553208925577826
+          },
+          {
+            "accepted": 97,
+            "coverage": 0.40756302521008403,
+            "false_acceptances": 61,
+            "selective_risk": 0.6288659793814433,
+            "threshold": 0.39390369065253045
+          },
+          {
+            "accepted": 99,
+            "coverage": 0.41596638655462187,
+            "false_acceptances": 61,
+            "selective_risk": 0.6161616161616161,
+            "threshold": 0.38906393172007225
+          },
+          {
+            "accepted": 101,
+            "coverage": 0.42436974789915966,
+            "false_acceptances": 63,
+            "selective_risk": 0.6237623762376238,
+            "threshold": 0.38695870547272
+          },
+          {
+            "accepted": 102,
+            "coverage": 0.42857142857142855,
+            "false_acceptances": 64,
+            "selective_risk": 0.6274509803921569,
+            "threshold": 0.37724502146366196
+          },
+          {
+            "accepted": 107,
+            "coverage": 0.4495798319327731,
+            "false_acceptances": 66,
+            "selective_risk": 0.616822429906542,
+            "threshold": 0.36852868538883526
+          },
+          {
+            "accepted": 110,
+            "coverage": 0.46218487394957986,
+            "false_acceptances": 68,
+            "selective_risk": 0.6181818181818182,
+            "threshold": 0.365056463166613
+          },
+          {
+            "accepted": 111,
+            "coverage": 0.46638655462184875,
+            "false_acceptances": 69,
+            "selective_risk": 0.6216216216216216,
+            "threshold": 0.36377911668453133
+          },
+          {
+            "accepted": 114,
+            "coverage": 0.4789915966386555,
+            "false_acceptances": 72,
+            "selective_risk": 0.631578947368421,
+            "threshold": 0.35811505418453127
+          },
+          {
+            "accepted": 118,
+            "coverage": 0.4957983193277311,
+            "false_acceptances": 72,
+            "selective_risk": 0.6101694915254238,
+            "threshold": 0.35771898975314936
+          },
+          {
+            "accepted": 121,
+            "coverage": 0.5084033613445378,
+            "false_acceptances": 75,
+            "selective_risk": 0.6198347107438017,
+            "threshold": 0.3565066902494162
+          },
+          {
+            "accepted": 125,
+            "coverage": 0.5252100840336135,
+            "false_acceptances": 79,
+            "selective_risk": 0.632,
+            "threshold": 0.35287140981438436
+          },
+          {
+            "accepted": 126,
+            "coverage": 0.5294117647058824,
+            "false_acceptances": 80,
+            "selective_risk": 0.6349206349206349,
+            "threshold": 0.3526418595410719
+          },
+          {
+            "accepted": 146,
+            "coverage": 0.6134453781512605,
+            "false_acceptances": 93,
+            "selective_risk": 0.636986301369863,
+            "threshold": 0.3490359633820018
+          },
+          {
+            "accepted": 152,
+            "coverage": 0.6386554621848739,
+            "false_acceptances": 93,
+            "selective_risk": 0.6118421052631579,
+            "threshold": 0.33790524073301687
+          },
+          {
+            "accepted": 153,
+            "coverage": 0.6428571428571429,
+            "false_acceptances": 93,
+            "selective_risk": 0.6078431372549019,
+            "threshold": 0.3359357039348715
+          },
+          {
+            "accepted": 155,
+            "coverage": 0.6512605042016807,
+            "false_acceptances": 93,
+            "selective_risk": 0.6,
+            "threshold": 0.335445075195386
+          },
+          {
+            "accepted": 168,
+            "coverage": 0.7058823529411765,
+            "false_acceptances": 106,
+            "selective_risk": 0.6309523809523809,
+            "threshold": 0.3311129674991836
+          },
+          {
+            "accepted": 169,
+            "coverage": 0.7100840336134454,
+            "false_acceptances": 106,
+            "selective_risk": 0.6272189349112426,
+            "threshold": 0.32955792314744603
+          },
+          {
+            "accepted": 170,
+            "coverage": 0.7142857142857143,
+            "false_acceptances": 106,
+            "selective_risk": 0.6235294117647059,
+            "threshold": 0.3293508825063
+          },
+          {
+            "accepted": 171,
+            "coverage": 0.7184873949579832,
+            "false_acceptances": 107,
+            "selective_risk": 0.6257309941520468,
+            "threshold": 0.32698916065368544
+          },
+          {
+            "accepted": 173,
+            "coverage": 0.726890756302521,
+            "false_acceptances": 107,
+            "selective_risk": 0.6184971098265896,
+            "threshold": 0.3256384331939766
+          },
+          {
+            "accepted": 183,
+            "coverage": 0.7689075630252101,
+            "false_acceptances": 114,
+            "selective_risk": 0.6229508196721312,
+            "threshold": 0.3246124473002939
+          },
+          {
+            "accepted": 184,
+            "coverage": 0.773109243697479,
+            "false_acceptances": 114,
+            "selective_risk": 0.6195652173913043,
+            "threshold": 0.32434806538148664
+          },
+          {
+            "accepted": 185,
+            "coverage": 0.7773109243697479,
+            "false_acceptances": 114,
+            "selective_risk": 0.6162162162162163,
+            "threshold": 0.3218776532627189
+          },
+          {
+            "accepted": 186,
+            "coverage": 0.7815126050420168,
+            "false_acceptances": 115,
+            "selective_risk": 0.6182795698924731,
+            "threshold": 0.31835013496638825
+          },
+          {
+            "accepted": 190,
+            "coverage": 0.7983193277310925,
+            "false_acceptances": 119,
+            "selective_risk": 0.6263157894736842,
+            "threshold": 0.31394002129179593
+          },
+          {
+            "accepted": 196,
+            "coverage": 0.8235294117647058,
+            "false_acceptances": 125,
+            "selective_risk": 0.6377551020408163,
+            "threshold": 0.30995694813695296
+          },
+          {
+            "accepted": 197,
+            "coverage": 0.8277310924369747,
+            "false_acceptances": 126,
+            "selective_risk": 0.6395939086294417,
+            "threshold": 0.3074980549141652
+          },
+          {
+            "accepted": 200,
+            "coverage": 0.8403361344537815,
+            "false_acceptances": 126,
+            "selective_risk": 0.63,
+            "threshold": 0.299308345178444
+          },
+          {
+            "accepted": 207,
+            "coverage": 0.8697478991596639,
+            "false_acceptances": 133,
+            "selective_risk": 0.642512077294686,
+            "threshold": 0.296087755099596
+          },
+          {
+            "accepted": 209,
+            "coverage": 0.8781512605042017,
+            "false_acceptances": 134,
+            "selective_risk": 0.6411483253588517,
+            "threshold": 0.2822092954983479
+          },
+          {
+            "accepted": 214,
+            "coverage": 0.8991596638655462,
+            "false_acceptances": 138,
+            "selective_risk": 0.6448598130841121,
+            "threshold": 0.268547513880444
+          },
+          {
+            "accepted": 219,
+            "coverage": 0.9201680672268907,
+            "false_acceptances": 143,
+            "selective_risk": 0.6529680365296804,
+            "threshold": 0.2582602627602527
+          },
+          {
+            "accepted": 220,
+            "coverage": 0.9243697478991597,
+            "false_acceptances": 143,
+            "selective_risk": 0.65,
+            "threshold": 0.24386084372512326
+          },
+          {
+            "accepted": 221,
+            "coverage": 0.9285714285714286,
+            "false_acceptances": 144,
+            "selective_risk": 0.6515837104072398,
+            "threshold": 0.2290702110347649
+          },
+          {
+            "accepted": 222,
+            "coverage": 0.9327731092436975,
+            "false_acceptances": 144,
+            "selective_risk": 0.6486486486486487,
+            "threshold": 0.22703853279849365
+          },
+          {
+            "accepted": 227,
+            "coverage": 0.9537815126050421,
+            "false_acceptances": 149,
+            "selective_risk": 0.6563876651982379,
+            "threshold": 0.20887533037536413
+          },
+          {
+            "accepted": 228,
+            "coverage": 0.957983193277311,
+            "false_acceptances": 149,
+            "selective_risk": 0.6535087719298246,
+            "threshold": 0.20555481124365418
+          },
+          {
+            "accepted": 230,
+            "coverage": 0.9663865546218487,
+            "false_acceptances": 151,
+            "selective_risk": 0.6565217391304348,
+            "threshold": 0.19369355966130042
+          },
+          {
+            "accepted": 231,
+            "coverage": 0.9705882352941176,
+            "false_acceptances": 152,
+            "selective_risk": 0.658008658008658,
+            "threshold": 0.1530590868797781
+          },
+          {
+            "accepted": 232,
+            "coverage": 0.9747899159663865,
+            "false_acceptances": 153,
+            "selective_risk": 0.6594827586206896,
+            "threshold": 0.15136500780093493
+          },
+          {
+            "accepted": 233,
+            "coverage": 0.9789915966386554,
+            "false_acceptances": 154,
+            "selective_risk": 0.6609442060085837,
+            "threshold": 0.14829524769992483
+          },
+          {
+            "accepted": 237,
+            "coverage": 0.9957983193277311,
+            "false_acceptances": 158,
+            "selective_risk": 0.6666666666666666,
+            "threshold": 0.12669800937035516
+          },
+          {
+            "accepted": 238,
+            "coverage": 1.0,
+            "false_acceptances": 159,
+            "selective_risk": 0.6680672268907563,
+            "threshold": 0.12338989411085036
+          }
+        ]
+      }
+    },
+    "selection": "conservative_verification"
+  },
+  "normalized": {
+    "accepted": 9,
+    "accepted_answer_accuracy": 1.0,
+    "answers": 238,
+    "correct_rejected": 70,
+    "coverage": 0.037815126050420166,
+    "false_acceptance_count": 0
+  },
+  "original": {
+    "accepted": 9,
+    "accepted_answer_accuracy": 1.0,
+    "answers": 238,
+    "correct_rejected": 70,
+    "coverage": 0.037815126050420166,
+    "false_acceptance_count": 0
+  },
+  "schema_version": "phase4-exact-presentation-coverage-v1",
+  "source_sha256": {
+    "original": "1b5c9d5050a8d50ececcb700a4194c6bdbdd31da69ddceed8cc11009e9c9b928",
+    "outcomes": "a50f1f6d08c013d5f5596a9e45679d019021676122b777bd55b44540a81e7566",
+    "tasks": "4f1b486fe6b439c3013924c59c680c84a830891e3247754282aa6027483962d5"
+  }
+}

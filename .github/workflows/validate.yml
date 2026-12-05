@@ -1,0 +1,51 @@
+name: Offline validation
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.12.5'
+      - run: uv sync --locked --python 3.12 --extra nli
+      - run: uv run --locked ruff check backend scripts
+      - run: uv run --locked ruff format --check backend scripts
+      - run: uv run --locked python scripts/release_integrity.py
+      - run: uv run --locked python scripts/release_scan.py
+      - run: uv run --locked python -m pytest -q --deselect=backend/tests/unit/test_phase2c.py::test_replay_reproducible_without_held_out_access
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.21.0'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+  containers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build --file backend/Dockerfile --tag neuroroute-backend:ci .
+      - run: docker build --file frontend/Dockerfile --tag neuroroute-frontend:ci .

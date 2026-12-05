@@ -1,0 +1,60 @@
+{
+  "comparison_version": "phase4-paired-development-v2",
+  "learned_vs": {
+    "A": {
+      "pairs": 12,
+      "learned_only_correct": 1,
+      "comparator_only_correct": 3,
+      "mean_correctness_delta": -0.16666666666666666,
+      "descriptive_task_bootstrap_95": [
+        -0.5,
+        0.16666666666666666
+      ],
+      "latency_pairs": 2,
+      "mean_latency_delta_ms": -6647.999999986496,
+      "strong_calls_delta": 0
+    },
+    "B": {
+      "pairs": 12,
+      "learned_only_correct": 1,
+      "comparator_only_correct": 2,
+      "mean_correctness_delta": -0.08333333333333333,
+      "descriptive_task_bootstrap_95": [
+        -0.3333333333333333,
+        0.16666666666666666
+      ],
+      "latency_pairs": 2,
+      "mean_latency_delta_ms": -3210.9999999811407,
+      "strong_calls_delta": -12
+    },
+    "C": {
+      "pairs": 12,
+      "learned_only_correct": 0,
+      "comparator_only_correct": 4,
+      "mean_correctness_delta": -0.3333333333333333,
+      "descriptive_task_bootstrap_95": [
+        -0.5833333333333334,
+        -0.08333333333333333
+      ],
+      "latency_pairs": 2,
+      "mean_latency_delta_ms": 601.5000000188593,
+      "strong_calls_delta": 0
+    },
+    "D": {
+      "pairs": 12,
+      "learned_only_correct": 0,
+      "comparator_only_correct": 1,
+      "mean_correctness_delta": -0.08333333333333333,
+      "descriptive_task_bootstrap_95": [
+        -0.25,
+        0
+      ],
+      "latency_pairs": 2,
+      "mean_latency_delta_ms": -163.49999999511056,
+      "strong_calls_delta": -1
+    }
+  },
+  "learned_pre_dispatch_rejections": 10,
+  "accuracy_scope": "Pre-dispatch rejections count as no correct answer in paired correctness.",
+  "latency_scope": "Separate learned wave. Natural serialized residency without forced eviction. Pairing does not control run order, residency or infrastructure timing."
+}

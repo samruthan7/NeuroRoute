@@ -1,0 +1,52 @@
+[project]
+name = "neuroroute"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "alembic>=1.16,<2",
+  "fastapi>=0.115,<1",
+  "httpx>=0.28,<1",
+  "psycopg[binary]>=3.2,<4",
+  "pydantic-settings>=2.9,<3",
+  "sympy>=1.14,<2",
+  "uvicorn>=0.34,<1",
+]
+
+[project.optional-dependencies]
+nli = [
+    "onnxruntime==1.21.0",
+    "tokenizers==0.21.1",
+]
+
+[dependency-groups]
+dev = ["mypy>=1.15,<2", "pytest>=8,<10", "pytest-asyncio>=1,<2", "ruff>=0.11,<1"]
+ml = [
+    "joblib>=1.4,<2",
+    "numpy>=2,<3",
+    "pandas>=2.2,<3",
+    "scikit-learn==1.6.1",
+    "threadpoolctl>=3.5,<4",
+]
+
+[tool.uv]
+default-groups = ["dev", "ml"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+plugins = ["pydantic.mypy"]
+explicit_package_bases = true
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+module = "sympy"
+ignore_missing_imports = true

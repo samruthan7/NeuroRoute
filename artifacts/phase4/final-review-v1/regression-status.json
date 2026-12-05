@@ -1,0 +1,13 @@
+{
+  "version": "phase4-consolidated-live-v1",
+  "passed": 152,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 311.82,
+  "warnings": 6,
+  "ruff_lint": "passed",
+  "ruff_format": "passed",
+  "lock_check": "passed",
+  "mypy": "blocked_by_windows_application_control",
+  "credential_matches_in_full_log": 0
+}

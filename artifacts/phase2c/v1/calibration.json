@@ -1,0 +1,370 @@
+{
+  "nested-training": {
+    "raw": {
+      "bins": [
+        {
+          "fraction_positive": 0.13157894736842105,
+          "high": 0.25,
+          "low": 0,
+          "mean_probability": 0.14388381256873034,
+          "n": 76
+        },
+        {
+          "fraction_positive": 0.5263157894736842,
+          "high": 0.5,
+          "low": 0.25,
+          "mean_probability": 0.37973637276711125,
+          "n": 76
+        },
+        {
+          "fraction_positive": 0.4166666666666667,
+          "high": 0.75,
+          "low": 0.5,
+          "mean_probability": 0.6267950334277761,
+          "n": 24
+        },
+        {
+          "fraction_positive": 0.25,
+          "high": 1,
+          "low": 0.75,
+          "mean_probability": 0.8883992688996493,
+          "n": 4
+        }
+      ],
+      "brier": 0.21739795620954933,
+      "ece": 0.10928824057104594,
+      "log_loss": 0.6428758693293501,
+      "n": 180,
+      "negative": 119,
+      "positive": 61,
+      "probability_quantiles": [
+        0.0801434577013011,
+        0.14528737129622565,
+        0.3008960755746328,
+        0.40507479138313734,
+        0.8883992688996493
+      ]
+    },
+    "sigmoid": {
+      "bins": [
+        {
+          "fraction_positive": null,
+          "high": 0.25,
+          "low": 0,
+          "mean_probability": null,
+          "n": 0
+        },
+        {
+          "fraction_positive": 0.34705882352941175,
+          "high": 0.5,
+          "low": 0.25,
+          "mean_probability": 0.323850079040078,
+          "n": 170
+        },
+        {
+          "fraction_positive": 0.2,
+          "high": 0.75,
+          "low": 0.5,
+          "mean_probability": 0.5683851781141077,
+          "n": 10
+        },
+        {
+          "fraction_positive": null,
+          "high": 1,
+          "low": 0.75,
+          "mean_probability": null,
+          "n": 0
+        }
+      ],
+      "brier": 0.2368639417407014,
+      "ece": 0.04238521302404341,
+      "log_loss": 0.6686248606851463,
+      "n": 180,
+      "negative": 119,
+      "positive": 61,
+      "probability_quantiles": [
+        0.25865794601139597,
+        0.28811323671513017,
+        0.3342391837566015,
+        0.34652097358422423,
+        0.6430109864036225
+      ]
+    }
+  },
+  "validation": {
+    "raw": {
+      "bins": [
+        {
+          "fraction_positive": 0.0,
+          "high": 0.25,
+          "low": 0,
+          "mean_probability": 0.1284651229863436,
+          "n": 10
+        },
+        {
+          "fraction_positive": 0.3,
+          "high": 0.5,
+          "low": 0.25,
+          "mean_probability": 0.32961558481789494,
+          "n": 40
+        },
+        {
+          "fraction_positive": 0.6,
+          "high": 0.75,
+          "low": 0.5,
+          "mean_probability": 0.5653916989811447,
+          "n": 10
+        },
+        {
+          "fraction_positive": null,
+          "high": 1,
+          "low": 0.75,
+          "mean_probability": null,
+          "n": 0
+        }
+      ],
+      "brier": 0.18173676200699082,
+      "ece": 0.04692262721279644,
+      "log_loss": 0.5390106372953738,
+      "n": 60,
+      "negative": 42,
+      "positive": 18,
+      "probability_quantiles": [
+        0.1284651229863436,
+        0.26631646990615354,
+        0.27688958104396677,
+        0.4983667072774926,
+        0.6417742241321608
+      ]
+    },
+    "sigmoid": {
+      "bins": [
+        {
+          "fraction_positive": 0.0,
+          "high": 0.25,
+          "low": 0,
+          "mean_probability": 0.23617429035556917,
+          "n": 10
+        },
+        {
+          "fraction_positive": 0.36,
+          "high": 0.5,
+          "low": 0.25,
+          "mean_probability": 0.36886888396777406,
+          "n": 50
+        },
+        {
+          "fraction_positive": null,
+          "high": 0.75,
+          "low": 0.5,
+          "mean_probability": null,
+          "n": 0
+        },
+        {
+          "fraction_positive": null,
+          "high": 1,
+          "low": 0.75,
+          "mean_probability": null,
+          "n": 0
+        }
+      ],
+      "brier": 0.19176766861990707,
+      "ece": 0.04675311836573993,
+      "log_loss": 0.5687579024613122,
+      "n": 60,
+      "negative": 42,
+      "positive": 18,
+      "probability_quantiles": [
+        0.2361742903555692,
+        0.31796438001189464,
+        0.32322939826871266,
+        0.4244882235030687,
+        0.4910694038797144
+      ]
+    }
+  },
+  "validation-qwen-fast": {
+    "raw": {
+      "bins": [
+        {
+          "fraction_positive": 0.0,
+          "high": 0.25,
+          "low": 0,
+          "mean_probability": 0.1284651229863436,
+          "n": 5
+        },
+        {
+          "fraction_positive": 0.25,
+          "high": 0.5,
+          "low": 0.25,
+          "mean_probability": 0.3296155848178949,
+          "n": 20
+        },
+        {
+          "fraction_positive": 0.8,
+          "high": 0.75,
+          "low": 0.5,
+          "mean_probability": 0.5653916989811447,
+          "n": 5
+        },
+        {
+          "fraction_positive": null,
+          "high": 1,
+          "low": 0.75,
+          "mean_probability": null,
+          "n": 0
+        }
+      ],
+      "brier": 0.17009447474217762,
+      "ece": 0.11358929387946307,
+      "log_loss": 0.5148508293403148,
+      "n": 30,
+      "negative": 21,
+      "positive": 9,
+      "probability_quantiles": [
+        0.1284651229863436,
+        0.26631646990615354,
+        0.27688958104396677,
+        0.4983667072774926,
+        0.6417742241321608
+      ]
+    },
+    "sigmoid": {
+      "bins": [
+        {
+          "fraction_positive": 0.0,
+          "high": 0.25,
+          "low": 0,
+          "mean_probability": 0.2361742903555692,
+          "n": 5
+        },
+        {
+          "fraction_positive": 0.36,
+          "high": 0.5,
+          "low": 0.25,
+          "mean_probability": 0.36886888396777406,
+          "n": 25
+        },
+        {
+          "fraction_positive": null,
+          "high": 0.75,
+          "low": 0.5,
+          "mean_probability": null,
+          "n": 0
+        },
+        {
+          "fraction_positive": null,
+          "high": 1,
+          "low": 0.75,
+          "mean_probability": null,
+          "n": 0
+        }
+      ],
+      "brier": 0.1864599300289581,
+      "ece": 0.04675311836573993,
+      "log_loss": 0.5577496856470535,
+      "n": 30,
+      "negative": 21,
+      "positive": 9,
+      "probability_quantiles": [
+        0.2361742903555692,
+        0.31796438001189464,
+        0.32322939826871266,
+        0.4244882235030687,
+        0.4910694038797144
+      ]
+    }
+  },
+  "validation-qwen-strong": {
+    "raw": {
+      "bins": [
+        {
+          "fraction_positive": 0.0,
+          "high": 0.25,
+          "low": 0,
+          "mean_probability": 0.1284651229863436,
+          "n": 5
+        },
+        {
+          "fraction_positive": 0.35,
+          "high": 0.5,
+          "low": 0.25,
+          "mean_probability": 0.3296155848178949,
+          "n": 20
+        },
+        {
+          "fraction_positive": 0.4,
+          "high": 0.75,
+          "low": 0.5,
+          "mean_probability": 0.5653916989811447,
+          "n": 5
+        },
+        {
+          "fraction_positive": null,
+          "high": 1,
+          "low": 0.75,
+          "mean_probability": null,
+          "n": 0
+        }
+      ],
+      "brier": 0.193379049271804,
+      "ece": 0.06256574711598478,
+      "log_loss": 0.5631704452504326,
+      "n": 30,
+      "negative": 21,
+      "positive": 9,
+      "probability_quantiles": [
+        0.1284651229863436,
+        0.26631646990615354,
+        0.27688958104396677,
+        0.4983667072774926,
+        0.6417742241321608
+      ]
+    },
+    "sigmoid": {
+      "bins": [
+        {
+          "fraction_positive": 0.0,
+          "high": 0.25,
+          "low": 0,
+          "mean_probability": 0.2361742903555692,
+          "n": 5
+        },
+        {
+          "fraction_positive": 0.36,
+          "high": 0.5,
+          "low": 0.25,
+          "mean_probability": 0.36886888396777406,
+          "n": 25
+        },
+        {
+          "fraction_positive": null,
+          "high": 0.75,
+          "low": 0.5,
+          "mean_probability": null,
+          "n": 0
+        },
+        {
+          "fraction_positive": null,
+          "high": 1,
+          "low": 0.75,
+          "mean_probability": null,
+          "n": 0
+        }
+      ],
+      "brier": 0.19707540721085623,
+      "ece": 0.04675311836573993,
+      "log_loss": 0.5797661192755706,
+      "n": 30,
+      "negative": 21,
+      "positive": 9,
+      "probability_quantiles": [
+        0.2361742903555692,
+        0.31796438001189464,
+        0.32322939826871266,
+        0.4244882235030687,
+        0.4910694038797144
+      ]
+    }
+  }
+}

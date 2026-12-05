@@ -1,0 +1,36 @@
+# Preserve checksum-addressed evidence bytes across Git line-ending settings.
+benchmarks/datasets/neuroroute-150-v1/* -text
+artifacts/phase2a/*.jsonl -text
+artifacts/phase2a/*.json -text
+
+artifacts/phase2b/**/*.json -text
+artifacts/phase2b/*.jsonl -text
+
+artifacts/phase2c/v1/* -text whitespace=cr-at-eol
+artifacts/phase3/v1/* -text whitespace=cr-at-eol
+
+# Preserve Phase 4 evidence and source bytes referenced by its manifests.
+artifacts/phase4/** -text whitespace=cr-at-eol
+ml/evaluate/phase4_paired.py -text whitespace=cr-at-eol
+ml/evaluate/phase4_learned_arm.py -text whitespace=cr-at-eol
+ml/evaluate/phase4_complete_comparison.py -text whitespace=cr-at-eol
+ml/evaluate/phase4_compatible*.py -text whitespace=cr-at-eol
+backend/app/execution/dag.py -text whitespace=cr-at-eol
+backend/app/execution/graph_compiler.py -text whitespace=cr-at-eol
+backend/app/schemas.py -text whitespace=cr-at-eol
+
+# Keep Phase 5A evidence and sealed sources byte-for-byte reproducible.
+artifacts/phase5a/** -text whitespace=cr-at-eol
+benchmarks/runner/phase5a*.py -text whitespace=cr-at-eol
+ml/evaluate/phase5a*.py -text whitespace=cr-at-eol
+docs/BENCHMARK_PROTOCOL.md -text whitespace=cr-at-eol
+docs/PHASE_5A_ABLATION_RECOVERY_PROTOCOL.md -text whitespace=cr-at-eol
+backend/app/adapters/ollama.py -text whitespace=cr-at-eol
+backend/app/api/benchmarks.py -text whitespace=cr-at-eol
+backend/app/api/graphs.py -text whitespace=cr-at-eol
+backend/app/execution/graph_executor.py -text whitespace=cr-at-eol
+backend/app/execution/verification.py -text whitespace=cr-at-eol
+backend/app/routing/service.py -text whitespace=cr-at-eol
+ml/prepare/phase2a.py -text whitespace=cr-at-eol
+uv.lock -text whitespace=cr-at-eol
+artifacts/phase2b/models-v1/SHA256SUMS -text whitespace=cr-at-eol

@@ -1,0 +1,21 @@
+{
+  "offline_replays": 2,
+  "byte_identical": {
+    "live.jsonl": "5ee7cf1e34e76e04a4dc0dcf8c9420b155f8492f8fa0f0fc596c03d0f430c3c0",
+    "metrics.json": "57c8c8f7ec662660169ef041af13ec9108f3b72a21a9b10adf1fb4223dec6eff",
+    "scored.csv": "a0934c6c85b84043658b0f250643f37b23b0a814020ece77ef5227b96dbafaa4",
+    "metrics-extra.json": "ec8d8f11eeae10f91f461317042c2a6ece2942e22eee4ed00a840c08364b5300",
+    "learned-vs-all.json": "013ab168e4c02422150538e9038f4bfe5e97e75c9e7ad1dcd2bc8c68c6cb3a58"
+  },
+  "original_artifacts_verified": {
+    "document-ingest.json": "44a02bc62cb812159d42f75dbcb31ec25ad4291f1e2c84df8bc33b06ce1b40e8",
+    "live.jsonl": "ec42462f547469a26d4744f0f82415282b1aeb21fa7ca2cf31a66b7533a8f7fb",
+    "manifest.json": "7f06281a0011cac0d597add69421558b305831c971e1e960b4dbf5aa275a0dd8",
+    "metrics-extra.json": "c99730d1662f5aeda01b50d15769afb89f564b97fb8e8589deab714bf5d95438",
+    "metrics.json": "34ad8b5035a134a1c274ff809dcf2df126688ac0cab5c8dcc9924f447aa916c9",
+    "scored.csv": "3d27b75ceb1e415b559a6f15d464136f614ca4ce920d436522d651543725604d"
+  },
+  "frozen_runner_sha256": "3d3a5fdf7dc769412502947d3ef6c3a784ed6d59686d72d8b959bb057ace3cf4",
+  "learned_runner_sha256": "045fd3fcb2a7f4a6a2dcf6e3564166fc2f3bb192f6a6f8319073b3c041806a91",
+  "replay_runner_sha256": "3e1d4a9c21f8922e2b568843e0d2f31dceac4beb9e4dbfe62f844afa7037641b"
+}

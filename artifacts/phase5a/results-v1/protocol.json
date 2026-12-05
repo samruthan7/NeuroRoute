@@ -1,0 +1,819 @@
+{
+  "additional_policies": {
+    "F": "all tasks",
+    "G": "evidence and language tasks whose initial graph is matched",
+    "H": "evidence_grounded",
+    "I": "typed symbolic input",
+    "J": "unassisted and evidence generation"
+  },
+  "budgets": {
+    "aggregate_tokens": 304,
+    "deadline_seconds": 120,
+    "graph_attempts": 12,
+    "initial_tokens": 256,
+    "larger_model_reserve": 48,
+    "retrieval_reserve": 32,
+    "revisions": 1,
+    "verification_attempts": 2
+  },
+  "critical_preflight_passed": true,
+  "model_digests": {
+    "all-minilm:l6-v2": "1b226e2802dbb772b5fc32a58f103ca1804ef7501331012de126ab22f67475ef",
+    "qwen2.5:1.5b": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+  },
+  "ollama_version": "0.40.21",
+  "order": [
+    {
+      "policy": "A",
+      "task": "si-units-01"
+    },
+    {
+      "policy": "B",
+      "task": "si-units-01"
+    },
+    {
+      "policy": "C",
+      "task": "si-units-01"
+    },
+    {
+      "policy": "D",
+      "task": "si-units-01"
+    },
+    {
+      "policy": "E",
+      "task": "si-units-01"
+    },
+    {
+      "policy": "B",
+      "task": "extract-01"
+    },
+    {
+      "policy": "C",
+      "task": "extract-01"
+    },
+    {
+      "policy": "D",
+      "task": "extract-01"
+    },
+    {
+      "policy": "E",
+      "task": "extract-01"
+    },
+    {
+      "policy": "A",
+      "task": "extract-01"
+    },
+    {
+      "policy": "C",
+      "task": "quadratic-03"
+    },
+    {
+      "policy": "D",
+      "task": "quadratic-03"
+    },
+    {
+      "policy": "E",
+      "task": "quadratic-03"
+    },
+    {
+      "policy": "A",
+      "task": "quadratic-03"
+    },
+    {
+      "policy": "B",
+      "task": "quadratic-03"
+    },
+    {
+      "policy": "D",
+      "task": "extract-04"
+    },
+    {
+      "policy": "E",
+      "task": "extract-04"
+    },
+    {
+      "policy": "A",
+      "task": "extract-04"
+    },
+    {
+      "policy": "B",
+      "task": "extract-04"
+    },
+    {
+      "policy": "C",
+      "task": "extract-04"
+    },
+    {
+      "policy": "E",
+      "task": "quadratic-04"
+    },
+    {
+      "policy": "A",
+      "task": "quadratic-04"
+    },
+    {
+      "policy": "B",
+      "task": "quadratic-04"
+    },
+    {
+      "policy": "C",
+      "task": "quadratic-04"
+    },
+    {
+      "policy": "D",
+      "task": "quadratic-04"
+    },
+    {
+      "policy": "A",
+      "task": "si-units-05"
+    },
+    {
+      "policy": "B",
+      "task": "si-units-05"
+    },
+    {
+      "policy": "C",
+      "task": "si-units-05"
+    },
+    {
+      "policy": "D",
+      "task": "si-units-05"
+    },
+    {
+      "policy": "E",
+      "task": "si-units-05"
+    },
+    {
+      "policy": "B",
+      "task": "quadratic-02"
+    },
+    {
+      "policy": "C",
+      "task": "quadratic-02"
+    },
+    {
+      "policy": "D",
+      "task": "quadratic-02"
+    },
+    {
+      "policy": "E",
+      "task": "quadratic-02"
+    },
+    {
+      "policy": "A",
+      "task": "quadratic-02"
+    },
+    {
+      "policy": "C",
+      "task": "sets-01"
+    },
+    {
+      "policy": "D",
+      "task": "sets-01"
+    },
+    {
+      "policy": "E",
+      "task": "sets-01"
+    },
+    {
+      "policy": "A",
+      "task": "sets-01"
+    },
+    {
+      "policy": "B",
+      "task": "sets-01"
+    },
+    {
+      "policy": "D",
+      "task": "sets-02"
+    },
+    {
+      "policy": "E",
+      "task": "sets-02"
+    },
+    {
+      "policy": "A",
+      "task": "sets-02"
+    },
+    {
+      "policy": "B",
+      "task": "sets-02"
+    },
+    {
+      "policy": "C",
+      "task": "sets-02"
+    },
+    {
+      "policy": "E",
+      "task": "fractions-04"
+    },
+    {
+      "policy": "A",
+      "task": "fractions-04"
+    },
+    {
+      "policy": "B",
+      "task": "fractions-04"
+    },
+    {
+      "policy": "C",
+      "task": "fractions-04"
+    },
+    {
+      "policy": "D",
+      "task": "fractions-04"
+    },
+    {
+      "policy": "A",
+      "task": "si-units-02"
+    },
+    {
+      "policy": "B",
+      "task": "si-units-02"
+    },
+    {
+      "policy": "C",
+      "task": "si-units-02"
+    },
+    {
+      "policy": "D",
+      "task": "si-units-02"
+    },
+    {
+      "policy": "E",
+      "task": "si-units-02"
+    },
+    {
+      "policy": "B",
+      "task": "sets-05"
+    },
+    {
+      "policy": "C",
+      "task": "sets-05"
+    },
+    {
+      "policy": "D",
+      "task": "sets-05"
+    },
+    {
+      "policy": "E",
+      "task": "sets-05"
+    },
+    {
+      "policy": "A",
+      "task": "sets-05"
+    },
+    {
+      "policy": "C",
+      "task": "sets-03"
+    },
+    {
+      "policy": "D",
+      "task": "sets-03"
+    },
+    {
+      "policy": "E",
+      "task": "sets-03"
+    },
+    {
+      "policy": "A",
+      "task": "sets-03"
+    },
+    {
+      "policy": "B",
+      "task": "sets-03"
+    },
+    {
+      "policy": "D",
+      "task": "sets-04"
+    },
+    {
+      "policy": "E",
+      "task": "sets-04"
+    },
+    {
+      "policy": "A",
+      "task": "sets-04"
+    },
+    {
+      "policy": "B",
+      "task": "sets-04"
+    },
+    {
+      "policy": "C",
+      "task": "sets-04"
+    },
+    {
+      "policy": "E",
+      "task": "fractions-05"
+    },
+    {
+      "policy": "A",
+      "task": "fractions-05"
+    },
+    {
+      "policy": "B",
+      "task": "fractions-05"
+    },
+    {
+      "policy": "C",
+      "task": "fractions-05"
+    },
+    {
+      "policy": "D",
+      "task": "fractions-05"
+    },
+    {
+      "policy": "A",
+      "task": "si-units-04"
+    },
+    {
+      "policy": "B",
+      "task": "si-units-04"
+    },
+    {
+      "policy": "C",
+      "task": "si-units-04"
+    },
+    {
+      "policy": "D",
+      "task": "si-units-04"
+    },
+    {
+      "policy": "E",
+      "task": "si-units-04"
+    },
+    {
+      "policy": "B",
+      "task": "quadratic-05"
+    },
+    {
+      "policy": "C",
+      "task": "quadratic-05"
+    },
+    {
+      "policy": "D",
+      "task": "quadratic-05"
+    },
+    {
+      "policy": "E",
+      "task": "quadratic-05"
+    },
+    {
+      "policy": "A",
+      "task": "quadratic-05"
+    },
+    {
+      "policy": "C",
+      "task": "extract-02"
+    },
+    {
+      "policy": "D",
+      "task": "extract-02"
+    },
+    {
+      "policy": "E",
+      "task": "extract-02"
+    },
+    {
+      "policy": "A",
+      "task": "extract-02"
+    },
+    {
+      "policy": "B",
+      "task": "extract-02"
+    },
+    {
+      "policy": "D",
+      "task": "quadratic-01"
+    },
+    {
+      "policy": "E",
+      "task": "quadratic-01"
+    },
+    {
+      "policy": "A",
+      "task": "quadratic-01"
+    },
+    {
+      "policy": "B",
+      "task": "quadratic-01"
+    },
+    {
+      "policy": "C",
+      "task": "quadratic-01"
+    },
+    {
+      "policy": "E",
+      "task": "warehouse-revision-02"
+    },
+    {
+      "policy": "A",
+      "task": "warehouse-revision-02"
+    },
+    {
+      "policy": "B",
+      "task": "warehouse-revision-02"
+    },
+    {
+      "policy": "C",
+      "task": "warehouse-revision-02"
+    },
+    {
+      "policy": "D",
+      "task": "warehouse-revision-02"
+    },
+    {
+      "policy": "A",
+      "task": "warehouse-revision-01"
+    },
+    {
+      "policy": "B",
+      "task": "warehouse-revision-01"
+    },
+    {
+      "policy": "C",
+      "task": "warehouse-revision-01"
+    },
+    {
+      "policy": "D",
+      "task": "warehouse-revision-01"
+    },
+    {
+      "policy": "E",
+      "task": "warehouse-revision-01"
+    },
+    {
+      "policy": "B",
+      "task": "si-units-03"
+    },
+    {
+      "policy": "C",
+      "task": "si-units-03"
+    },
+    {
+      "policy": "D",
+      "task": "si-units-03"
+    },
+    {
+      "policy": "E",
+      "task": "si-units-03"
+    },
+    {
+      "policy": "A",
+      "task": "si-units-03"
+    },
+    {
+      "policy": "C",
+      "task": "extract-03"
+    },
+    {
+      "policy": "D",
+      "task": "extract-03"
+    },
+    {
+      "policy": "E",
+      "task": "extract-03"
+    },
+    {
+      "policy": "A",
+      "task": "extract-03"
+    },
+    {
+      "policy": "B",
+      "task": "extract-03"
+    },
+    {
+      "policy": "D",
+      "task": "fractions-01"
+    },
+    {
+      "policy": "E",
+      "task": "fractions-01"
+    },
+    {
+      "policy": "A",
+      "task": "fractions-01"
+    },
+    {
+      "policy": "B",
+      "task": "fractions-01"
+    },
+    {
+      "policy": "C",
+      "task": "fractions-01"
+    },
+    {
+      "policy": "E",
+      "task": "fractions-02"
+    },
+    {
+      "policy": "A",
+      "task": "fractions-02"
+    },
+    {
+      "policy": "B",
+      "task": "fractions-02"
+    },
+    {
+      "policy": "C",
+      "task": "fractions-02"
+    },
+    {
+      "policy": "D",
+      "task": "fractions-02"
+    },
+    {
+      "policy": "A",
+      "task": "warehouse-revision-03"
+    },
+    {
+      "policy": "B",
+      "task": "warehouse-revision-03"
+    },
+    {
+      "policy": "C",
+      "task": "warehouse-revision-03"
+    },
+    {
+      "policy": "D",
+      "task": "warehouse-revision-03"
+    },
+    {
+      "policy": "E",
+      "task": "warehouse-revision-03"
+    },
+    {
+      "policy": "B",
+      "task": "warehouse-revision-05"
+    },
+    {
+      "policy": "C",
+      "task": "warehouse-revision-05"
+    },
+    {
+      "policy": "D",
+      "task": "warehouse-revision-05"
+    },
+    {
+      "policy": "E",
+      "task": "warehouse-revision-05"
+    },
+    {
+      "policy": "A",
+      "task": "warehouse-revision-05"
+    },
+    {
+      "policy": "C",
+      "task": "fractions-03"
+    },
+    {
+      "policy": "D",
+      "task": "fractions-03"
+    },
+    {
+      "policy": "E",
+      "task": "fractions-03"
+    },
+    {
+      "policy": "A",
+      "task": "fractions-03"
+    },
+    {
+      "policy": "B",
+      "task": "fractions-03"
+    },
+    {
+      "policy": "D",
+      "task": "warehouse-revision-04"
+    },
+    {
+      "policy": "E",
+      "task": "warehouse-revision-04"
+    },
+    {
+      "policy": "A",
+      "task": "warehouse-revision-04"
+    },
+    {
+      "policy": "B",
+      "task": "warehouse-revision-04"
+    },
+    {
+      "policy": "C",
+      "task": "warehouse-revision-04"
+    },
+    {
+      "policy": "E",
+      "task": "extract-05"
+    },
+    {
+      "policy": "A",
+      "task": "extract-05"
+    },
+    {
+      "policy": "B",
+      "task": "extract-05"
+    },
+    {
+      "policy": "C",
+      "task": "extract-05"
+    },
+    {
+      "policy": "D",
+      "task": "extract-05"
+    }
+  ],
+  "primary_comparison": [
+    "D",
+    "B"
+  ],
+  "primary_policies": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "prompt_version": "concise-v1",
+  "residency_sequences": [
+    [
+      [
+        "cold_fast",
+        "qwen-fast",
+        "request_unload"
+      ],
+      [
+        "warm_fast",
+        "qwen-fast",
+        "natural"
+      ],
+      [
+        "fast_to_strong",
+        "qwen-strong",
+        "natural"
+      ],
+      [
+        "cold_strong",
+        "qwen-strong",
+        "request_unload"
+      ],
+      [
+        "warm_strong",
+        "qwen-strong",
+        "natural"
+      ],
+      [
+        "strong_to_fast",
+        "qwen-fast",
+        "natural"
+      ],
+      [
+        "embedding_after_fast",
+        "minilm",
+        "natural"
+      ],
+      [
+        "fast_after_embedding",
+        "qwen-fast",
+        "natural"
+      ]
+    ],
+    [
+      [
+        "cold_strong",
+        "qwen-strong",
+        "request_unload"
+      ],
+      [
+        "warm_strong",
+        "qwen-strong",
+        "natural"
+      ],
+      [
+        "strong_to_fast",
+        "qwen-fast",
+        "natural"
+      ],
+      [
+        "cold_fast",
+        "qwen-fast",
+        "request_unload"
+      ],
+      [
+        "warm_fast",
+        "qwen-fast",
+        "natural"
+      ],
+      [
+        "fast_to_strong",
+        "qwen-strong",
+        "natural"
+      ],
+      [
+        "embedding_after_strong",
+        "minilm",
+        "natural"
+      ],
+      [
+        "strong_after_embedding",
+        "qwen-strong",
+        "natural"
+      ]
+    ]
+  ],
+  "retry": {
+    "get_attempts_per_read": 3,
+    "post_same_idempotency_key_total": 3
+  },
+  "sampling": {
+    "interval_seconds": 5,
+    "scope": "Windows host and GPU 0"
+  },
+  "scorer": "phase2a-rubric-v1",
+  "sealed_at": "2026-12-05T05:48:30.265990+00:00",
+  "settings": {
+    "ollama_concurrency": 1,
+    "ollama_embedding_model": "all-minilm:l6-v2",
+    "ollama_fast_model": "qwen2.5:1.5b",
+    "ollama_num_ctx": 2048,
+    "ollama_num_predict": 256,
+    "ollama_seed": 42,
+    "ollama_strong_model": "qwen2.5:7b",
+    "ollama_temperature": 0.0
+  },
+  "source_sha256": {
+    ".runtime\\phase4-nli\\config.json": "8d9f07bf7ba54a6fc3b1962483056f94c39dcf188db4cf61843e1c88f94b2342",
+    ".runtime\\phase4-nli\\model_quint8_avx2.onnx": "21b14751a95520953bfcc607ceeb617de7cbeaeb6d60f4c8966716c743985337",
+    ".runtime\\phase4-nli\\tokenizer.json": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964",
+    "artifacts/phase2b/models-v1/SHA256SUMS": "60a53bb4badf112a96d844b1be296dc62691e052a305ad9035ed841d491e2c79",
+    "artifacts/phase2c/v1/manifest.json": "35912bd1271675623ac7bdb3b94a6a64ce9ff3508196141404430ea97db221bd",
+    "artifacts\\phase5a\\preflight-v2\\evidence.json": "f817e77b1ada5615e68698dac26816d6963dd3e25a4aec6e6070d83bb80978bd",
+    "backend/app/adapters/ollama.py": "a6015ac386ed9860ef908c46263368823bb274465500aded32d7046719d99d7f",
+    "backend/app/api/graphs.py": "3eaa978764caeca16a8f891fffae1967e7b9676c1e87dbed7127479cef8a4afc",
+    "backend/app/execution/dag.py": "bd3452d07cd472b05a90c961bb6f0cd4baaaa021ffae5f6671cf66a352872fe4",
+    "backend/app/execution/graph_compiler.py": "ca00a0ade34504fdf6be00eb697976fdc99d1b8baf74cafb7e7135423dc98794",
+    "backend/app/execution/graph_executor.py": "f73360d59134811d6fd59af3fe81382330bc6b5e55af91589867a4085978fdf3",
+    "backend/app/execution/verification.py": "bf0571abed20aec9736675d457e84da4fbd3e2a0c4b70b29d60f8466336a5e2b",
+    "backend/app/routing/service.py": "1e8a2fe3f744ca3e32753864c4d0393e46fb45b992a9f708115ed4bedc78db39",
+    "backend/app/schemas.py": "597f4e7b19ff323be8b8dce9afed3a90a8aba173827996ef402719bac34db5a7",
+    "benchmarks/runner/phase5a.py": "b3ab522b3a93984082950465bcf6fd23ddbddf8c93db6f31617d0dbee5291f7c",
+    "benchmarks/runner/phase5a_checkpoint.py": "81fc7df81244bbec16037104badd468b7a23cccfd646c1af1580533d689365e7",
+    "benchmarks/runner/phase5a_freeze.py": "6ad25386f6a16b032b26c95edd5de40dfca523085fe25cbb8066b7ea18fe5471",
+    "benchmarks/runner/phase5a_live.py": "63e41e0db77c46232e08a052e26557e90371d8e22c133dd96190575894fb0112",
+    "benchmarks/runner/phase5a_preflight.py": "cf3a9b0ab6372ab4cff48610acba18bdb525df1453424a2be9ed1c0772adf809",
+    "benchmarks/runner/phase5a_project.py": "36eb5f75792b86894bf9e9c1d3ec3e3db52511ab4ce87156229f6742ecc8e7a2",
+    "benchmarks/runner/phase5a_residency.py": "65f98f7a2142d73103ca47c34494f4bb34474f5a976616d7c8631905f1b35098",
+    "benchmarks/runner/phase5a_resources.py": "f44fa492dde034dc6dd06e29e0e6ce534d808345bd7056a1e97f760156074834",
+    "benchmarks/runner/phase5a_seal.py": "3c0bb8a23d189f1de50ab1737ec2e4edd48e68d08d89ff792ff9e4ac4cbb8066",
+    "benchmarks/runner/phase5a_stage.py": "d5ac537edcf1abeafb5f1c0660c05893641ca0c0fc0f6bd5a76baaa15f69f9cd",
+    "benchmarks\\datasets\\neuroroute-150-v1\\manifest.json": "35e5762c6aeb55c11f630624dd1a50786e4b8d64611e4e6431ee5669aa0ed39e",
+    "benchmarks\\datasets\\neuroroute-150-v1\\split-assignments.jsonl": "301f667beb67c0c016e13c54d7df17d40031d366eb8911e6faddd03594147103",
+    "docs/BENCHMARK_PROTOCOL.md": "66bc85460526ca33df2dee3ca7e9b5f6f3030fb437f99822ef9803e76b0d8905",
+    "ml/evaluate/phase4_paired.py": "3d3a5fdf7dc769412502947d3ef6c3a784ed6d59686d72d8b959bb057ace3cf4",
+    "ml/evaluate/phase5a_metrics.py": "367897f8576e1a56acff203b7851f6bf9e2d3d3f4da6e6c02efebdc42a74f667",
+    "ml/evaluate/phase5a_report.py": "e42093fb10160ba5729e76902155d39b477d2e64d54abd62357491f95a7c9ea2",
+    "ml/evaluate/phase5a_score.py": "3abd9fc637e5d20692d4a2fb81dd7f6d4a4c8520623e79f30737b46158e6fc9e",
+    "ml/evaluate/phase5a_statistics.py": "ca2f38ea34399d058fd4d875bc06f386726307c072f0652b192f77fac9cb1cb1",
+    "ml/prepare/phase2a.py": "e48cfdc4a81d1aea3deee11da46dc29d12e7bcf4eb102d722487b816f4df6d65",
+    "uv.lock": "7094c53e8b33ab06e75f8f3ac797261b05f4ea40bed0e342002ebca50c66b462"
+  },
+  "statistics": {
+    "group_bootstrap_seed": 20261201,
+    "replicates": 10000
+  },
+  "test_ids": [
+    "extract-01",
+    "extract-02",
+    "extract-03",
+    "extract-04",
+    "extract-05",
+    "fractions-01",
+    "fractions-02",
+    "fractions-03",
+    "fractions-04",
+    "fractions-05",
+    "quadratic-01",
+    "quadratic-02",
+    "quadratic-03",
+    "quadratic-04",
+    "quadratic-05",
+    "sets-01",
+    "sets-02",
+    "sets-03",
+    "sets-04",
+    "sets-05",
+    "si-units-01",
+    "si-units-02",
+    "si-units-03",
+    "si-units-04",
+    "si-units-05",
+    "warehouse-revision-01",
+    "warehouse-revision-02",
+    "warehouse-revision-03",
+    "warehouse-revision-04",
+    "warehouse-revision-05"
+  ],
+  "version": "phase5a-protocol-v1"
+}

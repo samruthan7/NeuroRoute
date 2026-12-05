@@ -1,0 +1,15 @@
+{
+  "dataset": "neuroroute-150-v1",
+  "family_counts": {
+    "test": 6,
+    "train": 18,
+    "validation": 6
+  },
+  "held_out_file_read": false,
+  "rubric": "phase2a-rubric-v1",
+  "task_counts": {
+    "test": 30,
+    "train": 90,
+    "validation": 30
+  }
+}

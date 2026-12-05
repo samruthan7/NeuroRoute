@@ -1,0 +1,57 @@
+{
+  "schema_version": "nli-cpu-probe-v1",
+  "model": "cross-encoder/nli-deberta-v3-xsmall",
+  "source_revision": "a150876",
+  "artifact_sha256": {
+    "config.json": "8d9f07bf7ba54a6fc3b1962483056f94c39dcf188db4cf61843e1c88f94b2342",
+    "tokenizer.json": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964",
+    "model_quint8_avx2.onnx": "21b14751a95520953bfcc607ceeb617de7cbeaeb6d60f4c8966716c743985337"
+  },
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "onnxruntime_version": "1.21.0",
+  "tokenizers_version": "0.21.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "batch": 3,
+  "sequence_limit": 128,
+  "id2label": {
+    "0": "contradiction",
+    "1": "entailment",
+    "2": "neutral"
+  },
+  "session_initialization_ms": 1462.0543000055477,
+  "cold_inference_ms": 30.384400015464053,
+  "warm_inference_ms": [
+    18.86810001451522,
+    23.645799985388294,
+    21.42860001185909,
+    19.78550001513213,
+    21.04339998913929
+  ],
+  "working_set_before_bytes": 37109760,
+  "working_set_after_bytes": 296759296,
+  "examples": [
+    {
+      "premise": "A child is eating an apple.",
+      "claim": "Someone is eating fruit.",
+      "expected": "entailment",
+      "label": "entailment",
+      "score": 0.9716340899467468
+    },
+    {
+      "premise": "A child is eating an apple.",
+      "claim": "The child lives in Canada.",
+      "expected": "neutral",
+      "label": "neutral",
+      "score": 0.9950443506240845
+    },
+    {
+      "premise": "A child is eating an apple.",
+      "claim": "Nobody is eating anything.",
+      "expected": "contradiction",
+      "label": "contradiction",
+      "score": 0.9996722936630249
+    }
+  ]
+}

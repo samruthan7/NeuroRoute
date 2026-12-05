@@ -1,0 +1,498 @@
+{
+  "version": "phase4-paired-development-v1",
+  "development_sha256": "4f1b486fe6b439c3013924c59c680c84a830891e3247754282aa6027483962d5",
+  "runner_sha256": "3d3a5fdf7dc769412502947d3ef6c3a784ed6d59686d72d8b959bb057ace3cf4",
+  "tasks": [
+    {
+      "id": "powers-01",
+      "group": "powers",
+      "stratum": "arithmetic",
+      "split": "train",
+      "category": "arithmetic",
+      "difficulty": "easy",
+      "prompt": "Evaluate (10 - 4)^2 + 6. Give a number or fraction only. Return only the answer.",
+      "expected": "42",
+      "scorer": "number",
+      "symbolic": {
+        "operation": "arithmetic",
+        "expression": "(10 - 4)**2 + 6"
+      },
+      "provenance": {
+        "method": "powers",
+        "seed": "20261201/powers/0",
+        "source": null,
+        "locator": null
+      }
+    },
+    {
+      "id": "fraction-equation-01",
+      "group": "fraction-equation",
+      "stratum": "algebra",
+      "split": "validation",
+      "category": "algebra",
+      "difficulty": "easy",
+      "prompt": "Find the unique real x satisfying (5*x + 6)/56 = 1. Return only the answer.",
+      "expected": "10",
+      "scorer": "number",
+      "symbolic": {
+        "operation": "solve",
+        "expression": "(5*x + 6)/56 = 1"
+      },
+      "provenance": {
+        "method": "fraction-equation",
+        "seed": "20261201/fraction-equation/0",
+        "source": null,
+        "locator": null
+      }
+    },
+    {
+      "id": "implication-01",
+      "group": "implication",
+      "stratum": "logic",
+      "split": "train",
+      "category": "logic",
+      "difficulty": "easy",
+      "prompt": "Every Dee token is a Ava token. No Ava token is a Bo token. Can a Dee token be a Bo token? Answer yes or no. Return only the answer.",
+      "expected": "no",
+      "scorer": "exact",
+      "symbolic": null,
+      "provenance": {
+        "method": "implication",
+        "seed": "20261201/implication/0",
+        "source": null,
+        "locator": null
+      }
+    },
+    {
+      "id": "filter-01",
+      "group": "filter",
+      "stratum": "structured",
+      "split": "train",
+      "category": "structured",
+      "difficulty": "easy",
+      "prompt": "Records (type/quantity): open/4, closed/5, open/12, open/5. Sum quantities of open records strictly greater than 5. Return only the answer.",
+      "expected": "12",
+      "scorer": "number",
+      "symbolic": null,
+      "provenance": {
+        "method": "filter",
+        "seed": "20261201/filter/0",
+        "source": null,
+        "locator": null
+      }
+    },
+    {
+      "id": "solar-order-01",
+      "group": "solar-order",
+      "stratum": "knowledge",
+      "split": "train",
+      "category": "factual",
+      "difficulty": "easy",
+      "prompt": "Which star do the planets of our solar system orbit? Return only the answer.",
+      "expected": "Sun",
+      "scorer": "exact",
+      "symbolic": null,
+      "provenance": {
+        "method": "source-authored",
+        "seed": null,
+        "source": "https://science.nasa.gov/solar-system/",
+        "locator": "solar-order"
+      }
+    },
+    {
+      "id": "ferry-policy-01",
+      "group": "ferry-policy",
+      "stratum": "document",
+      "split": "train",
+      "category": "evidence_grounded",
+      "difficulty": "easy",
+      "prompt": "[D1] Bikes cost 4 credits each. [D2] The last ferry departs at 19:20. [D3] A dog needs a lead. [D4] Group boarding opens 30 minutes before departure. [D5] An island resident's bike is free on Tuesdays.\nQuestion: What is the standard bike fare in credits? Give only the answer followed by one supporting citation(s) in square brackets.",
+      "expected": "4 [D1]",
+      "scorer": "citation",
+      "symbolic": null,
+      "provenance": {
+        "method": "ferry-policy",
+        "seed": "20261201/ferry-policy/0",
+        "source": null,
+        "locator": null
+      }
+    },
+    {
+      "id": "reorder-01",
+      "group": "reorder",
+      "stratum": "structured",
+      "split": "train",
+      "category": "instruction_following",
+      "difficulty": "easy",
+      "prompt": "Input words: oak, mint, pine, moss, iris. Reverse their order, then drop the last 1 word(s). Join the rest using hyphens with no spaces. Return only the answer.",
+      "expected": "iris-moss-pine-mint",
+      "scorer": "exact",
+      "symbolic": null,
+      "provenance": {
+        "method": "reorder",
+        "seed": "20261201/reorder/0",
+        "source": null,
+        "locator": null
+      }
+    },
+    {
+      "id": "batch-count-01",
+      "group": "batch-count",
+      "stratum": "arithmetic",
+      "split": "train",
+      "category": "multi_step",
+      "difficulty": "easy",
+      "prompt": "A depot receives 13 crates of 12 tiles each. It sets aside 16 tiles, then fills cartons of 4 tiles. How many full cartons can it fill? Return only the answer.",
+      "expected": "35",
+      "scorer": "number",
+      "symbolic": null,
+      "provenance": {
+        "method": "batch-count",
+        "seed": "20261201/batch-count/0",
+        "source": null,
+        "locator": null
+      }
+    },
+    {
+      "id": "powers-02",
+      "group": "powers",
+      "stratum": "arithmetic",
+      "split": "train",
+      "category": "arithmetic",
+      "difficulty": "easy",
+      "prompt": "Evaluate (5 - 14)^2 + 7. Give a number or fraction only. Return only the answer.",
+      "expected": "88",
+      "scorer": "number",
+      "symbolic": {
+        "operation": "arithmetic",
+        "expression": "(5 - 14)**2 + 7"
+      },
+      "provenance": {
+        "method": "powers",
+        "seed": "20261201/powers/1",
+        "source": null,
+        "locator": null
+      }
+    },
+    {
+      "id": "ferry-policy-02",
+      "group": "ferry-policy",
+      "stratum": "document",
+      "split": "train",
+      "category": "evidence_grounded",
+      "difficulty": "easy",
+      "prompt": "[D1] Bikes cost 4 credits each. [D2] The last ferry departs at 19:20. [D3] A dog needs a lead. [D4] Group boarding opens 30 minutes before departure. [D5] An island resident's bike is free on Tuesdays.\nQuestion: When does the last ferry depart? Give only the answer followed by one supporting citation(s) in square brackets.",
+      "expected": "19:20 [D2]",
+      "scorer": "citation",
+      "symbolic": null,
+      "provenance": {
+        "method": "ferry-policy",
+        "seed": "20261201/ferry-policy/1",
+        "source": null,
+        "locator": null
+      }
+    },
+    {
+      "id": "json-structure-fixture",
+      "category": "structured",
+      "group": "json-structure-fixture",
+      "prompt": "Return only JSON. Include string fields museum, exhibit, city, curator, accession with values Cedar Museum, Glass Birds, Hill City, Noor Lee, CT-2026-041 respectively.",
+      "expected": {
+        "museum": "Cedar Museum",
+        "exhibit": "Glass Birds",
+        "city": "Hill City",
+        "curator": "Noor Lee",
+        "accession": "CT-2026-041"
+      },
+      "required_json_fields": [
+        "museum",
+        "exhibit",
+        "city",
+        "curator",
+        "accession"
+      ],
+      "scorer": "json_exact",
+      "symbolic": null
+    },
+    {
+      "id": "retrieval-call-sign-fixture",
+      "category": "evidence_grounded",
+      "group": "retrieval-call-sign-fixture",
+      "prompt": "North Terrace field station official landing beacon call sign. This directory entry for the official landing beacon call sign for the North Terrace field station lists no assigned call sign.\nNorth Terrace station radio roster. The official landing beacon call sign is COBALT FINCH.\nWhat is the official landing beacon call sign for the North Terrace field station?\nAnswer with the call sign only.",
+      "question": "What is the official landing beacon call sign for the North Terrace field station?",
+      "chunks": [
+        "North Terrace field station official landing beacon call sign. This directory entry for the official landing beacon call sign for the North Terrace field station lists no assigned call sign.",
+        "North Terrace station radio roster. The official landing beacon call sign is COBALT FINCH."
+      ],
+      "expected": "COBALT FINCH",
+      "scorer": "exact",
+      "symbolic": null
+    }
+  ],
+  "budget": {
+    "deadline_seconds": 120,
+    "max_output_tokens": 64
+  },
+  "policies": {
+    "A": "fixed qwen-fast",
+    "B": "fixed qwen-strong",
+    "C": "capability graph",
+    "D": "capability verified graph with bounded eligible escalation",
+    "E": "authorized learned verified graph with bounded eligible escalation"
+  },
+  "settings": {
+    "ollama_fast_model": "qwen2.5:1.5b",
+    "ollama_strong_model": "qwen2.5:7b",
+    "ollama_embedding_model": "all-minilm:l6-v2",
+    "ollama_num_ctx": 2048,
+    "ollama_num_predict": 256,
+    "ollama_temperature": 0.0,
+    "ollama_seed": 42,
+    "ollama_concurrency": 1
+  },
+  "residency": "Serial execution without forced unload. Policy order rotates by task. Provider residency and loading are recorded where available.",
+  "scoring": "Original development rubric with graph symbolic wrapper removal. Synthetic JSON uses object equality. All abstentions and failures are incorrect overall.",
+  "retest": "Retry read-only polling on transient transport failure only. Never resubmit a failed generation.",
+  "order": [
+    {
+      "task": "powers-01",
+      "policy": "A"
+    },
+    {
+      "task": "powers-01",
+      "policy": "B"
+    },
+    {
+      "task": "powers-01",
+      "policy": "C"
+    },
+    {
+      "task": "powers-01",
+      "policy": "D"
+    },
+    {
+      "task": "powers-01",
+      "policy": "E"
+    },
+    {
+      "task": "fraction-equation-01",
+      "policy": "B"
+    },
+    {
+      "task": "fraction-equation-01",
+      "policy": "C"
+    },
+    {
+      "task": "fraction-equation-01",
+      "policy": "D"
+    },
+    {
+      "task": "fraction-equation-01",
+      "policy": "E"
+    },
+    {
+      "task": "fraction-equation-01",
+      "policy": "A"
+    },
+    {
+      "task": "implication-01",
+      "policy": "C"
+    },
+    {
+      "task": "implication-01",
+      "policy": "D"
+    },
+    {
+      "task": "implication-01",
+      "policy": "E"
+    },
+    {
+      "task": "implication-01",
+      "policy": "A"
+    },
+    {
+      "task": "implication-01",
+      "policy": "B"
+    },
+    {
+      "task": "filter-01",
+      "policy": "D"
+    },
+    {
+      "task": "filter-01",
+      "policy": "E"
+    },
+    {
+      "task": "filter-01",
+      "policy": "A"
+    },
+    {
+      "task": "filter-01",
+      "policy": "B"
+    },
+    {
+      "task": "filter-01",
+      "policy": "C"
+    },
+    {
+      "task": "solar-order-01",
+      "policy": "E"
+    },
+    {
+      "task": "solar-order-01",
+      "policy": "A"
+    },
+    {
+      "task": "solar-order-01",
+      "policy": "B"
+    },
+    {
+      "task": "solar-order-01",
+      "policy": "C"
+    },
+    {
+      "task": "solar-order-01",
+      "policy": "D"
+    },
+    {
+      "task": "ferry-policy-01",
+      "policy": "A"
+    },
+    {
+      "task": "ferry-policy-01",
+      "policy": "B"
+    },
+    {
+      "task": "ferry-policy-01",
+      "policy": "C"
+    },
+    {
+      "task": "ferry-policy-01",
+      "policy": "D"
+    },
+    {
+      "task": "ferry-policy-01",
+      "policy": "E"
+    },
+    {
+      "task": "reorder-01",
+      "policy": "B"
+    },
+    {
+      "task": "reorder-01",
+      "policy": "C"
+    },
+    {
+      "task": "reorder-01",
+      "policy": "D"
+    },
+    {
+      "task": "reorder-01",
+      "policy": "E"
+    },
+    {
+      "task": "reorder-01",
+      "policy": "A"
+    },
+    {
+      "task": "batch-count-01",
+      "policy": "C"
+    },
+    {
+      "task": "batch-count-01",
+      "policy": "D"
+    },
+    {
+      "task": "batch-count-01",
+      "policy": "E"
+    },
+    {
+      "task": "batch-count-01",
+      "policy": "A"
+    },
+    {
+      "task": "batch-count-01",
+      "policy": "B"
+    },
+    {
+      "task": "powers-02",
+      "policy": "D"
+    },
+    {
+      "task": "powers-02",
+      "policy": "E"
+    },
+    {
+      "task": "powers-02",
+      "policy": "A"
+    },
+    {
+      "task": "powers-02",
+      "policy": "B"
+    },
+    {
+      "task": "powers-02",
+      "policy": "C"
+    },
+    {
+      "task": "ferry-policy-02",
+      "policy": "E"
+    },
+    {
+      "task": "ferry-policy-02",
+      "policy": "A"
+    },
+    {
+      "task": "ferry-policy-02",
+      "policy": "B"
+    },
+    {
+      "task": "ferry-policy-02",
+      "policy": "C"
+    },
+    {
+      "task": "ferry-policy-02",
+      "policy": "D"
+    },
+    {
+      "task": "json-structure-fixture",
+      "policy": "A"
+    },
+    {
+      "task": "json-structure-fixture",
+      "policy": "B"
+    },
+    {
+      "task": "json-structure-fixture",
+      "policy": "C"
+    },
+    {
+      "task": "json-structure-fixture",
+      "policy": "D"
+    },
+    {
+      "task": "json-structure-fixture",
+      "policy": "E"
+    },
+    {
+      "task": "retrieval-call-sign-fixture",
+      "policy": "B"
+    },
+    {
+      "task": "retrieval-call-sign-fixture",
+      "policy": "C"
+    },
+    {
+      "task": "retrieval-call-sign-fixture",
+      "policy": "D"
+    },
+    {
+      "task": "retrieval-call-sign-fixture",
+      "policy": "E"
+    },
+    {
+      "task": "retrieval-call-sign-fixture",
+      "policy": "A"
+    }
+  ]
+}

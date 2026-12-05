@@ -1,0 +1,539 @@
+{
+  "budget": {
+    "deadline_seconds": 120,
+    "max_output_tokens": 304
+  },
+  "development_sha256": "4f1b486fe6b439c3013924c59c680c84a830891e3247754282aa6027483962d5",
+  "execution_runner_sha256": "23f7e73b02627ca25cf78126e42df63eadc22885d3b1a35cd509567d409bde3d",
+  "fixed_budget": {
+    "deadline_seconds": 120,
+    "max_output_tokens": 256
+  },
+  "frozen_utc": "2026-12-04T17:13:58.896665+00:00",
+  "larger_model_reserve": 48,
+  "max_graph_attempts": 12,
+  "max_graph_revisions": 1,
+  "max_verification_attempts": 2,
+  "order": [
+    {
+      "policy": "A",
+      "task": "powers-01"
+    },
+    {
+      "policy": "B",
+      "task": "powers-01"
+    },
+    {
+      "policy": "C",
+      "task": "powers-01"
+    },
+    {
+      "policy": "D",
+      "task": "powers-01"
+    },
+    {
+      "policy": "E",
+      "task": "powers-01"
+    },
+    {
+      "policy": "B",
+      "task": "fraction-equation-01"
+    },
+    {
+      "policy": "C",
+      "task": "fraction-equation-01"
+    },
+    {
+      "policy": "D",
+      "task": "fraction-equation-01"
+    },
+    {
+      "policy": "E",
+      "task": "fraction-equation-01"
+    },
+    {
+      "policy": "A",
+      "task": "fraction-equation-01"
+    },
+    {
+      "policy": "C",
+      "task": "implication-01"
+    },
+    {
+      "policy": "D",
+      "task": "implication-01"
+    },
+    {
+      "policy": "E",
+      "task": "implication-01"
+    },
+    {
+      "policy": "A",
+      "task": "implication-01"
+    },
+    {
+      "policy": "B",
+      "task": "implication-01"
+    },
+    {
+      "policy": "D",
+      "task": "filter-01"
+    },
+    {
+      "policy": "E",
+      "task": "filter-01"
+    },
+    {
+      "policy": "A",
+      "task": "filter-01"
+    },
+    {
+      "policy": "B",
+      "task": "filter-01"
+    },
+    {
+      "policy": "C",
+      "task": "filter-01"
+    },
+    {
+      "policy": "E",
+      "task": "solar-order-01"
+    },
+    {
+      "policy": "A",
+      "task": "solar-order-01"
+    },
+    {
+      "policy": "B",
+      "task": "solar-order-01"
+    },
+    {
+      "policy": "C",
+      "task": "solar-order-01"
+    },
+    {
+      "policy": "D",
+      "task": "solar-order-01"
+    },
+    {
+      "policy": "A",
+      "task": "ferry-policy-01"
+    },
+    {
+      "policy": "B",
+      "task": "ferry-policy-01"
+    },
+    {
+      "policy": "C",
+      "task": "ferry-policy-01"
+    },
+    {
+      "policy": "D",
+      "task": "ferry-policy-01"
+    },
+    {
+      "policy": "E",
+      "task": "ferry-policy-01"
+    },
+    {
+      "policy": "B",
+      "task": "reorder-01"
+    },
+    {
+      "policy": "C",
+      "task": "reorder-01"
+    },
+    {
+      "policy": "D",
+      "task": "reorder-01"
+    },
+    {
+      "policy": "E",
+      "task": "reorder-01"
+    },
+    {
+      "policy": "A",
+      "task": "reorder-01"
+    },
+    {
+      "policy": "C",
+      "task": "batch-count-01"
+    },
+    {
+      "policy": "D",
+      "task": "batch-count-01"
+    },
+    {
+      "policy": "E",
+      "task": "batch-count-01"
+    },
+    {
+      "policy": "A",
+      "task": "batch-count-01"
+    },
+    {
+      "policy": "B",
+      "task": "batch-count-01"
+    },
+    {
+      "policy": "D",
+      "task": "powers-02"
+    },
+    {
+      "policy": "E",
+      "task": "powers-02"
+    },
+    {
+      "policy": "A",
+      "task": "powers-02"
+    },
+    {
+      "policy": "B",
+      "task": "powers-02"
+    },
+    {
+      "policy": "C",
+      "task": "powers-02"
+    },
+    {
+      "policy": "E",
+      "task": "ferry-policy-02"
+    },
+    {
+      "policy": "A",
+      "task": "ferry-policy-02"
+    },
+    {
+      "policy": "B",
+      "task": "ferry-policy-02"
+    },
+    {
+      "policy": "C",
+      "task": "ferry-policy-02"
+    },
+    {
+      "policy": "D",
+      "task": "ferry-policy-02"
+    },
+    {
+      "policy": "A",
+      "task": "json-structure-fixture"
+    },
+    {
+      "policy": "B",
+      "task": "json-structure-fixture"
+    },
+    {
+      "policy": "C",
+      "task": "json-structure-fixture"
+    },
+    {
+      "policy": "D",
+      "task": "json-structure-fixture"
+    },
+    {
+      "policy": "E",
+      "task": "json-structure-fixture"
+    },
+    {
+      "policy": "B",
+      "task": "retrieval-call-sign-fixture"
+    },
+    {
+      "policy": "C",
+      "task": "retrieval-call-sign-fixture"
+    },
+    {
+      "policy": "D",
+      "task": "retrieval-call-sign-fixture"
+    },
+    {
+      "policy": "E",
+      "task": "retrieval-call-sign-fixture"
+    },
+    {
+      "policy": "A",
+      "task": "retrieval-call-sign-fixture"
+    }
+  ],
+  "per_generation_cap": 256,
+  "policies": {
+    "A": "fixed qwen-fast",
+    "B": "fixed qwen-strong",
+    "C": "capability graph",
+    "D": "capability verified graph with bounded eligible escalation",
+    "E": "authorized learned verified graph with bounded eligible escalation"
+  },
+  "residency": "Serial execution without forced unload. Policy order rotates by task. Provider residency and loading are recorded where available.",
+  "retest": "Retry read-only polling on transient transport failure only. Never resubmit a failed generation.",
+  "retrieval_reserve": 32,
+  "runner_sha256": "3d3a5fdf7dc769412502947d3ef6c3a784ed6d59686d72d8b959bb057ace3cf4",
+  "scoring": "Original development rubric with graph symbolic wrapper removal. Synthetic JSON uses object equality. All abstentions and failures are incorrect overall.",
+  "settings": {
+    "ollama_concurrency": 1,
+    "ollama_embedding_model": "all-minilm:l6-v2",
+    "ollama_fast_model": "qwen2.5:1.5b",
+    "ollama_num_ctx": 2048,
+    "ollama_num_predict": 256,
+    "ollama_seed": 42,
+    "ollama_strong_model": "qwen2.5:7b",
+    "ollama_temperature": 0.0
+  },
+  "source_checksums": {
+    "checksum_manifests": {
+      "artifacts\\phase4\\paired-comparison-v1\\SHA256SUMS": "03f1fdb1f894c31dc68095f627186dbf725e4ca2c1e862f6ce8212c8d768e65f",
+      "artifacts\\phase4\\paired-comparison-v2\\SHA256SUMS": "9136b999426d43c7b71aee07acddb42d3a38143193a99aecdb8e1b81f0727b5f"
+    },
+    "v1": {
+      "document-ingest.json": "44a02bc62cb812159d42f75dbcb31ec25ad4291f1e2c84df8bc33b06ce1b40e8",
+      "live.jsonl": "ec42462f547469a26d4744f0f82415282b1aeb21fa7ca2cf31a66b7533a8f7fb",
+      "manifest.json": "7f06281a0011cac0d597add69421558b305831c971e1e960b4dbf5aa275a0dd8",
+      "metrics-extra.json": "c99730d1662f5aeda01b50d15769afb89f564b97fb8e8589deab714bf5d95438",
+      "metrics.json": "34ad8b5035a134a1c274ff809dcf2df126688ac0cab5c8dcc9924f447aa916c9",
+      "scored.csv": "3d27b75ceb1e415b559a6f15d464136f614ca4ce920d436522d651543725604d"
+    },
+    "v2": {
+      "authorization.json": "dbe56c4ffd2b61d83b55e9d877e457da26b337a53b3b1f67109a4c0d5dee0616",
+      "compatibility.json": "e97196d4d727054dd9f3c4e5bc49939caed0c2abb15151a37a1a714b84191632",
+      "document-ingest.json": "44a02bc62cb812159d42f75dbcb31ec25ad4291f1e2c84df8bc33b06ce1b40e8",
+      "learned-live.jsonl": "e25608b00a03f460804811327b0e32ea4f5b093f0921f6800ff18cf9938e6446",
+      "learned-vs-all.json": "013ab168e4c02422150538e9038f4bfe5e97e75c9e7ad1dcd2bc8c68c6cb3a58",
+      "live.jsonl": "5ee7cf1e34e76e04a4dc0dcf8c9420b155f8492f8fa0f0fc596c03d0f430c3c0",
+      "manifest.json": "7f06281a0011cac0d597add69421558b305831c971e1e960b4dbf5aa275a0dd8",
+      "metrics-extra.json": "ec8d8f11eeae10f91f461317042c2a6ece2942e22eee4ed00a840c08364b5300",
+      "metrics.json": "57c8c8f7ec662660169ef041af13ec9108f3b72a21a9b10adf1fb4223dec6eff",
+      "original-live.jsonl": "ec42462f547469a26d4744f0f82415282b1aeb21fa7ca2cf31a66b7533a8f7fb",
+      "reproducibility.json": "c370a7178e1cb417c5af07dbc0b070139d0b30ba2f0db89b539b0c31fac87b52",
+      "scored.csv": "a0934c6c85b84043658b0f250643f37b23b0a814020ece77ef5227b96dbafaa4"
+    }
+  },
+  "source_manifest_sha256": "7f06281a0011cac0d597add69421558b305831c971e1e960b4dbf5aa275a0dd8",
+  "tasks": [
+    {
+      "category": "arithmetic",
+      "difficulty": "easy",
+      "expected": "42",
+      "group": "powers",
+      "id": "powers-01",
+      "prompt": "Evaluate (10 - 4)^2 + 6. Give a number or fraction only. Return only the answer.",
+      "provenance": {
+        "locator": null,
+        "method": "powers",
+        "seed": "20261201/powers/0",
+        "source": null
+      },
+      "scorer": "number",
+      "split": "train",
+      "stratum": "arithmetic",
+      "symbolic": {
+        "expression": "(10 - 4)**2 + 6",
+        "operation": "arithmetic"
+      }
+    },
+    {
+      "category": "algebra",
+      "difficulty": "easy",
+      "expected": "10",
+      "group": "fraction-equation",
+      "id": "fraction-equation-01",
+      "prompt": "Find the unique real x satisfying (5*x + 6)/56 = 1. Return only the answer.",
+      "provenance": {
+        "locator": null,
+        "method": "fraction-equation",
+        "seed": "20261201/fraction-equation/0",
+        "source": null
+      },
+      "scorer": "number",
+      "split": "validation",
+      "stratum": "algebra",
+      "symbolic": {
+        "expression": "(5*x + 6)/56 = 1",
+        "operation": "solve"
+      }
+    },
+    {
+      "category": "logic",
+      "difficulty": "easy",
+      "expected": "no",
+      "group": "implication",
+      "id": "implication-01",
+      "prompt": "Every Dee token is a Ava token. No Ava token is a Bo token. Can a Dee token be a Bo token? Answer yes or no. Return only the answer.",
+      "provenance": {
+        "locator": null,
+        "method": "implication",
+        "seed": "20261201/implication/0",
+        "source": null
+      },
+      "scorer": "exact",
+      "split": "train",
+      "stratum": "logic",
+      "symbolic": null
+    },
+    {
+      "category": "structured",
+      "difficulty": "easy",
+      "expected": "12",
+      "group": "filter",
+      "id": "filter-01",
+      "prompt": "Records (type/quantity): open/4, closed/5, open/12, open/5. Sum quantities of open records strictly greater than 5. Return only the answer.",
+      "provenance": {
+        "locator": null,
+        "method": "filter",
+        "seed": "20261201/filter/0",
+        "source": null
+      },
+      "scorer": "number",
+      "split": "train",
+      "stratum": "structured",
+      "symbolic": null
+    },
+    {
+      "category": "factual",
+      "difficulty": "easy",
+      "expected": "Sun",
+      "group": "solar-order",
+      "id": "solar-order-01",
+      "prompt": "Which star do the planets of our solar system orbit? Return only the answer.",
+      "provenance": {
+        "locator": "solar-order",
+        "method": "source-authored",
+        "seed": null,
+        "source": "https://science.nasa.gov/solar-system/"
+      },
+      "scorer": "exact",
+      "split": "train",
+      "stratum": "knowledge",
+      "symbolic": null
+    },
+    {
+      "category": "evidence_grounded",
+      "difficulty": "easy",
+      "expected": "4 [D1]",
+      "group": "ferry-policy",
+      "id": "ferry-policy-01",
+      "prompt": "[D1] Bikes cost 4 credits each. [D2] The last ferry departs at 19:20. [D3] A dog needs a lead. [D4] Group boarding opens 30 minutes before departure. [D5] An island resident's bike is free on Tuesdays.\nQuestion: What is the standard bike fare in credits? Give only the answer followed by one supporting citation(s) in square brackets.",
+      "provenance": {
+        "locator": null,
+        "method": "ferry-policy",
+        "seed": "20261201/ferry-policy/0",
+        "source": null
+      },
+      "scorer": "citation",
+      "split": "train",
+      "stratum": "document",
+      "symbolic": null
+    },
+    {
+      "category": "instruction_following",
+      "difficulty": "easy",
+      "expected": "iris-moss-pine-mint",
+      "group": "reorder",
+      "id": "reorder-01",
+      "prompt": "Input words: oak, mint, pine, moss, iris. Reverse their order, then drop the last 1 word(s). Join the rest using hyphens with no spaces. Return only the answer.",
+      "provenance": {
+        "locator": null,
+        "method": "reorder",
+        "seed": "20261201/reorder/0",
+        "source": null
+      },
+      "scorer": "exact",
+      "split": "train",
+      "stratum": "structured",
+      "symbolic": null
+    },
+    {
+      "category": "multi_step",
+      "difficulty": "easy",
+      "expected": "35",
+      "group": "batch-count",
+      "id": "batch-count-01",
+      "prompt": "A depot receives 13 crates of 12 tiles each. It sets aside 16 tiles, then fills cartons of 4 tiles. How many full cartons can it fill? Return only the answer.",
+      "provenance": {
+        "locator": null,
+        "method": "batch-count",
+        "seed": "20261201/batch-count/0",
+        "source": null
+      },
+      "scorer": "number",
+      "split": "train",
+      "stratum": "arithmetic",
+      "symbolic": null
+    },
+    {
+      "category": "arithmetic",
+      "difficulty": "easy",
+      "expected": "88",
+      "group": "powers",
+      "id": "powers-02",
+      "prompt": "Evaluate (5 - 14)^2 + 7. Give a number or fraction only. Return only the answer.",
+      "provenance": {
+        "locator": null,
+        "method": "powers",
+        "seed": "20261201/powers/1",
+        "source": null
+      },
+      "scorer": "number",
+      "split": "train",
+      "stratum": "arithmetic",
+      "symbolic": {
+        "expression": "(5 - 14)**2 + 7",
+        "operation": "arithmetic"
+      }
+    },
+    {
+      "category": "evidence_grounded",
+      "difficulty": "easy",
+      "expected": "19:20 [D2]",
+      "group": "ferry-policy",
+      "id": "ferry-policy-02",
+      "prompt": "[D1] Bikes cost 4 credits each. [D2] The last ferry departs at 19:20. [D3] A dog needs a lead. [D4] Group boarding opens 30 minutes before departure. [D5] An island resident's bike is free on Tuesdays.\nQuestion: When does the last ferry depart? Give only the answer followed by one supporting citation(s) in square brackets.",
+      "provenance": {
+        "locator": null,
+        "method": "ferry-policy",
+        "seed": "20261201/ferry-policy/1",
+        "source": null
+      },
+      "scorer": "citation",
+      "split": "train",
+      "stratum": "document",
+      "symbolic": null
+    },
+    {
+      "category": "structured",
+      "expected": {
+        "accession": "CT-2026-041",
+        "city": "Hill City",
+        "curator": "Noor Lee",
+        "exhibit": "Glass Birds",
+        "museum": "Cedar Museum"
+      },
+      "group": "json-structure-fixture",
+      "id": "json-structure-fixture",
+      "prompt": "Return only JSON. Include string fields museum, exhibit, city, curator, accession with values Cedar Museum, Glass Birds, Hill City, Noor Lee, CT-2026-041 respectively.",
+      "required_json_fields": [
+        "museum",
+        "exhibit",
+        "city",
+        "curator",
+        "accession"
+      ],
+      "scorer": "json_exact",
+      "symbolic": null
+    },
+    {
+      "category": "evidence_grounded",
+      "chunks": [
+        "North Terrace field station official landing beacon call sign. This directory entry for the official landing beacon call sign for the North Terrace field station lists no assigned call sign.",
+        "North Terrace station radio roster. The official landing beacon call sign is COBALT FINCH."
+      ],
+      "expected": "COBALT FINCH",
+      "group": "retrieval-call-sign-fixture",
+      "id": "retrieval-call-sign-fixture",
+      "prompt": "North Terrace field station official landing beacon call sign. This directory entry for the official landing beacon call sign for the North Terrace field station lists no assigned call sign.\nNorth Terrace station radio roster. The official landing beacon call sign is COBALT FINCH.\nWhat is the official landing beacon call sign for the North Terrace field station?\nAnswer with the call sign only.",
+      "question": "What is the official landing beacon call sign for the North Terrace field station?",
+      "scorer": "exact",
+      "symbolic": null
+    }
+  ],
+  "version": "phase4-paired-development-v3"
+}

@@ -1,0 +1,5 @@
+{"correct": true, "policy": "A", "status": "completed", "submission_status": 202, "task": "implication-01", "wall_ms": 7906.0000000172295}
+{"correct": false, "policy": "B", "status": "failed", "submission_status": 202, "task": "implication-01", "wall_ms": 23452.99999997951}
+{"correct": true, "policy": "C", "status": "completed", "submission_status": 202, "task": "powers-01", "wall_ms": 5436.999999976251}
+{"correct": false, "policy": "D", "status": "abstained", "submission_status": 202, "task": "retrieval-call-sign-fixture", "wall_ms": 34952.99999997951}
+{"correct": false, "policy": "E", "status": "abstained", "submission_status": 202, "task": "json-structure-fixture", "wall_ms": 25688.00000002375}

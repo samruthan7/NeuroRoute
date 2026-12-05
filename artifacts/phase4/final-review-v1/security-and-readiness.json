@@ -1,0 +1,14 @@
+{
+  "rotated_runtime_functional": true,
+  "runtime_matches_ignored_untracked_file": true,
+  "runtime_role_restricted": true,
+  "client_tls": true,
+  "forced_rls_tables": 7,
+  "owner_context_no_leak_observed": true,
+  "metadata_only_heldout_ids_checked": 30,
+  "authorized_development_owners_checked": 3,
+  "heldout_benchmark_results_visible": 0,
+  "secret_matches": 0,
+  "artifact_files_scanned": 19,
+  "active_environment_override": false
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="465" height="455" role="img" aria-label="validation-qwen-fast reliability diagram">
+<rect width="465" height="455" fill="white"/>
+<text x="56" y="24">validation-qwen-fast reliability</text>
+<path d="M56 45V385H396" fill="none" stroke="#222"/>
+<path d="M56 385L396 45" stroke="#aaa" stroke-dasharray="4 4"/>
+<g font-size="12"><text x="41" y="49">1</text><text x="41" y="389">0</text><text x="392" y="403">1</text>
+<text x="143" y="423">Mean predicted probability</text><text transform="translate(20 282) rotate(-90)">Observed fraction correct</text>
+<text x="80" y="449" fill="#265aab">Raw</text><text x="155" y="449" fill="#ad3b25">Sigmoid</text></g>
+<circle cx="99.67814181535682" cy="385.0" r="5" fill="#265aab"><title>raw, n=5</title></circle><circle cx="168.06929883808425" cy="300.0" r="5" fill="#265aab"><title>raw, n=20</title></circle><circle cx="248.2331776535892" cy="113.0" r="5" fill="#265aab"><title>raw, n=5</title></circle><circle cx="136.29925872089353" cy="385.0" r="5" fill="#ad3b25"><title>sigmoid, n=5</title></circle><circle cx="181.41542054904318" cy="262.6" r="5" fill="#ad3b25"><title>sigmoid, n=25</title></circle></svg>

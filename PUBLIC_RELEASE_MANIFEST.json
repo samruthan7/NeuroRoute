@@ -1,0 +1,2349 @@
+{
+  "source_commit": "37b5470876a54c9b82bb3df4c83cb44f251ed9cc",
+  "included": [
+    {
+      "path": ".dockerignore",
+      "bytes": 1123,
+      "sha256": "7b134f62e05ba4e45dc7ae11b7f7ce97f424cf24bf53d319bf10c61858c69d5a",
+      "provenance": "unchanged"
+    },
+    {
+      "path": ".env.example",
+      "bytes": 332,
+      "sha256": "c476ce62117a3de48806cba29ba2804336d625ffa8d31bb6f4fa16cfb22b27b2",
+      "provenance": "unchanged"
+    },
+    {
+      "path": ".env.migration.example",
+      "bytes": 93,
+      "sha256": "afc0ddb5b970aecab6c1cdefcc8b579412c7e9ac929f6ced5b01a97a226d27e0",
+      "provenance": "unchanged"
+    },
+    {
+      "path": ".env.production.example",
+      "bytes": 263,
+      "sha256": "67e55cace1e7fc6cdef9160531035c3e9579cea0a19489246d53f6d8f6a6f598",
+      "provenance": "unchanged"
+    },
+    {
+      "path": ".env.runtime.example",
+      "bytes": 191,
+      "sha256": "ba0cb3d0aaa883abebef08817f3d9a9b051bdc4dd44169a214ea6eec96d07751",
+      "provenance": "unchanged"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 1794,
+      "sha256": "65dc90106c71226e31b569ed68e592642744dbdaa700db608cab1004b5c6b9f2",
+      "provenance": "unchanged"
+    },
+    {
+      "path": ".github/workflows/validate.yml",
+      "bytes": 1671,
+      "sha256": "9ef7b3aee08b4356efdf2e64fae9bb283d923bd2ccdc57da6566a9a51441a04b",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 280,
+      "sha256": "71bcf9238efd80aea61b3f5f3f5ba286f186bd2963fffbd2a7e798195536e0f7",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11558,
+      "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6823,
+      "sha256": "0831dd957c74f2f3d091122153c672ccbc73319a38a0ef9b21e70c73bb447bca",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "alembic.ini",
+      "bytes": 98,
+      "sha256": "6b3f9f81e8e218dc9609f76092f39776898986b43fa969849bfd45b7d1724924",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/benchmarks/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/hardware_benchmark.csv",
+      "bytes": 319,
+      "sha256": "5fa76afd690268a3887d07184f04b07aea107e795eb6eed2b850c21935a617a9",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2a/development-oracle-v1.json",
+      "bytes": 1629,
+      "sha256": "57a1bf65084898acc5a0cf96ac244cc02db9de336126d5c8fc99bf0bf76e2a5b",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2a/neuroroute-150-v1-outcomes.public.jsonl",
+      "bytes": 27876,
+      "sha256": "c879c6734025c7bcde6e5c7bcea59ce3ddcca9a3a306a588985dd6833f03db52",
+      "provenance": "public addition"
+    },
+    {
+      "path": "artifacts/phase2a/throughput-v1.json",
+      "bytes": 8468,
+      "sha256": "3daccc79392b0fa052019cf819966abb43d2683623e9e37d62cf7e148147df78",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2a/validation-v1.json",
+      "bytes": 5225,
+      "sha256": "8f281e7c2bf7a7262904d55113af37403106de2c6dac6b02e3c225c01e5d46c8",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2b/development-outcomes-v1.public.jsonl",
+      "bytes": 66523,
+      "sha256": "8baf4a8043e54ce109c98edaa422a79b3c7de3eec4fc556e5ce99197709fca36",
+      "provenance": "public addition"
+    },
+    {
+      "path": "artifacts/phase2b/models-v1/SHA256SUMS",
+      "bytes": 1225,
+      "sha256": "60a53bb4badf112a96d844b1be296dc62691e052a305ad9035ed841d491e2c79",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2b/models-v1/correctness-audit.json",
+      "bytes": 100330,
+      "sha256": "69c3a46a8c6259a8ada5c506cbe6f412be0482fe69b5c7e40ad18f6fc0e09f59",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2b/models-v1/correctness.joblib",
+      "bytes": 9635,
+      "sha256": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2b/models-v1/cross-validation.json",
+      "bytes": 28896,
+      "sha256": "01dea6f25fd84d8b8558fd1f5c010948605eace92dabdc29b05f8eef4257b020",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2b/models-v1/feature-importance.json",
+      "bytes": 3797,
+      "sha256": "ca7dc00c532e8664ed58a8a4585c8340a0309639b88db7165fe81bb3133c3719",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2b/models-v1/feature-overhead.json",
+      "bytes": 4030,
+      "sha256": "acd4899ca01af5d589048957d3f2885445cccc3876218d46c81d5968fed09670",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2b/models-v1/feature-schema.json",
+      "bytes": 9594,
+      "sha256": "230dc8d5808e3257e886917f3b100dd343bf39a4428c39a44f71daf29be9ffdf",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2b/models-v1/latency-components.json",
+      "bytes": 13593,
+      "sha256": "b55c976c796db80f50f836468e766b6c9c230b8ed314105d535a6fca606d7ae7",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2b/models-v1/latency.joblib",
+      "bytes": 15532,
+      "sha256": "790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2b/models-v1/model-cards.json",
+      "bytes": 2902,
+      "sha256": "0bd7fcd27fc9797b166744db59a633e9d68204ab91d390bee2519ba16e31d8d3",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2b/models-v1/model-comparison.json",
+      "bytes": 121647,
+      "sha256": "cb662d6a96a8a79a6de8e7348ea332031fa7403f5cceaff9a7f3ac96d4f41d8f",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2b/models-v1/offline-routing.json",
+      "bytes": 34900,
+      "sha256": "e3c38886cca3fc9a9d30413f701e098927dd485045cf70642bd9a7f008493a1f",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2b/models-v1/symbolic-policy.json",
+      "bytes": 276,
+      "sha256": "1ed0074ecb5870a9eb29aae2ab06acc9ae6f4807fded5155521f6439081504b0",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2b/models-v1/training-manifest.json",
+      "bytes": 24503,
+      "sha256": "0fcc32f1a3f05eb75dbd359d0b4251a180b1f10063a886563ea62e395765b7e8",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2b/models-v1/validation-predictions.json",
+      "bytes": 64559,
+      "sha256": "c2f56dc859f86c68bbecbbbeb53613b1a12a51b67d19ad799d1def8f5136103f",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2b/persistence-v1.json",
+      "bytes": 433,
+      "sha256": "9be577a48dd232cb925fd2313ea2e309baef454ed01b2786c97ace6cb2467f36",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2b/reproduction-v1.json",
+      "bytes": 716,
+      "sha256": "d704254f0ff10ccd396d6af7cf7f7971b06555b29d79d7f41875e968c335093a",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2c/v1/SHA256SUMS",
+      "bytes": 1423,
+      "sha256": "779e5967df9fb55f3531dbe35574dfb1802b4c350cd9aacaab5a058666aaaedf",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2c/v1/calibration-validation.csv",
+      "bytes": 4981,
+      "sha256": "671e78066c953d29e2603ebf7888daa2e2c1f040723affdd465fae8725bd4135",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2c/v1/calibration.json",
+      "bytes": 8629,
+      "sha256": "5fd954229bc33f047f2b684f7514c36f9dc4a4e4e0a1aec3940528e0bc33b1f4",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2c/v1/decision-examples.json",
+      "bytes": 175733,
+      "sha256": "b3a9b73a30badd20f921d6158fc09a595ee53b936b19c0349042387a1e239df7",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2c/v1/grouped-oof.csv",
+      "bytes": 14351,
+      "sha256": "00603e54be64e01d08dfe064878d2b9c2952c7e2293cc827f81d0922c08cd017",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2c/v1/latency.json",
+      "bytes": 28501,
+      "sha256": "83087d5f83f6fd002a70427cc74e138e9d73af06992407c981f8071a03726ff3",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2c/v1/manifest.json",
+      "bytes": 1314,
+      "sha256": "35912bd1271675623ac7bdb3b94a6a64ce9ff3508196141404430ea97db221bd",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2c/v1/overhead.json",
+      "bytes": 180,
+      "sha256": "91b029fab26616fe0804b867c8fb714f526b649724b32036a99b189a28aee878",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2c/v1/policy-comparison.json",
+      "bytes": 13011,
+      "sha256": "fe6987fa02ee9d81def92f278bdcb71541c9bddf7f9c7ddd1b7ba7a2115f2d9c",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2c/v1/policy-config.json",
+      "bytes": 3330,
+      "sha256": "2a7db7c1d8cd64e87c3febaecb2940473afd69c3ad5b547116dce79cfa993151",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2c/v1/policy-predictions.json",
+      "bytes": 216288,
+      "sha256": "097e83a0977bf3081f58a187e941154723e96c4ab33a9f1ae7c5435609aa3679",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2c/v1/policy-tradeoffs.svg",
+      "bytes": 5623,
+      "sha256": "504b4d28b5fe0807dab762e9631b72a901600bd04f3197b0f601dde8a09a02c9",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2c/v1/reliability-validation-qwen-fast.svg",
+      "bytes": 1200,
+      "sha256": "346533ec70934c7b43ac6efd178165ab9091c47502ea36b77b30abe94e79f6f3",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2c/v1/reliability-validation-qwen-strong.svg",
+      "bytes": 1204,
+      "sha256": "e5bbf62166883388840e7f98277ab0df8cdc6cc4d7cb21506ae2add9d317e403",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2c/v1/reliability-validation.svg",
+      "bytes": 1183,
+      "sha256": "47951a06a41042c475352de1b3c7c5f648965c1ddc8d4aae3edc2429abe59d3b",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2c/v1/sigmoid.joblib",
+      "bytes": 879,
+      "sha256": "a7f5b96b0487970be888140e097d0b42de2304bdef3c81165a79870bbbfab589",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2c/v1/warm-execution.joblib",
+      "bytes": 54205,
+      "sha256": "6493b8411fd8e1566e8d52a4a73b26b6b0d5d7751df3d50d798f0ed4176f842e",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase2d/v1/summary.json",
+      "bytes": 4780,
+      "sha256": "7f96082f52f4f2104eb661deb1822d82ee2edd50d89a3bf00dda935b480ed21b",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase3/v1/local-panel-rerun.public.jsonl",
+      "bytes": 2326,
+      "sha256": "0187492535fdfa3ff3062b0ef28027f9f7988541c5f17d1f658f45afb7e8cce1",
+      "provenance": "public addition"
+    },
+    {
+      "path": "artifacts/phase3/v1/local-panel.public.jsonl",
+      "bytes": 2192,
+      "sha256": "bbe5b8d03151125420313ffa356181ffd32cf3dc4b7976e5c1fde125fa2e3e82",
+      "provenance": "public addition"
+    },
+    {
+      "path": "artifacts/phase3/v1/panel-summary.json",
+      "bytes": 3124,
+      "sha256": "14de738c017a730e65fdc6712d1a60e8a4993a1057f7a878f60a795b2d9eb9c0",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase3/v1/retrieval-verification.json",
+      "bytes": 113,
+      "sha256": "c21451d2e438485315f915b3341723e3f60da203439d1a901aa680c3a61e2380",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/cancellation-v1/summary.json",
+      "bytes": 3010,
+      "sha256": "b36c6927a41f912c0dc8201fa03e061d236094464ff37efe5b8650c513e79728",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/final-review-v1/regression-status.json",
+      "bytes": 302,
+      "sha256": "d50fcee4296099e38f136ae5448fa38e7565573947895256a83eb8513fd98267",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/final-review-v1/security-and-readiness.json",
+      "bytes": 442,
+      "sha256": "c35b3d43a102941f62c4abeb89c619a113653a02bcfe93804ee40dc3f6f06b00",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/larger-model-v1/panel.json",
+      "bytes": 1686,
+      "sha256": "a21dffd51667b1aa6b8706d06e92b8ecb5b1c74f23613ff2ca88a7b5a0398f90",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/larger-model-v1/verified-summary.json",
+      "bytes": 9244,
+      "sha256": "282d38024ed0fe3a6c8cda8b94ed59f3a562f98ea7efa63306a9fef2deee112b",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v1/manifest.json",
+      "bytes": 13700,
+      "sha256": "7f06281a0011cac0d597add69421558b305831c971e1e960b4dbf5aa275a0dd8",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v1/metrics-extra.json",
+      "bytes": 49551,
+      "sha256": "c99730d1662f5aeda01b50d15769afb89f564b97fb8e8589deab714bf5d95438",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v1/metrics.json",
+      "bytes": 9330,
+      "sha256": "34ad8b5035a134a1c274ff809dcf2df126688ac0cab5c8dcc9924f447aa916c9",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v1/scored.csv",
+      "bytes": 5892,
+      "sha256": "3d27b75ceb1e415b559a6f15d464136f614ca4ce920d436522d651543725604d",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v2/compatibility.json",
+      "bytes": 2304,
+      "sha256": "e97196d4d727054dd9f3c4e5bc49939caed0c2abb15151a37a1a714b84191632",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v2/learned-vs-all.json",
+      "bytes": 1843,
+      "sha256": "013ab168e4c02422150538e9038f4bfe5e97e75c9e7ad1dcd2bc8c68c6cb3a58",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v2/manifest.json",
+      "bytes": 13700,
+      "sha256": "7f06281a0011cac0d597add69421558b305831c971e1e960b4dbf5aa275a0dd8",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v2/metrics-extra.json",
+      "bytes": 49568,
+      "sha256": "ec8d8f11eeae10f91f461317042c2a6ece2942e22eee4ed00a840c08364b5300",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v2/metrics.json",
+      "bytes": 9617,
+      "sha256": "57c8c8f7ec662660169ef041af13ec9108f3b72a21a9b10adf1fb4223dec6eff",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v2/reproducibility.json",
+      "bytes": 1363,
+      "sha256": "c370a7178e1cb417c5af07dbc0b070139d0b30ba2f0db89b539b0c31fac87b52",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v2/scored.csv",
+      "bytes": 5967,
+      "sha256": "a0934c6c85b84043658b0f250643f37b23b0a814020ece77ef5227b96dbafaa4",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v3/manifest.json",
+      "bytes": 15745,
+      "sha256": "33d2843b25277716488543b531492d2337231868c599a089350ac3b7d7148747",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v3/metrics-extra.json",
+      "bytes": 52753,
+      "sha256": "a9603acdb0dc2d55f2d27cc318a419f6d942deca95a4760e5e5f46e40f86f640",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v3/metrics.json",
+      "bytes": 9848,
+      "sha256": "e242ff9ddcf0bb69b4f01f6f730a08521cf5610f71f7edce970b54deabb8ff6c",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v3/paired.json",
+      "bytes": 3018,
+      "sha256": "b3fd4a771bfc719b4029f00084370cce4b9179022a92177416306e52a9043e00",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v3/regression-status.json",
+      "bytes": 122,
+      "sha256": "1d008ee583c18b7f84e023fe1e14b0051ed96c5e5dfda32934e2aec2e32f5f77",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v3/reproducibility.json",
+      "bytes": 4931,
+      "sha256": "9edb1363a3ca5c85e28f4136672f0d1f342c28f6ea8b289448b1aa56b7d43dfa",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v3/scored.csv",
+      "bytes": 6518,
+      "sha256": "dd91d92c5c5a3383ced2838fa6d85fc0df248179338915d8b946300f8f7210df",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/recovery-v1/attempt-status.json",
+      "bytes": 940,
+      "sha256": "ee424b8986004c96e4e7b64938f404008d19905888c8dfc3094e45a9a209ff5e",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/recovery-v1/passed-summary.json",
+      "bytes": 7312,
+      "sha256": "b97bb64acf0b41f453135696af33cc6cd9cf48712bd59b5de44ead8ce638bac7",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/recovery-v1/protocol.json",
+      "bytes": 483,
+      "sha256": "d673b59e374b9da68851f1942ed06b091190cae1d9bab7f17202092ab3903c37",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/retrieval-v1/panel.json",
+      "bytes": 822,
+      "sha256": "0ba5a299853cd6ebe8e8fc5bbe5595d5a643b4be6006bf7dc80812111dd2c8b7",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/retrieval-v1/verified-summary.json",
+      "bytes": 9815,
+      "sha256": "46a4aa153bd568c7e1f377457514ffe8699d1dde332aedfda4b05011a0857efc",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "artifacts/phase4/v1/nli-cpu-probe.json",
+      "bytes": 1713,
+      "sha256": "74209a3a41597b6b76c3229941bd67d3d90b1970e439515abe166bf3039780da",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/v1/reliability-comparison.json",
+      "bytes": 32196,
+      "sha256": "9c66103a0fbdcb744e8b4e07f91fa7dac098443a76c78bbc04380ef10bce26ad",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/v2/exact-presentation-coverage.json",
+      "bytes": 90929,
+      "sha256": "5344f0008abdac36688ce457afb9bf0b3c4a6357f46435fd38f76c2a3561fd21",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/v2/nli-threshold-analysis.json",
+      "bytes": 16489,
+      "sha256": "7f49e1676988154b1e2de23630cd29d29f6471f86271cb6cfd34016196213a82",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase4/v2/rejection-audit.json",
+      "bytes": 241074,
+      "sha256": "00d09882a66692a5ff14cf313bd1e39b9b40178886e14a15e513234e107f168f",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "artifacts/phase5a/ablation-recovery-v1/PROTOCOL_SHA256",
+      "bytes": 66,
+      "sha256": "d39325d063a0515557e90e37e145330eddf3ed72eb5af2c8b549801230df0b82",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase5a/ablation-recovery-v1/SHA256SUMS",
+      "bytes": 491,
+      "sha256": "aaf26c03c203abcf2d53982c0f674d6e9ea2f8c87fd62a79d46ccf946090d628",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "artifacts/phase5a/ablation-recovery-v1/accounting.json",
+      "bytes": 143,
+      "sha256": "8a90377e1c0cbb540ab328b425b9e89f77a29d4b18ff77c8773feced920e1e8b",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase5a/ablation-recovery-v1/integrity.json",
+      "bytes": 3900,
+      "sha256": "bb12e9e1e202d8f184a57c79050849d20d8cdbceaca63c1c69da13acf6fceb3f",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase5a/ablation-recovery-v1/recovery.json",
+      "bytes": 13692,
+      "sha256": "5bf034df7119c94354067180f42cefdeb8570c1877cafd03257c78ff2f4bb6ef",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "artifacts/phase5a/ablation-recovery-v1/regression-exit.json",
+      "bytes": 59,
+      "sha256": "41682affa3396aef18ab30aab719237c0eba8b08e2358d40ea4baa19272a954c",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase5a/ablation-recovery-v1/summary.json",
+      "bytes": 17821,
+      "sha256": "e718807d1e54fac83c85256b1e93b46551d2b6cbd787d3211b27115cb54932be",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase5a/preflight-v1/development-outcomes.public.jsonl",
+      "bytes": 707,
+      "sha256": "2bc5aaedcb1b48c5c13515374fecb7e60a6f06582ea671e5ab8cd1419dae5b86",
+      "provenance": "public addition"
+    },
+    {
+      "path": "artifacts/phase5a/preflight-v1/development-strong-retry.public.jsonl",
+      "bytes": 128,
+      "sha256": "7126bb81bc82a80a957fd9c7cde7d65397261039129192b19ad28702d13f8846",
+      "provenance": "public addition"
+    },
+    {
+      "path": "artifacts/phase5a/preflight-v1/split-metadata-audit.json",
+      "bytes": 257,
+      "sha256": "8af6b4ecf1ac00a5766ffa508eb22ac456e7957f3598b82e84e5bdc22ece7fb8",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase5a/results-v1/PROTOCOL_SHA256",
+      "bytes": 66,
+      "sha256": "7a9b155180d7d9b38438fb1f038e887481d89117f263e1f208633e5455828bbf",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase5a/results-v1/SHA256SUMS",
+      "bytes": 579,
+      "sha256": "af3370115b19784e7eec9e0720e1f9bc824e2ecdb1e4ad5642f1c9959221cb6d",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "artifacts/phase5a/results-v1/accounting.json",
+      "bytes": 704,
+      "sha256": "b411118e7e203fb7b9fd53582796d1699a62716f0462aad5ede661217e6d080e",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase5a/results-v1/dataset-integrity.json",
+      "bytes": 1064,
+      "sha256": "301c38ea68a55d4dbc70722fecc6d7af184d8d4263fde66ac41483c324b3ed9c",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase5a/results-v1/protocol.json",
+      "bytes": 16949,
+      "sha256": "93fa47bfd2a75a1096e91ebb238dca52ec632006e1e248ff6bb4cf55adf97c2d",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase5a/results-v1/regression-exit.json",
+      "bytes": 51,
+      "sha256": "3f57d61f7b5df2710bdcedeb916539f5a4463c44ea2af97033b5771522deb455",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase5a/results-v1/security.json",
+      "bytes": 190,
+      "sha256": "4d82a1b7e654208621a744e775b5c3eb54d70b3571aaa1d7ae2277cb2b0587e6",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/phase5a/results-v1/summary.json",
+      "bytes": 103506,
+      "sha256": "667056fe53d123b45d76c8f72e6acfb47b033570344498ecaa2a2741fd7f321d",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "artifacts/pilot/.gitkeep",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/Dockerfile",
+      "bytes": 1805,
+      "sha256": "5323b6b66f1ae575ce372649a1d51c6633d5a05900635b8369ef575687b584a3",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/__init__.py",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/alembic/env.py",
+      "bytes": 1081,
+      "sha256": "5cd90e49e5bac707de0ca5d6aedfe6d86e5d6748683d3641c3cc54c21e16059e",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/alembic/versions/0001_foundation.py",
+      "bytes": 8525,
+      "sha256": "e67941f840e0dc2daf4ea7d873147a20ed008f29e57a3e66bb6fde0a1723b64b",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/alembic/versions/0002_routing.py",
+      "bytes": 498,
+      "sha256": "37a11cad973b0be1ab689ef080d022ecde26c2c02e4326f135c8959dd018486f",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/alembic/versions/0003_dispatch_revision.py",
+      "bytes": 628,
+      "sha256": "75d53d187cea860b42591ae7168b1d0b87d64137635890fff92f5207b31a3f97",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/alembic/versions/0004_graphs.py",
+      "bytes": 3330,
+      "sha256": "8430a5cbf235244318c2a85a34555588f3345240d362a209217199e3e563776f",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/adapters/contracts.py",
+      "bytes": 1766,
+      "sha256": "097fdf49e5c26da8d10c5543e3fe8430153167da34782b7afaa6ad9e3b8e8ed8",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/adapters/local_worker.py",
+      "bytes": 1658,
+      "sha256": "132d23c019f75ee2aa0a73d5d67cd5a0bf37de05cb8613f24d3ed086b87dbea0",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/adapters/ollama.py",
+      "bytes": 14070,
+      "sha256": "a6015ac386ed9860ef908c46263368823bb274465500aded32d7046719d99d7f",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/adapters/registry.py",
+      "bytes": 1705,
+      "sha256": "44a52409a57a81c6fe749fe0201b1a1dcdbe890f7d92292f1e4101684ad2a080",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/adapters/symbolic.py",
+      "bytes": 2849,
+      "sha256": "40d2c6df44d2e4f28639d277fead22461e1811b2eb4689935745354bc5b9e87a",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/adapters/symbolic_worker.py",
+      "bytes": 3269,
+      "sha256": "0b038aca25dbf5572756ef6a67188cad57369d84892682683ba7baccf724d89b",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/api/benchmarks.py",
+      "bytes": 2255,
+      "sha256": "320ef6bf93fa58afa0f4f1c781970733d5f210a576ceda515d8edde856ef0843",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/api/graphs.py",
+      "bytes": 35107,
+      "sha256": "0ec29f39ba729aeb80c753e2b2732d0a6882b7491b9d307db11ad22e58e48f49",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/api/host_resources.py",
+      "bytes": 3431,
+      "sha256": "4571378d9478aa44e0e03cb290e96ece70459f02653ba0e885d702b0fa17197d",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/api/middleware.py",
+      "bytes": 3239,
+      "sha256": "df7645632c4f3a1e2b65fd877a295f5884e70a958e55b0a08fc47aa2200c769e",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/api/routes.py",
+      "bytes": 8999,
+      "sha256": "d806747e320c1ff581eaf95c9a12241389ed6c91d38052ff90fd19200eb18190",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/auth/bearer.py",
+      "bytes": 1127,
+      "sha256": "158ac8d32b2e7833c5ff82a5341357716032e937617bdef1b31b034e6dcb6357",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/auth/quota.py",
+      "bytes": 767,
+      "sha256": "d8c3703e3ba26290a6c33087e55dda92d4f9a60b4b1c6a3c18c5ff05fe692bb5",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/config.py",
+      "bytes": 4773,
+      "sha256": "30e9b622df59a0f9ff45dd2a2f098b7e0c94867e4cc4829aee0d3922cd119527",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/execution/dag.py",
+      "bytes": 11591,
+      "sha256": "bd3452d07cd472b05a90c961bb6f0cd4baaaa021ffae5f6671cf66a352872fe4",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/execution/graph_compiler.py",
+      "bytes": 10103,
+      "sha256": "ca00a0ade34504fdf6be00eb697976fdc99d1b8baf74cafb7e7135423dc98794",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/execution/graph_executor.py",
+      "bytes": 16392,
+      "sha256": "f73360d59134811d6fd59af3fe81382330bc6b5e55af91589867a4085978fdf3",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/execution/guard.py",
+      "bytes": 1296,
+      "sha256": "4cd2ae4d010e64cd1e98198ec9e058138d88f14355133c87dfa01f87178849e6",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/execution/nli.py",
+      "bytes": 6957,
+      "sha256": "c39eef09e1135dbb633069c2d6a54fefffbff3e0ee1b9f8510e97666b71ce06d",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/execution/runs.py",
+      "bytes": 8199,
+      "sha256": "662570abc7b402656a6825514eabbc36d713009fdb91132614262e5bfe9c42ed",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/execution/verification.py",
+      "bytes": 15938,
+      "sha256": "bf0571abed20aec9736675d457e84da4fbd3e2a0c4b70b29d60f8466336a5e2b",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/main.py",
+      "bytes": 5516,
+      "sha256": "86436dae5fd216ef31acfb3833539cd6bf95fcfa7765bf158d33869e6eab0279",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/persistence/admin.py",
+      "bytes": 5724,
+      "sha256": "1bf48408142f56c01eb9ce3e9d04feb6e8bbf6b44943230a17421db39755b58f",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/persistence/connection.py",
+      "bytes": 1064,
+      "sha256": "dcedb7b62097524a8e0c8b84c9e732846d105850b1a7b9a6ab4db5d0ae5d6dc3",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/persistence/database.py",
+      "bytes": 11057,
+      "sha256": "cf659e08ee0316a279bf8dda83fb21041d7dff690d6588335b4f29e0c8e92670",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/persistence/graphs.py",
+      "bytes": 12497,
+      "sha256": "2421fdf473cd75698d3edf00b498aaf711897b127ac85498865b405dcc24cae6",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/routing/artifacts.py",
+      "bytes": 3764,
+      "sha256": "02fa13f62ef5152c249241acbf6e44a8a6b58d029245b2d7c8cba93cf6c012a2",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/routing/contracts.py",
+      "bytes": 3420,
+      "sha256": "24f1f743783c441bca4dc6a19ca3e0a8c45760829636681a67bd360f6b21f6f1",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/routing/service.py",
+      "bytes": 12200,
+      "sha256": "1e8a2fe3f744ca3e32753864c4d0393e46fb45b992a9f708115ed4bedc78db39",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/routing/submission.py",
+      "bytes": 7103,
+      "sha256": "e33c20f4259dfd48f502edbe3f613a933ea394ba4013f120a69c39b6c16c2a6b",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/app/schemas.py",
+      "bytes": 3980,
+      "sha256": "597f4e7b19ff323be8b8dce9afed3a90a8aba173827996ef402719bac34db5a7",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/integration/test_active_graph_cancellation.py",
+      "bytes": 18542,
+      "sha256": "c23a6de536f960fa80640751afe93b6bf6c1b0f6cb9787e7398c23fcd9deff8a",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/integration/test_live_benchmark_api.py",
+      "bytes": 2502,
+      "sha256": "ebd01601fe7c2c25801869aa2b4f624cb713fd35b3586710ab30a2efd8d17f82",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/integration/test_live_foundation.py",
+      "bytes": 10963,
+      "sha256": "fceabd77724ca038cfb3fd6084ab2655fe70c218508c6822e0a5e292c4ecff95",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/integration/test_live_phase2d.py",
+      "bytes": 2173,
+      "sha256": "2ea30ac5dee6ddbd02ae51c200f3eb9cf8bfd5de8bbcd233a63f825b56e27f19",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/integration/test_live_phase3.py",
+      "bytes": 7988,
+      "sha256": "380b6d92aa62e65771deaf5c05a52b321ec268aa008fccf85b6ee28570c1bd17",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/integration/test_live_phase4.py",
+      "bytes": 8944,
+      "sha256": "7ffb5dea3a68b3551e2d07fafba39f3afc4b122ae59b8f55ecbc69baf4e60b03",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/integration/test_live_recovery.py",
+      "bytes": 1634,
+      "sha256": "a29cf8799cca04d61482e175bb01638cecab2cb0bc4195c01b540ba814fadfa0",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/integration/test_live_studio_api.py",
+      "bytes": 3624,
+      "sha256": "864db55124f3e9d36056dce97314ae34ec3a625ffbfabb111e37151c17fd87e2",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/unit/test_database_credential_redaction.py",
+      "bytes": 3584,
+      "sha256": "0d863ce276b79a184649e338d93b3229587bdf45745729aa222c90b461dd26d7",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/unit/test_foundation.py",
+      "bytes": 11136,
+      "sha256": "c33c5554e6740189d7b61c3bc3d3ed2bc819693b8b9a1dfabd31e80d76df8870",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/unit/test_graph_dispatch_cancellation.py",
+      "bytes": 3350,
+      "sha256": "b525c763df6827540d50bfdc79db08c6399c8cd00c59f2337500451d93962f84",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/unit/test_larger_model_escalation.py",
+      "bytes": 7094,
+      "sha256": "77c3e36a309b68cb919cff83ec53446eb6ae6cd4ffaf1fd7d651e78fc4134ec0",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/unit/test_phase2a.py",
+      "bytes": 12430,
+      "sha256": "c763bfd57d4accfe3eed24049f5ed271dc387fbceabbd40e1b869b7830a48851",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/unit/test_phase2b.py",
+      "bytes": 8498,
+      "sha256": "b8244b3022a03a79dccdf08d5c51ee990a0ad9f7a774baceeabeef99d5674264",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/unit/test_phase2c.py",
+      "bytes": 9205,
+      "sha256": "4b2d7351ab172b3d6274cacc7458b4e8933fddea4d716fc32827344346a7b5e9",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/unit/test_phase2d.py",
+      "bytes": 8098,
+      "sha256": "fc8ad28dc2a8a378b77a09d8b139804fc77c646546b7d7284718601d67171ac3",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/unit/test_phase3.py",
+      "bytes": 6485,
+      "sha256": "c5f6f842b9b7041e339ff60316dd6624b6851e29cb819429683f615bf6cf4284",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/unit/test_phase4_verification.py",
+      "bytes": 14399,
+      "sha256": "3498335ef544ba00e3b80aa5c74e3239636a793ca689524a98a14316ee6c232f",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/unit/test_phase5a.py",
+      "bytes": 8104,
+      "sha256": "62b8b20c219443fe05bf4b29d607515a44f6909646e71a915de7e02b0a98d5dc",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/unit/test_phase5a_recovery.py",
+      "bytes": 3549,
+      "sha256": "7be8857cb254ea7fde163155701bc17651e025a2cc39a875a540f5118bb7287d",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/unit/test_release_configuration.py",
+      "bytes": 2215,
+      "sha256": "2bedda65fc95687eb8ee4b528f7edc2b69ea6a859f45f9af504906c4954ec1f8",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/unit/test_retrieval_escalation.py",
+      "bytes": 7563,
+      "sha256": "374e109f014dc089c1aeb4b13b77f14cc7086e8f41279578cb3605bb11ca822f",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "backend/tests/unit/test_studio_observations.py",
+      "bytes": 8014,
+      "sha256": "9cbf1bee021222016f6d28e72fe4fe6bf78555064c4e2133dcdd3136731fb64d",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/datasets/neuroroute-150-v1/development-tasks.jsonl",
+      "bytes": 59340,
+      "sha256": "4f1b486fe6b439c3013924c59c680c84a830891e3247754282aa6027483962d5",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/datasets/neuroroute-150-v1/held-out-tasks.jsonl",
+      "bytes": 14528,
+      "sha256": "8fc900f597922b865ca140fa61f11fae6ee525ac545318109dcfb6bae703ba86",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/datasets/neuroroute-150-v1/manifest.json",
+      "bytes": 1627,
+      "sha256": "35e5762c6aeb55c11f630624dd1a50786e4b8d64611e4e6431ee5669aa0ed39e",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/datasets/neuroroute-150-v1/split-assignments.jsonl",
+      "bytes": 38725,
+      "sha256": "301f667beb67c0c016e13c54d7df17d40031d366eb8911e6faddd03594147103",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/datasets/pilot-v1.json",
+      "bytes": 3435,
+      "sha256": "8048d4e4a224762ca30fc8fb84150ff1f7c28070c3202e4e342b44acce6324f1",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/phase2a_residency.py",
+      "bytes": 5273,
+      "sha256": "0e1443bbf5935da82ef9a5b8ab306c950860e9bba4e1873efe45c2fc96e9c814",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/phase2b.py",
+      "bytes": 6701,
+      "sha256": "71f1601fb683692fce893267547ca55dc65e512192f5cefec34ce46aa7aae377",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/phase2d.py",
+      "bytes": 5370,
+      "sha256": "65eedf1db8c2ed4dfa8a6004a9f7a351e505861ad29cee78425a41062475e3d3",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/phase2d_summary.py",
+      "bytes": 6989,
+      "sha256": "5b862e070969b9453573db2fd07b15502005805f124e68d5b6746e6f49ec70b6",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/phase3_live.py",
+      "bytes": 5115,
+      "sha256": "d70848cb0782cf809584c6423c8e758a335a75bb77aaa57acef60e68bf022b6c",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/phase3_local.py",
+      "bytes": 5773,
+      "sha256": "21f5e84ac54970db5a462eff75e3175cde02ba620c42f50afce46b0705dda679",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/phase3_restart.py",
+      "bytes": 4035,
+      "sha256": "7187d59c24057a7139a7840810acd6c49fcfd487042c6b57cf3abd60b3267727",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/phase5a.py",
+      "bytes": 9683,
+      "sha256": "b3ab522b3a93984082950465bcf6fd23ddbddf8c93db6f31617d0dbee5291f7c",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/phase5a_audit.py",
+      "bytes": 1821,
+      "sha256": "b0eee92ba3aaa9d579395abcde83e2fdb37fa12c938ce25029829e33d54afc7a",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/phase5a_checkpoint.py",
+      "bytes": 4961,
+      "sha256": "81fc7df81244bbec16037104badd468b7a23cccfd646c1af1580533d689365e7",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/phase5a_freeze.py",
+      "bytes": 3291,
+      "sha256": "6ad25386f6a16b032b26c95edd5de40dfca523085fe25cbb8066b7ea18fe5471",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/phase5a_live.py",
+      "bytes": 5371,
+      "sha256": "63e41e0db77c46232e08a052e26557e90371d8e22c133dd96190575894fb0112",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/phase5a_preflight.py",
+      "bytes": 5995,
+      "sha256": "cf3a9b0ab6372ab4cff48610acba18bdb525df1453424a2be9ed1c0772adf809",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/phase5a_project.py",
+      "bytes": 2175,
+      "sha256": "36eb5f75792b86894bf9e9c1d3ec3e3db52511ab4ce87156229f6742ecc8e7a2",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/phase5a_recovery.py",
+      "bytes": 11909,
+      "sha256": "43c33e0e8885fae582d135e1177993b713b9b8f29646607793052200ede171b5",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/phase5a_residency.py",
+      "bytes": 3256,
+      "sha256": "65f98f7a2142d73103ca47c34494f4bb34474f5a976616d7c8631905f1b35098",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/phase5a_resources.py",
+      "bytes": 3635,
+      "sha256": "f44fa492dde034dc6dd06e29e0e6ce534d808345bd7056a1e97f760156074834",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/phase5a_seal.py",
+      "bytes": 5757,
+      "sha256": "3c0bb8a23d189f1de50ab1737ec2e4edd48e68d08d89ff792ff9e4ac4cbb8066",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/phase5a_stage.py",
+      "bytes": 4100,
+      "sha256": "d5ac537edcf1abeafb5f1c0660c05893641ca0c0fc0f6bd5a76baaa15f69f9cd",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "benchmarks/runner/residency.py",
+      "bytes": 3049,
+      "sha256": "9ee432adf51eb15e16a93e838dddc63a69d8c08a26bc638c872ff63c010e8c20",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "compose.yaml",
+      "bytes": 1536,
+      "sha256": "93fa81cd315471f29d365b1278e43b1e89f20e4ffdfd397d2227b98be2a7be10",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/API_ROUTING_CONTRACT.md",
+      "bytes": 3592,
+      "sha256": "eccb19d97d4c1018a2959febe74931bee95977495a5ead1e461e6aab56ddec00",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 13544,
+      "sha256": "f812cd719f0310861fada16d2d3bd35784d33331287bf87e4ba892d0ad2511dc",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/BENCHMARK_API_CONTRACT.md",
+      "bytes": 859,
+      "sha256": "42f6e16f6aed669f92289d1cee7bdadcdcabc8765bec83f5f4fc3134bc6cb565",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/BENCHMARK_PROTOCOL.md",
+      "bytes": 9033,
+      "sha256": "66bc85460526ca33df2dee3ca7e9b5f6f3030fb437f99822ef9803e76b0d8905",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/CHAMPION_CHALLENGER.md",
+      "bytes": 1933,
+      "sha256": "48118027eb90e8c7da153024c359156e47ba74c298d0937899203fe1566a564c",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/CI_CD_GUIDE.md",
+      "bytes": 1676,
+      "sha256": "0c74c5fd2cf2ff5193add1d1af018574b6a3055daaa6db8fa4dec497323c4e1d",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "docs/CONFIDENCE_CALIBRATION.md",
+      "bytes": 4942,
+      "sha256": "9092551ea13847dc185c5c47c154062f44fdef704f04d8b837a4a943035ab5c0",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/DAG_ENGINE.md",
+      "bytes": 1508,
+      "sha256": "3b875314a40287c95b17bf6de24f772848f547e23afa1c9c2d5e13dfff4b8b7f",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/DATASET_CARD_PHASE_2A.md",
+      "bytes": 5223,
+      "sha256": "7258f53d8179a38fbbb1b27ff27d8b0e80a38a5102c161f48cfca2bb1ac3efaa",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/DEMO_GUIDE.md",
+      "bytes": 4149,
+      "sha256": "fb26030aca30b408660eb56fd2e9c8d7c7c306cec371c275d7a3d249935e13f9",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/DEPLOYMENT_GUIDE.md",
+      "bytes": 6664,
+      "sha256": "2d46dddbe95d461253541caa456ef077e057a3e98fa348e37c57186ac829efa8",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "docs/ESCALATION_POLICY.md",
+      "bytes": 6084,
+      "sha256": "3e15d463c9fff95248746e62e8f2421e7cbb2b3f48709969a758050c74726398",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/EVIDENCE_RETRIEVAL.md",
+      "bytes": 828,
+      "sha256": "949cca6451a451ed92b74cc71677b497cb02dc3e3bb6a74cb1ad05d70eaa4dae",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/FEATURE_ENGINEERING.md",
+      "bytes": 4763,
+      "sha256": "ae3297f6bf61bcea3617b749161043235b899504076f729f3cdd0279a3c96ec7",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/FRONTEND_API_INTEGRATION.md",
+      "bytes": 3476,
+      "sha256": "009c7c165e36123515db044cf46f427461fd5f967da3a5b0470a171af20b9400",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/FRONTEND_ARCHITECTURE.md",
+      "bytes": 2317,
+      "sha256": "6c2d25b4aef6ccb80e14314fcc69ea3647f4ab3420b793270020ef58b433ed5f",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/FRONTEND_DESIGN_SYSTEM.md",
+      "bytes": 904,
+      "sha256": "e5a1aeb98de5f6723406960ed9e7b9325dd2fa1c704d6f189ed6eaebc3ae72ec",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/FRONTEND_TESTING.md",
+      "bytes": 3359,
+      "sha256": "52859dc2c3a875d8d2d6209c5fb92f781f8ffdeac35c3929fcbba6c5490a1a01",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "docs/GRAPH_API_CONTRACT.md",
+      "bytes": 5771,
+      "sha256": "71f0435ccc6af08f53f2efdfe0dd370c0654bfec45aeef320cb019555800a049",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/GRAPH_COMPILER.md",
+      "bytes": 978,
+      "sha256": "2b071827d6400b0b9564ba7866a605af5ffe723b980ae904aa1cfccaa02771ee",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/HACKATHON_SUBMISSION_GUIDE.md",
+      "bytes": 2100,
+      "sha256": "74a0e4b8c57f0aacfc380545294744eb0b92511913bc34c9e8ea922179bf1bcb",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_PLAN.md",
+      "bytes": 14746,
+      "sha256": "5f5e5fa4ddd30d65af8ec029b4913d4a06df96fa2cb6b852db53844e765258a9",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/ML_TRAINING_REPORT.md",
+      "bytes": 4200,
+      "sha256": "65fb6345f4a060ff9962d86af69528eb6465f213acedfd57e1bca415c92995fa",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/OPERATIONS_RUNBOOK.md",
+      "bytes": 2111,
+      "sha256": "15442938bb1c0480523ca3b8bfd675590ae03c6b164523df17822d80638a3a63",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/PHASE_0_REPORT.md",
+      "bytes": 2376,
+      "sha256": "15ee48d6637aa3a3d8a6c8b08bff05a34e63285c664d62c1d38238528c5b950c",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "docs/PHASE_1_REPORT.md",
+      "bytes": 12354,
+      "sha256": "27cf6ff76cc04ec4fc865ef02752bc21f4158c20709a5ea932d171097576d295",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "docs/PHASE_2A_REPORT.md",
+      "bytes": 12880,
+      "sha256": "1e056033af2a3b82152261e2f3afadee419cce8339ee329ccccaafcc694bf336",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "docs/PHASE_2B_REPORT.md",
+      "bytes": 18133,
+      "sha256": "7f2377ed31e7569166e357c061b47dadbeeb0b49b53ef3eb241357cb3978f81a",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "docs/PHASE_2C_REPORT.md",
+      "bytes": 13056,
+      "sha256": "44b53e12809c43662898825d94e286fc4ea2de583b2acac9f71b64f4dbf75af0",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/PHASE_2D_REPORT.md",
+      "bytes": 11284,
+      "sha256": "e5da013863093f217f4ea058183a624ac0149399740d3d327073947c8e22ab2a",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "docs/PHASE_3_REPORT.md",
+      "bytes": 10192,
+      "sha256": "9ca47c90f6df21146dac08f1be8d85e9eafce0ab6c78327326599b3b35d532de",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "docs/PHASE_4_REPORT.md",
+      "bytes": 59048,
+      "sha256": "568311a3969ece4fcb94920cf4fdfd2a12d1baade5d00454664dd9876aa337a2",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "docs/PHASE_5A_ABLATION_RECOVERY_PROTOCOL.md",
+      "bytes": 4006,
+      "sha256": "049332e45104acd0d0617b755c07cc983081dbf460271ce1875c9925c7d6bdd4",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/PHASE_5A_REPORT.md",
+      "bytes": 20684,
+      "sha256": "079a3b870c333b27c017a2679ddebaac210b1387f48db566b41299af0c70a036",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "docs/PHASE_5B_REPORT.md",
+      "bytes": 21126,
+      "sha256": "c5e2f06d47b9a8d220cb87e1dd257849888604266dad135267079058142b226c",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "docs/PHASE_6_REPORT.md",
+      "bytes": 9562,
+      "sha256": "84580d31b59b09fb0769a2674238703c8a7c5e66101d631f997feb56753fcdac",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "docs/PILOT_ERROR_ANALYSIS.md",
+      "bytes": 7488,
+      "sha256": "20a0ec8165b159306d2296db06ca4cc9efd5ad662f668d8d4a21ee1abac1fc19",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "docs/POST_EXECUTION_CONFIDENCE.md",
+      "bytes": 2422,
+      "sha256": "3f3da7adcf4722b0adad15889b22d79364515e99302ae85c4c4c9164afa4206f",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/PRODUCTION_ARCHITECTURE.md",
+      "bytes": 5327,
+      "sha256": "cd416eb1ef7849aa3e079b678b75b358f10cba4de2837dbd0df95491b3743247",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "bytes": 6811,
+      "sha256": "0c75b6209e85c710644040f20aac522b16ef01a56acbdd481217148f84d91f4e",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/PUBLIC_QUICKSTART.md",
+      "bytes": 1745,
+      "sha256": "2909d11e07ffbae11d0bef3824b68700ab38b78f9fb6ff3f00f24151b26090cd",
+      "provenance": "public addition"
+    },
+    {
+      "path": "docs/PUBLIC_RELEASE.md",
+      "bytes": 2868,
+      "sha256": "c8ee2592259e50255c9e48d29d693d999d9fc80b5fe1bb973079feb09c3749ee",
+      "provenance": "public addition"
+    },
+    {
+      "path": "docs/RELEASE_CHECKLIST.md",
+      "bytes": 1402,
+      "sha256": "92fca28d92119154013c3b820b208cf7163dd8d5bc2e7eebed4fe168df3cdcd9",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/REQUIREMENTS_TRACEABILITY.md",
+      "bytes": 18660,
+      "sha256": "829237f1dc29418e63422f14fc0559f93295f949e70530f866d622f01bb4c3b8",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/RESOURCE_SCHEDULER.md",
+      "bytes": 914,
+      "sha256": "43a1e5af5d53e169ea40094ff0fb46009df1a5741b4e69b683a3003ec7097405",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/ROUTING_INTEGRATION.md",
+      "bytes": 4098,
+      "sha256": "bbb61e249fa01a70932d0de3de14b7728b130a6f0a919fb0b8b1fc26f812f315",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/ROUTING_POLICY.md",
+      "bytes": 5319,
+      "sha256": "40933fedb7ed6ceb4528f5310cb2913f4af9892f0f5449d9af6a752033cd5b3b",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/SECURITY_REVIEW.md",
+      "bytes": 3548,
+      "sha256": "5dbd13604112261549e28cff3016f49db465f1fcbe107d7158787ca7334e806a",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/THIRD_PARTY_LICENSES.md",
+      "bytes": 4398,
+      "sha256": "6c51bf15777cb2b845bcffa40966c86051f48aaa783863914dbd9e04e1f83d96",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "docs/VERIFICATION_ARCHITECTURE.md",
+      "bytes": 5097,
+      "sha256": "29aa1dd38073820033053feb58f8636c04af8d67b2eb1b0bfacda21993663a16",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/VERIFICATION_DATASET_CARD.md",
+      "bytes": 2360,
+      "sha256": "794b25809ce90e7c911aa7b482cb0d89e50caeba14efb3bfb8feb91ced4acc13",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "docs/images/phase5b/landing.png",
+      "bytes": 130655,
+      "sha256": "fc6d17b9e2e3a1a1d7b74113da90a4f3998ebb6cc6fcc4e41c88928e2e17ba8d",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/images/phase5b/resources-mobile-fixture.png",
+      "bytes": 55484,
+      "sha256": "d6b81286fcf749251179a298014916de0e1f6fa6d2b1a988eeaf106146cb870f",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "docs/licenses/scikit-learn-1.6.1.txt",
+      "bytes": 2628,
+      "sha256": "1b74e02d0cb8e6502091124787fc91695b9dd92c9cb146d9d34830f9a300ab3c",
+      "provenance": "public addition"
+    },
+    {
+      "path": "frontend/.env.studio.example",
+      "bytes": 344,
+      "sha256": "8d2e7b0a1673ab7d3cfa213494fe726de7eafbfaa83bf98fd80a6c4d0a7c12af",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/Dockerfile",
+      "bytes": 1032,
+      "sha256": "439446f746fbe5b81173ee125e7380c2515c74c5161dca6b996c8964f4e81ef4",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/app/api/session/route.ts",
+      "bytes": 1545,
+      "sha256": "e6a0533d84735428bdb51c1f2aa0aa592167f432dfb6ffc027aaf2dceda2ff00",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/app/api/studio-benchmark/route.ts",
+      "bytes": 1716,
+      "sha256": "52574d0c5d98847c6f7bd597331876e7c14cacc86b537164f0234494c5f8472b",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/app/api/studio/[...path]/route.ts",
+      "bytes": 3017,
+      "sha256": "7e59dab5ed0bab2a95b047911fafcab4c9fc95a84030ef32accfa1aaf6f801d6",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/app/layout.tsx",
+      "bytes": 401,
+      "sha256": "ce4cb94b7d26d548f026b96e5032aa1da81fb47098d5ec3e89e390bbcae320bc",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/app/login/page.tsx",
+      "bytes": 1386,
+      "sha256": "511fdbbcb5735997a4e3f1b9a56f8c3f078fa5ceee5d84b683c01f10a0821bcf",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/app/page.tsx",
+      "bytes": 3759,
+      "sha256": "30ae5eda796bbbed20684305bf608cf9d162fa1b6aee7f73f0aba8c7ddc75604",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/app/studio.css",
+      "bytes": 10064,
+      "sha256": "2b7ed0edd528f5b2a9d4b1acece6deaec57af46f59d1bac0a94a183376a3a0fd",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/app/studio/[section]/page.tsx",
+      "bytes": 420,
+      "sha256": "ac081cd503826355032c35d748e9a318080204d287dbe1e9f9d34b1bfbc9e0a8",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/app/studio/error.tsx",
+      "bytes": 254,
+      "sha256": "10be3caf234db11dc9ba1d368e514ee956dd5d5967f84bb26887e04cbc59fa0f",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/app/studio/layout.tsx",
+      "bytes": 609,
+      "sha256": "b68e1f67ef232801c5cc72e862d4029737b70f8e6a927975bb371869efb423bc",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/app/studio/page.tsx",
+      "bytes": 111,
+      "sha256": "1beb2f339cb77d9e815abf78550f5fcf1cc589721434d1af70f2a07c022baf57",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/components/benchmark.tsx",
+      "bytes": 7891,
+      "sha256": "d3a07cf4c16f07f925c8de2a3dd02850c7d212abb897ae2b54cfd7cc11ca0eb2",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/components/brand.tsx",
+      "bytes": 471,
+      "sha256": "2e064e46fd8c13db409419704ae51e97a6b928b7fd86c111bc2faf1afcb87421",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/components/diagram.tsx",
+      "bytes": 2906,
+      "sha256": "4618b06eeadb3234c6af5f96449f0f39b1e079929e8ed6a019b05600f4ce5d68",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/components/execution.tsx",
+      "bytes": 12932,
+      "sha256": "1b24e61acf76b41865774879650ed9899354e25e2176154ec86688bfde86fbd3",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/components/playground.tsx",
+      "bytes": 8923,
+      "sha256": "ed85052e47ba32ec2f85a6a987552abf12478ce915f079f169fc3d9886aba220",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/components/shell.tsx",
+      "bytes": 3646,
+      "sha256": "801f5b388c0f756a3cab318ee2da6f98f059a1038e71d008185946caccbdf191",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/components/studio-observations.tsx",
+      "bytes": 3218,
+      "sha256": "4e7e3d008781f0328f69ce86116380528e7a84666833f3c64b2d2abcf29e8e3f",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/components/studio-section.tsx",
+      "bytes": 13024,
+      "sha256": "89502194d1faa01cb8696153bdb3d658ef5e4316fbb147c21fd55d71706c3576",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/components/ui.tsx",
+      "bytes": 910,
+      "sha256": "72a272d92b6b30c06d1e909c015cea43d6078aecd666053cb65694985cc51f83",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/e2e/final-review.spec.ts",
+      "bytes": 9008,
+      "sha256": "4990fb0f30e7b933410256d16325f57fe09647eb239637a9d57878ce96c62971",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/e2e/studio.spec.ts",
+      "bytes": 13662,
+      "sha256": "ab9dbbcde83a8e3047962cb5836d5da74e846c7b967f22d7a28e8f1ea1e52fc6",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/eslint.config.mjs",
+      "bytes": 243,
+      "sha256": "c4d0facc16936394160e9e5f9d84da4a3870fb204a04fe0d13faddb157ac144b",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/instrumentation.ts",
+      "bytes": 178,
+      "sha256": "1dd4803b284547c0f9dce0f6814128dd7e39f077722ff6645119b795a1d8ce07",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/lib/client.ts",
+      "bytes": 1588,
+      "sha256": "0153929a21a0491eb9e3c62e36bacbbd58d5869494cdd2e75b90a932d3792f72",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/lib/contracts.ts",
+      "bytes": 4124,
+      "sha256": "cbad12da2c20d83a1da0eb3ee801f3795919aaafb2f66e12fc7e990bb5b00558",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/lib/examples.ts",
+      "bytes": 1248,
+      "sha256": "f2cd23819af83957d2242be647d61e293e5c37a56222bf2dc5ad71a12faf530f",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/lib/journal.ts",
+      "bytes": 3288,
+      "sha256": "0f600ef7a053a8733a04fdc4c70e13b87158bff101e583fb105067f66a237f11",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/lib/navigation.ts",
+      "bytes": 582,
+      "sha256": "36392a683c2e4ad420d5fc6fc1f7e1753835032002d4ac96d9785f55142585f2",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/lib/runtime-config.ts",
+      "bytes": 1432,
+      "sha256": "5055b64cc74851cab8e5dc60de18088a21e07fee1c74dec35926690fdb9b7749",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/lib/server.ts",
+      "bytes": 3039,
+      "sha256": "931a699dab7f4fb605f74b5eb7955e9a36ecc9f4ae5c47fc6a5c0cc0af7148e9",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/lib/startup.ts",
+      "bytes": 253,
+      "sha256": "8849ce530f74d57b6074940d9e9e38ded5b9ae100c1db883284d415839f763a4",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/lib/use-execution.ts",
+      "bytes": 2372,
+      "sha256": "35862052a75fcaa285167319d12967768224dac50acc1f1449a5f708bb841336",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/next.config.ts",
+      "bytes": 818,
+      "sha256": "bb943542eec97a92ca3166ce3882cdf6dcbff87b1b71ecd91d8f5093bb6f0def",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "bytes": 323290,
+      "sha256": "012c8076d1cb2163683df9a09baf4911ebdc1afc6b792e022bff69d30204660b",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/package.json",
+      "bytes": 1064,
+      "sha256": "a50ef03f63de93c469d49cdb32e3b3a63ae42bfc197b8dd75db1eeb3511de7e6",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/playwright.config.ts",
+      "bytes": 640,
+      "sha256": "02bb09c1687cb59c2375c2e9def247d97e3f0d5121a54bc3db277428a59c22f1",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/postcss.config.mjs",
+      "bytes": 83,
+      "sha256": "0626f9397a61cd5e1780a4512d5254e239bc4e05fe15cb34d4ab6e04f1231977",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/tests/journal.test.ts",
+      "bytes": 2496,
+      "sha256": "b54a73614421daa5d8a623139a71f0e89a6defaee3fde94dc69da36cfa0f0bc0",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/tests/runtime-config.test.ts",
+      "bytes": 1252,
+      "sha256": "a65affa33419e434172a5926393bc2fd70756501a008f38eba382c9502213e10",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/tests/ui.test.tsx",
+      "bytes": 1850,
+      "sha256": "23c508ad2bd47f688cd6e27438983e5361a374587de2ab1f18bbae3dc63e925c",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "bytes": 739,
+      "sha256": "4534560340d59610f0191f88ea2aecaf01bb67585042a20bee95955fe2bf876e",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/vitest.config.ts",
+      "bytes": 200,
+      "sha256": "e44788f075180bc8be4898afd8339863426b7854555cfcce946882faad7dbb09",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/collect/phase2a.py",
+      "bytes": 13099,
+      "sha256": "fafff7b8726a4be5d0566ddd4b76aa366d8a0803f01252ba7d05e3df893c6725",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/collect/pilot.py",
+      "bytes": 15191,
+      "sha256": "278f15118a45c10238ada6d629ed307fdaa711ccab99ed9e6b39b955fa403416",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase2a.py",
+      "bytes": 12637,
+      "sha256": "b927fa8f3c427f64a5a90d0bf2aec6aeda2ec319bdafb91ed7c357d991934db9",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase2b.py",
+      "bytes": 19710,
+      "sha256": "ef269bdd6877aafe58f69a775139d7d1303fc804a9b0510027d6056ca462a819",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase2b_persistence.py",
+      "bytes": 6720,
+      "sha256": "09a25a1c83ff8e1fd574d1f53d60c4ac79f6e14616e6621a011b801f38fcd5d0",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase2c.py",
+      "bytes": 26835,
+      "sha256": "b50724af89f465cd0aeff54676f772100f867377d78b6a75d4b970964bed6603",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase2c_estimators.py",
+      "bytes": 6367,
+      "sha256": "adc8ff18c2284d56837888a6fadd1592175c659d68a4ead2020ba849f9e0adfa",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase2c_policy.py",
+      "bytes": 9239,
+      "sha256": "c9bef4cd0a67fca4aabc1d32b3749326a93cbed27621f538b544746f5fdacd99",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase4_compatible.py",
+      "bytes": 8317,
+      "sha256": "23f7e73b02627ca25cf78126e42df63eadc22885d3b1a35cd509567d409bde3d",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase4_compatible_metrics.py",
+      "bytes": 7227,
+      "sha256": "b1c2385cbfe34a31f99978803bf6c9e3724b4522a834bf87a588eee996442e96",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase4_complete_comparison.py",
+      "bytes": 6185,
+      "sha256": "3e1d4a9c21f8922e2b568843e0d2f31dceac4beb9e4dbfe62f844afa7037641b",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase4_coverage.py",
+      "bytes": 2789,
+      "sha256": "cfbc524af47c53f13c03239d54ba1fa9b7b32546e80b49cd5635678a3afd55ff",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase4_larger_model_panel.py",
+      "bytes": 3653,
+      "sha256": "6965ded5c4cfc13a4621786376444155a2718ab31c57ecf3dccc7d467dd654f8",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase4_learned_arm.py",
+      "bytes": 7043,
+      "sha256": "045fd3fcb2a7f4a6a2dcf6e3564166fc2f3bb192f6a6f8319073b3c041806a91",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase4_nli_probe.py",
+      "bytes": 3175,
+      "sha256": "46075c1eae9c3b4459e32d79f0eac5a23ca52061c90693d33f4b31baeb8de856",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase4_nli_thresholds.py",
+      "bytes": 6556,
+      "sha256": "6137f71108d56011e90f52e9f74949cb90288eb3a568dc1d30331f7a28ad7478",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase4_paired.py",
+      "bytes": 19584,
+      "sha256": "3d3a5fdf7dc769412502947d3ef6c3a784ed6d59686d72d8b959bb057ace3cf4",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase4_paired_metrics.py",
+      "bytes": 10487,
+      "sha256": "7c581838b1d0c4f6d47a5ad6c9c0d84385ffedfc9e7f2b514529b1b99bf1f91b",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase4_recovery.py",
+      "bytes": 17304,
+      "sha256": "b24a8bdedce297bcc4e83dcdef0fadcece2900b3383f4e11a9604df1b20258f6",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase4_rejection_audit.py",
+      "bytes": 5343,
+      "sha256": "aff7426d391c8f753233506f341acf30fc5faf061b44d638141edab1a384dd04",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase4_retrieval_panel.py",
+      "bytes": 4153,
+      "sha256": "9b2003be5bee90799b211cb0868b8a76fd49c57982c5b49659d3ea53f6cdc556",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase4_retrieval_summary.py",
+      "bytes": 5724,
+      "sha256": "9e22527d4ca8aaabf3772ac38787354b6d5e64649a75b86f6ea0027cabaaabdc",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase4_verification.py",
+      "bytes": 14961,
+      "sha256": "4612da728506af2e5a5ccd614f88ba79aacacd39a1d1022a90ebd469941b3f0b",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase5a_metrics.py",
+      "bytes": 7858,
+      "sha256": "367897f8576e1a56acff203b7851f6bf9e2d3d3f4da6e6c02efebdc42a74f667",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase5a_recovery.py",
+      "bytes": 6342,
+      "sha256": "8ae650e2772573d42d764db1a3eff2f0bbad001088e32a1c2ed677647868c14a",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase5a_report.py",
+      "bytes": 8667,
+      "sha256": "e42093fb10160ba5729e76902155d39b477d2e64d54abd62357491f95a7c9ea2",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase5a_score.py",
+      "bytes": 4801,
+      "sha256": "3abd9fc637e5d20692d4a2fb81dd7f6d4a4c8520623e79f30737b46158e6fc9e",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/phase5a_statistics.py",
+      "bytes": 3862,
+      "sha256": "ca2f38ea34399d058fd4d875bc06f386726307c072f0652b192f77fac9cb1cb1",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/evaluate/pilot_audit.py",
+      "bytes": 12520,
+      "sha256": "0e808e950f701cd79c408f01ea9d3e0cf860503a61efada23794b8579988dd7d",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/prepare/phase2a.py",
+      "bytes": 13343,
+      "sha256": "e48cfdc4a81d1aea3deee11da46dc29d12e7bcf4eb102d722487b816f4df6d65",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/prepare/phase2a_tasks.py",
+      "bytes": 15191,
+      "sha256": "a654ba9d3bc36b69e0a117e1610d340f3a455d4986a0f7c7474f27d51af93919",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/train/phase2b.py",
+      "bytes": 20755,
+      "sha256": "dc3dfb477a900a64e5d69d28432c02de812156c507bfb0c68eb06f6b75818a1b",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/train/phase2b_data.py",
+      "bytes": 9821,
+      "sha256": "d9f154fd213f79ff2433085264418048b3632f7f4fe83da718ac5f817889b18f",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/train/phase2b_features.py",
+      "bytes": 6981,
+      "sha256": "0b0e26bdd1410ce2dc29e6849e194ed6c47b91e80ac1fa47d9a542160945502e",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "ml/train/phase2b_models.py",
+      "bytes": 9416,
+      "sha256": "d6a6e95e9d7a6bf43ff8e9400cc3de998f5537d43a3f23a76aa8d2bd2b9e9fb1",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 1089,
+      "sha256": "46971b5f61d5cbe1dabc1f605a52eecb9f309fc25302a5fea4f36ef92a208082",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "scripts/release_integrity.py",
+      "bytes": 1867,
+      "sha256": "2bc823871ea5ce983d45bd54e9ce810f06b8d74554eb41389d1ae0775585349d",
+      "provenance": "public adaptation"
+    },
+    {
+      "path": "scripts/release_scan.py",
+      "bytes": 5410,
+      "sha256": "35d92104d9c5b1015ef035e4119d5337bfd26d98ab9c27480b299eaf23b3a75d",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "scripts/studio.ps1",
+      "bytes": 2073,
+      "sha256": "68d03a013d2c57622c9a3a9c663b17aecfa95688bba153f0e2104bb062f5ac6c",
+      "provenance": "unchanged"
+    },
+    {
+      "path": "uv.lock",
+      "bytes": 111384,
+      "sha256": "7094c53e8b33ab06e75f8f3ac797261b05f4ea40bed0e342002ebca50c66b462",
+      "provenance": "unchanged"
+    }
+  ],
+  "omitted": [
+    {
+      "path": ".github/workflows/live-validation.yml",
+      "reason": "Private self-hosted runner and environment. The offline and container workflow is included."
+    },
+    {
+      "path": "AGENTS.md",
+      "reason": "Private checkpoint and operator workflow."
+    },
+    {
+      "path": "artifacts/phase2a/neuroroute-150-v1-outcomes.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase2a/pilot-rescored-v2.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase2a/residency-v1.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase2b/development-outcomes-v1.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase2b/feature-probes-v1.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase2d/v1/api-verification.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase2d/v1/database-verification.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase2d/v1/development.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase3/v1/SHA256SUMS",
+      "reason": "Private checkpoint manifest superseded by public export hashes for retained bytes."
+    },
+    {
+      "path": "artifacts/phase3/v1/held-out-audit.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase3/v1/lifecycle-api.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase3/v1/live-evidence.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase3/v1/local-panel-rerun.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase3/v1/local-panel.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase3/v1/migration-verification.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase3/v1/restart-replay.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase3/v1/revision-branch.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/cancellation-v1/SHA256SUMS",
+      "reason": "Private checkpoint manifest superseded by public export hashes for retained bytes."
+    },
+    {
+      "path": "artifacts/phase4/cancellation-v1/live-final.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/cancellation-v1/live.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/cancellation-v1/ollama.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/final-review-v1/SHA256SUMS",
+      "reason": "Private checkpoint manifest superseded by public export hashes for retained bytes."
+    },
+    {
+      "path": "artifacts/phase4/final-review-v1/consolidated.log",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/final-review-v1/inventory.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/larger-model-v1/SHA256SUMS",
+      "reason": "Private checkpoint manifest superseded by public export hashes for retained bytes."
+    },
+    {
+      "path": "artifacts/phase4/larger-model-v1/live.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v1/SHA256SUMS",
+      "reason": "Private checkpoint manifest superseded by public export hashes for retained bytes."
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v1/document-ingest.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v1/live.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v2/SHA256SUMS",
+      "reason": "Private checkpoint manifest superseded by public export hashes for retained bytes."
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v2/authorization.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v2/document-ingest.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v2/learned-live.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v2/live.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v2/original-live.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v3/SHA256SUMS",
+      "reason": "Private checkpoint manifest superseded by public export hashes for retained bytes."
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v3/authorization.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v3/consolidated.log",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v3/document-ingest.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v3/live.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v3/preflight.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/paired-comparison-v3/requests.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/recovery-v1/SHA256SUMS",
+      "reason": "Private checkpoint manifest superseded by public export hashes for retained bytes."
+    },
+    {
+      "path": "artifacts/phase4/recovery-v1/interrupted-prefix.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/recovery-v1/live-before-http-retest.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/recovery-v1/live-before-journal-retry.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/recovery-v1/live-before-polling.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/recovery-v1/live-before-seed-transaction.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/recovery-v1/live.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/recovery-v1/restart-attempt.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/recovery-v1/restart-before-polling.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/recovery-v1/session-pooler-checks.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/retrieval-v1/SHA256SUMS",
+      "reason": "Private checkpoint manifest superseded by public export hashes for retained bytes."
+    },
+    {
+      "path": "artifacts/phase4/retrieval-v1/budget-journal.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/retrieval-v1/live-before-dag-fix.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/retrieval-v1/live-budget-retest.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/retrieval-v1/live.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/v1/SHA256SUMS",
+      "reason": "Private checkpoint manifest superseded by public export hashes for retained bytes."
+    },
+    {
+      "path": "artifacts/phase4/v1/live-arithmetic.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/v1/live-evidence-after-selector-fix.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/v1/live-evidence-and-budget.json",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/v1/verification-development.jsonl",
+      "reason": "Raw execution, infrastructure metadata or regression logs. See retained reports and task-level projections."
+    },
+    {
+      "path": "artifacts/phase4/v2/SHA256SUMS",
+      "reason": "Private checkpoint manifest superseded by public export hashes for retained bytes."
+    },
+    {
+      "path": "artifacts/phase5a/ablation-recovery-v1/api-compatibility.json",
+      "reason": "Private execution, preflight, regression logs or workspace metadata. Protocol and aggregate results are retained."
+    },
+    {
+      "path": "artifacts/phase5a/ablation-recovery-v1/incident.json",
+      "reason": "Private execution, preflight, regression logs or workspace metadata. Protocol and aggregate results are retained."
+    },
+    {
+      "path": "artifacts/phase5a/ablation-recovery-v1/regression.log",
+      "reason": "Private execution, preflight, regression logs or workspace metadata. Protocol and aggregate results are retained."
+    },
+    {
+      "path": "artifacts/phase5a/ablation-recovery-v1/session-[redacted].json",
+      "reason": "Private execution, preflight, regression logs or workspace metadata. Protocol and aggregate results are retained."
+    },
+    {
+      "path": "artifacts/phase5a/preflight-v1/SHA256SUMS",
+      "reason": "Private checkpoint manifest superseded by public export hashes for retained bytes."
+    },
+    {
+      "path": "artifacts/phase5a/preflight-v1/development-outcomes.jsonl",
+      "reason": "Private execution, preflight, regression logs or workspace metadata. Protocol and aggregate results are retained."
+    },
+    {
+      "path": "artifacts/phase5a/preflight-v1/development-strong-retry.jsonl",
+      "reason": "Private execution, preflight, regression logs or workspace metadata. Protocol and aggregate results are retained."
+    },
+    {
+      "path": "artifacts/phase5a/preflight-v1/graph-compilation.json",
+      "reason": "Private execution, preflight, regression logs or workspace metadata. Protocol and aggregate results are retained."
+    },
+    {
+      "path": "artifacts/phase5a/preflight-v2/SHA256SUMS",
+      "reason": "Private checkpoint manifest superseded by public export hashes for retained bytes."
+    },
+    {
+      "path": "artifacts/phase5a/preflight-v2/evidence.json",
+      "reason": "Private execution, preflight, regression logs or workspace metadata. Protocol and aggregate results are retained."
+    },
+    {
+      "path": "artifacts/phase5a/results-v1/api.json",
+      "reason": "Private execution, preflight, regression logs or workspace metadata. Protocol and aggregate results are retained."
+    },
+    {
+      "path": "artifacts/phase5a/results-v1/regression-interrupted.log",
+      "reason": "Private execution, preflight, regression logs or workspace metadata. Protocol and aggregate results are retained."
+    },
+    {
+      "path": "artifacts/phase5a/results-v1/regression.log",
+      "reason": "Private execution, preflight, regression logs or workspace metadata. Protocol and aggregate results are retained."
+    },
+    {
+      "path": "docs/NeuroRoute_Master_Build_Guide.pdf",
+      "reason": "Redistribution permission for the supplied guide is unconfirmed. The implementation plan and architecture remain available."
+    }
+  ],
+  "projections": {
+    "artifacts/phase2a/neuroroute-150-v1-outcomes.jsonl": "artifacts/phase2a/neuroroute-150-v1-outcomes.public.jsonl",
+    "artifacts/phase2b/development-outcomes-v1.jsonl": "artifacts/phase2b/development-outcomes-v1.public.jsonl",
+    "artifacts/phase3/v1/local-panel.jsonl": "artifacts/phase3/v1/local-panel.public.jsonl",
+    "artifacts/phase3/v1/local-panel-rerun.jsonl": "artifacts/phase3/v1/local-panel-rerun.public.jsonl",
+    "artifacts/phase5a/preflight-v1/development-outcomes.jsonl": "artifacts/phase5a/preflight-v1/development-outcomes.public.jsonl",
+    "artifacts/phase5a/preflight-v1/development-strong-retry.jsonl": "artifacts/phase5a/preflight-v1/development-strong-retry.public.jsonl"
+  },
+  "validation_scope": "Public CI deselects the historical Phase 2C replay that requires private outcome bytes.",
+  "manifest_note": "The manifest lists all other exported files and excludes its own digest."
+}

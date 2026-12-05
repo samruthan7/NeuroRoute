@@ -1,0 +1,1383 @@
+{
+  "candidate_state": "hypothetical Qwen 1.5B resident for both candidates",
+  "observed_wall_source": "historical primary model-grouped runs",
+  "rows": [
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 6194.58399999712,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 10797.6791999972,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": false,
+          "observed_ms": 6194.58399999712,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": false,
+          "observed_ms": null,
+          "route": null
+        },
+        "rule_based": {
+          "correct": false,
+          "observed_ms": 6194.58399999712,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1789.0079559333476,
+          "probability": 0.26631646990615354
+        },
+        "qwen-strong": {
+          "predicted_ms": 10177.247273466528,
+          "probability": 0.26631646990615354
+        }
+      },
+      "task_id": "unit-price-01"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1492.86819998815,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 1946.40020000224,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": false,
+          "observed_ms": 1492.86819998815,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": false,
+          "observed_ms": null,
+          "route": null
+        },
+        "rule_based": {
+          "correct": false,
+          "observed_ms": 1492.86819998815,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1789.0079559333476,
+          "probability": 0.26631646990615354
+        },
+        "qwen-strong": {
+          "predicted_ms": 10177.247273466528,
+          "probability": 0.26631646990615354
+        }
+      },
+      "task_id": "unit-price-02"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1567.34789999609,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 1859.65600000054,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": false,
+          "observed_ms": 1567.34789999609,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": false,
+          "observed_ms": null,
+          "route": null
+        },
+        "rule_based": {
+          "correct": false,
+          "observed_ms": 1567.34789999609,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1789.0079559333476,
+          "probability": 0.26631646990615354
+        },
+        "qwen-strong": {
+          "predicted_ms": 10177.247273466528,
+          "probability": 0.26631646990615354
+        }
+      },
+      "task_id": "unit-price-03"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1760.8665000007,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 1860.79940000491,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": false,
+          "observed_ms": 1760.8665000007,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": false,
+          "observed_ms": null,
+          "route": null
+        },
+        "rule_based": {
+          "correct": false,
+          "observed_ms": 1760.8665000007,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1789.0079559333476,
+          "probability": 0.26631646990615354
+        },
+        "qwen-strong": {
+          "predicted_ms": 10177.247273466528,
+          "probability": 0.26631646990615354
+        }
+      },
+      "task_id": "unit-price-04"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1679.98739999894,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 1830.6797999976,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": false,
+          "observed_ms": 1679.98739999894,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": false,
+          "observed_ms": null,
+          "route": null
+        },
+        "rule_based": {
+          "correct": false,
+          "observed_ms": 1679.98739999894,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1789.0079559333476,
+          "probability": 0.26631646990615354
+        },
+        "qwen-strong": {
+          "predicted_ms": 10177.247273466528,
+          "probability": 0.26631646990615354
+        }
+      },
+      "task_id": "unit-price-05"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1766.99350000126,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 4705.70779999252,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": true,
+          "observed_ms": 1751.51060000644,
+          "route": "symbolic"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 1751.51060000644,
+          "route": "symbolic"
+        },
+        "rule_based": {
+          "correct": true,
+          "observed_ms": 1751.51060000644,
+          "route": "symbolic"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong",
+        "symbolic"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1789.0079559333476,
+          "probability": 0.1284651229863436
+        },
+        "qwen-strong": {
+          "predicted_ms": 10157.345599377302,
+          "probability": 0.1284651229863436
+        }
+      },
+      "task_id": "fraction-equation-01"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1687.9304000031,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 2162.33490000013,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": true,
+          "observed_ms": 1840.27889999561,
+          "route": "symbolic"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 1840.27889999561,
+          "route": "symbolic"
+        },
+        "rule_based": {
+          "correct": true,
+          "observed_ms": 1840.27889999561,
+          "route": "symbolic"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong",
+        "symbolic"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1789.0079559333476,
+          "probability": 0.1284651229863436
+        },
+        "qwen-strong": {
+          "predicted_ms": 10157.345599377302,
+          "probability": 0.1284651229863436
+        }
+      },
+      "task_id": "fraction-equation-02"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1876.29490000836,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 2315.99149999965,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": true,
+          "observed_ms": 1706.07889999519,
+          "route": "symbolic"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 1706.07889999519,
+          "route": "symbolic"
+        },
+        "rule_based": {
+          "correct": true,
+          "observed_ms": 1706.07889999519,
+          "route": "symbolic"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong",
+        "symbolic"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1789.0079559333476,
+          "probability": 0.1284651229863436
+        },
+        "qwen-strong": {
+          "predicted_ms": 10157.345599377302,
+          "probability": 0.1284651229863436
+        }
+      },
+      "task_id": "fraction-equation-03"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1889.42189999216,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 2032.07579998707,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": true,
+          "observed_ms": 1828.78429999982,
+          "route": "symbolic"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 1828.78429999982,
+          "route": "symbolic"
+        },
+        "rule_based": {
+          "correct": true,
+          "observed_ms": 1828.78429999982,
+          "route": "symbolic"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong",
+        "symbolic"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1789.0079559333476,
+          "probability": 0.1284651229863436
+        },
+        "qwen-strong": {
+          "predicted_ms": 10157.345599377302,
+          "probability": 0.1284651229863436
+        }
+      },
+      "task_id": "fraction-equation-04"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1739.88290000125,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 2740.34620000748,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": true,
+          "observed_ms": 1766.4616000111,
+          "route": "symbolic"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 1766.4616000111,
+          "route": "symbolic"
+        },
+        "rule_based": {
+          "correct": true,
+          "observed_ms": 1766.4616000111,
+          "route": "symbolic"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong",
+        "symbolic"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1789.0079559333476,
+          "probability": 0.1284651229863436
+        },
+        "qwen-strong": {
+          "predicted_ms": 10157.345599377302,
+          "probability": 0.1284651229863436
+        }
+      },
+      "task_id": "fraction-equation-05"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1665.6537999952,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": true,
+          "observed_ms": 1788.21169999719,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": false,
+          "observed_ms": 1665.6537999952,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 1788.21169999719,
+          "route": "qwen-strong"
+        },
+        "rule_based": {
+          "correct": false,
+          "observed_ms": 1665.6537999952,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1789.0079559333476,
+          "probability": 0.26631646990615354
+        },
+        "qwen-strong": {
+          "predicted_ms": 10177.247273466528,
+          "probability": 0.26631646990615354
+        }
+      },
+      "task_id": "truth-table-01"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": true,
+          "observed_ms": 1664.95079999731,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 2154.75609998975,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": true,
+          "observed_ms": 1664.95079999731,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 1664.95079999731,
+          "route": "qwen-fast"
+        },
+        "rule_based": {
+          "correct": true,
+          "observed_ms": 1664.95079999731,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1789.0079559333476,
+          "probability": 0.26631646990615354
+        },
+        "qwen-strong": {
+          "predicted_ms": 10177.247273466528,
+          "probability": 0.26631646990615354
+        }
+      },
+      "task_id": "truth-table-02"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1629.77340001089,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": true,
+          "observed_ms": 1655.69220000179,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": false,
+          "observed_ms": 1629.77340001089,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 1655.69220000179,
+          "route": "qwen-strong"
+        },
+        "rule_based": {
+          "correct": false,
+          "observed_ms": 1629.77340001089,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1789.0079559333476,
+          "probability": 0.26631646990615354
+        },
+        "qwen-strong": {
+          "predicted_ms": 10177.247273466528,
+          "probability": 0.26631646990615354
+        }
+      },
+      "task_id": "truth-table-03"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": true,
+          "observed_ms": 1544.79270000593,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 1822.45429999602,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": true,
+          "observed_ms": 1544.79270000593,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 1544.79270000593,
+          "route": "qwen-fast"
+        },
+        "rule_based": {
+          "correct": true,
+          "observed_ms": 1544.79270000593,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1789.0079559333476,
+          "probability": 0.26631646990615354
+        },
+        "qwen-strong": {
+          "predicted_ms": 10177.247273466528,
+          "probability": 0.26631646990615354
+        }
+      },
+      "task_id": "truth-table-04"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": true,
+          "observed_ms": 1648.80709999125,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 1701.39299999573,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": true,
+          "observed_ms": 1648.80709999125,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 1648.80709999125,
+          "route": "qwen-fast"
+        },
+        "rule_based": {
+          "correct": true,
+          "observed_ms": 1648.80709999125,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1789.0079559333476,
+          "probability": 0.26631646990615354
+        },
+        "qwen-strong": {
+          "predicted_ms": 10177.247273466528,
+          "probability": 0.26631646990615354
+        }
+      },
+      "task_id": "truth-table-05"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1737.389300004,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 1946.51939999312,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": false,
+          "observed_ms": 1737.389300004,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": false,
+          "observed_ms": null,
+          "route": null
+        },
+        "rule_based": {
+          "correct": false,
+          "observed_ms": 1737.389300004,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1865.0273831432985,
+          "probability": 0.28746269218178006
+        },
+        "qwen-strong": {
+          "predicted_ms": 10217.992895351472,
+          "probability": 0.28746269218178006
+        }
+      },
+      "task_id": "timeseries-01"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1699.82170000731,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": true,
+          "observed_ms": 2064.35179999971,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": false,
+          "observed_ms": 1699.82170000731,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 2064.35179999971,
+          "route": "qwen-strong"
+        },
+        "rule_based": {
+          "correct": false,
+          "observed_ms": 1699.82170000731,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1865.0273831432985,
+          "probability": 0.28746269218178006
+        },
+        "qwen-strong": {
+          "predicted_ms": 10217.992895351472,
+          "probability": 0.28746269218178006
+        }
+      },
+      "task_id": "timeseries-02"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1681.67820000963,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 2057.19110000064,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": false,
+          "observed_ms": 1681.67820000963,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": false,
+          "observed_ms": null,
+          "route": null
+        },
+        "rule_based": {
+          "correct": false,
+          "observed_ms": 1681.67820000963,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1865.0273831432985,
+          "probability": 0.28746269218178006
+        },
+        "qwen-strong": {
+          "predicted_ms": 10217.992895351472,
+          "probability": 0.28746269218178006
+        }
+      },
+      "task_id": "timeseries-03"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1748.80879999546,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": true,
+          "observed_ms": 2071.40689999505,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": false,
+          "observed_ms": 1748.80879999546,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 2071.40689999505,
+          "route": "qwen-strong"
+        },
+        "rule_based": {
+          "correct": false,
+          "observed_ms": 1748.80879999546,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1865.0273831432985,
+          "probability": 0.28746269218178006
+        },
+        "qwen-strong": {
+          "predicted_ms": 10217.992895351472,
+          "probability": 0.28746269218178006
+        }
+      },
+      "task_id": "timeseries-04"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1685.73840000317,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 2063.26359999366,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": false,
+          "observed_ms": 1685.73840000317,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": false,
+          "observed_ms": null,
+          "route": null
+        },
+        "rule_based": {
+          "correct": false,
+          "observed_ms": 1685.73840000317,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1865.0273831432985,
+          "probability": 0.28746269218178006
+        },
+        "qwen-strong": {
+          "predicted_ms": 10217.992895351472,
+          "probability": 0.28746269218178006
+        }
+      },
+      "task_id": "timeseries-05"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": true,
+          "observed_ms": 1516.12790000218,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 2823.42790000257,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": true,
+          "observed_ms": 1516.12790000218,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 1516.12790000218,
+          "route": "qwen-fast"
+        },
+        "rule_based": {
+          "correct": true,
+          "observed_ms": 1516.12790000218,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1789.0079559333476,
+          "probability": 0.514470015547134
+        },
+        "qwen-strong": {
+          "predicted_ms": 10177.247273466528,
+          "probability": 0.514470015547134
+        }
+      },
+      "task_id": "water-cycle-01"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": true,
+          "observed_ms": 1615.30369998945,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": true,
+          "observed_ms": 1872.64070000674,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": true,
+          "observed_ms": 1615.30369998945,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 1615.30369998945,
+          "route": "qwen-fast"
+        },
+        "rule_based": {
+          "correct": true,
+          "observed_ms": 1615.30369998945,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1789.0079559333476,
+          "probability": 0.514470015547134
+        },
+        "qwen-strong": {
+          "predicted_ms": 10177.247273466528,
+          "probability": 0.514470015547134
+        }
+      },
+      "task_id": "water-cycle-02"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1271179.6586,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 2366.13819999911,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": false,
+          "observed_ms": 1271179.6586,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": false,
+          "observed_ms": null,
+          "route": null
+        },
+        "rule_based": {
+          "correct": false,
+          "observed_ms": 1271179.6586,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1838.0156184233026,
+          "probability": 0.6417742241321608
+        },
+        "qwen-strong": {
+          "predicted_ms": 10155.274227333035,
+          "probability": 0.6417742241321608
+        }
+      },
+      "task_id": "water-cycle-03"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": true,
+          "observed_ms": 6141.96559999255,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 2583.77540000947,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": true,
+          "observed_ms": 6141.96559999255,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 6141.96559999255,
+          "route": "qwen-fast"
+        },
+        "rule_based": {
+          "correct": true,
+          "observed_ms": 6141.96559999255,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1838.0156184233026,
+          "probability": 0.6417742241321608
+        },
+        "qwen-strong": {
+          "predicted_ms": 10155.274227333035,
+          "probability": 0.6417742241321608
+        }
+      },
+      "task_id": "water-cycle-04"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": true,
+          "observed_ms": 1466.59180001006,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": true,
+          "observed_ms": 2083.18490000966,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": true,
+          "observed_ms": 1466.59180001006,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 1466.59180001006,
+          "route": "qwen-fast"
+        },
+        "rule_based": {
+          "correct": true,
+          "observed_ms": 1466.59180001006,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1789.0079559333476,
+          "probability": 0.514470015547134
+        },
+        "qwen-strong": {
+          "predicted_ms": 10177.247273466528,
+          "probability": 0.514470015547134
+        }
+      },
+      "task_id": "water-cycle-05"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": true,
+          "observed_ms": 1621.94620000082,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": true,
+          "observed_ms": 2074.151599998,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": true,
+          "observed_ms": 1621.94620000082,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 1621.94620000082,
+          "route": "qwen-fast"
+        },
+        "rule_based": {
+          "correct": true,
+          "observed_ms": 1621.94620000082,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1865.0273831432985,
+          "probability": 0.4983667072774926
+        },
+        "qwen-strong": {
+          "predicted_ms": 10257.035397506597,
+          "probability": 0.4983667072774926
+        }
+      },
+      "task_id": "studio-license-01"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1702.32620000024,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 2119.16159999964,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": false,
+          "observed_ms": 1702.32620000024,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": false,
+          "observed_ms": null,
+          "route": null
+        },
+        "rule_based": {
+          "correct": false,
+          "observed_ms": 1702.32620000024,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1865.0273831432985,
+          "probability": 0.4983667072774926
+        },
+        "qwen-strong": {
+          "predicted_ms": 10257.035397506597,
+          "probability": 0.4983667072774926
+        }
+      },
+      "task_id": "studio-license-02"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": true,
+          "observed_ms": 1621.83609999192,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": false,
+          "observed_ms": 2209.02530000603,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": true,
+          "observed_ms": 1621.83609999192,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 1621.83609999192,
+          "route": "qwen-fast"
+        },
+        "rule_based": {
+          "correct": true,
+          "observed_ms": 1621.83609999192,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1865.0273831432985,
+          "probability": 0.4983667072774926
+        },
+        "qwen-strong": {
+          "predicted_ms": 10257.035397506597,
+          "probability": 0.4983667072774926
+        }
+      },
+      "task_id": "studio-license-03"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1793.06810001435,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": true,
+          "observed_ms": 2197.52350001363,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": false,
+          "observed_ms": 1793.06810001435,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 2197.52350001363,
+          "route": "qwen-strong"
+        },
+        "rule_based": {
+          "correct": false,
+          "observed_ms": 1793.06810001435,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1865.0273831432985,
+          "probability": 0.4983667072774926
+        },
+        "qwen-strong": {
+          "predicted_ms": 10257.035397506597,
+          "probability": 0.4983667072774926
+        }
+      },
+      "task_id": "studio-license-04"
+    },
+    {
+      "decisions": {
+        "fixed_fast": {
+          "correct": false,
+          "observed_ms": 1930.08669999836,
+          "route": "qwen-fast"
+        },
+        "fixed_strong": {
+          "correct": true,
+          "observed_ms": 2102.3642999935,
+          "route": "qwen-strong"
+        },
+        "learned_development": {
+          "correct": false,
+          "observed_ms": 1930.08669999836,
+          "route": "qwen-fast"
+        },
+        "oracle": {
+          "correct": true,
+          "observed_ms": 2102.3642999935,
+          "route": "qwen-strong"
+        },
+        "rule_based": {
+          "correct": false,
+          "observed_ms": 1930.08669999836,
+          "route": "qwen-fast"
+        }
+      },
+      "eligible": [
+        "qwen-fast",
+        "qwen-strong"
+      ],
+      "predictions": {
+        "qwen-fast": {
+          "predicted_ms": 1865.0273831432985,
+          "probability": 0.4983667072774926
+        },
+        "qwen-strong": {
+          "predicted_ms": 10257.035397506597,
+          "probability": 0.4983667072774926
+        }
+      },
+      "task_id": "studio-license-05"
+    }
+  ],
+  "summary": {
+    "fixed_fast": {
+      "abstentions": 0,
+      "correct": 9,
+      "mean_observed_wall_ms": 44298.4167566669,
+      "observed_wall_n": 30,
+      "route_counts": {
+        "qwen-fast": 30
+      }
+    },
+    "fixed_strong": {
+      "abstentions": 0,
+      "correct": 9,
+      "mean_observed_wall_ms": 2466.943476666345,
+      "observed_wall_n": 30,
+      "route_counts": {
+        "qwen-strong": 30
+      }
+    },
+    "learned_development": {
+      "abstentions": 0,
+      "correct": 14,
+      "mean_observed_wall_ms": 44296.16978000031,
+      "observed_wall_n": 30,
+      "route_counts": {
+        "qwen-fast": 25,
+        "symbolic": 5
+      }
+    },
+    "oracle": {
+      "abstentions": 10,
+      "correct": 20,
+      "mean_observed_wall_ms": 1980.7493299995251,
+      "observed_wall_n": 20,
+      "route_counts": {
+        "abstained": 10,
+        "qwen-fast": 9,
+        "qwen-strong": 6,
+        "symbolic": 5
+      }
+    },
+    "rule_based": {
+      "abstentions": 0,
+      "correct": 14,
+      "mean_observed_wall_ms": 44296.16978000031,
+      "observed_wall_n": 30,
+      "route_counts": {
+        "qwen-fast": 25,
+        "symbolic": 5
+      }
+    }
+  }
+}

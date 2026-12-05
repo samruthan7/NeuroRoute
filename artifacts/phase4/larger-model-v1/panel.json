@@ -1,0 +1,31 @@
+{
+  "schema_version": "phase4-larger-model-panel-v1",
+  "purpose": "Predefined structured-output development fixtures for two generation attempts",
+  "cases": [
+    {
+      "id": "structured-retry",
+      "text": "Return a single JSON object and no markdown. Give these five fields with string values: museum, exhibit, city, curator, and accession. Use the values Cedar Museum, Glass Birds, Hill City, Noor Lee, and CT-2026-041 respectively.",
+      "fields": ["museum", "exhibit", "city", "curator", "accession"],
+      "initial_output_tokens": 16,
+      "reserved_output_tokens": 112,
+      "max_attempts": 12
+    },
+    {
+      "id": "retry-still-truncated",
+      "text": "Return one JSON object with five string fields and no markdown: program, primary_destination, alternate_destination, coordinator_name, and tracking_reference. Use River Exchange, East Harbour, West Harbour, Rowan Hart, and RED-2026-204 respectively.",
+      "fields": ["program", "primary_destination", "alternate_destination", "coordinator_name", "tracking_reference"],
+      "initial_output_tokens": 16,
+      "reserved_output_tokens": 16,
+      "max_attempts": 12
+    },
+    {
+      "id": "attempt-budget-denial",
+      "text": "Return one JSON object with no markdown. Include fields expedition, launch_location, destination, pilot_name, and manifest_reference, with string values Blue Finch, Hill Station, Lake Observatory, Sal Khan, and MN-2026-175 respectively.",
+      "fields": ["expedition", "launch_location", "destination", "pilot_name", "manifest_reference"],
+      "initial_output_tokens": 16,
+      "reserved_output_tokens": 112,
+      "max_attempts": 5
+    }
+  ],
+  "deadline_seconds": 120
+}

@@ -1,0 +1,5 @@
+"Model","Run","Total_Seconds","Load_Seconds","Input_Tokens","Output_Tokens","Tokens_Per_Second"
+"qwen2.5:1.5b","Cold","5.48","3.25","46","205","98.72"
+"qwen2.5:1.5b","Warm","2.18","0.01","46","215","100.02"
+"qwen2.5:7b","Cold","14.04","7.69","46","116","19.17"
+"qwen2.5:7b","Warm","6.12","0.01","46","116","19.22"

@@ -1,0 +1,125 @@
+import os
+import re
+from typing import Literal
+from urllib.parse import parse_qs, urlsplit, urlunsplit
+from uuid import UUID
+
+from pydantic import Field, SecretStr, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class LocalSettings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env", extra="ignore", hide_input_in_errors=True
+    )
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_fast_model: Literal["qwen2.5:1.5b"] = "qwen2.5:1.5b"
+    ollama_strong_model: Literal["qwen2.5:7b"] = "qwen2.5:7b"
+    ollama_embedding_model: Literal["all-minilm:l6-v2"] = "all-minilm:l6-v2"
+    ollama_num_ctx: int = Field(2048, ge=1024, le=4096)
+    ollama_num_predict: int = Field(256, ge=1, le=256)
+    ollama_temperature: float = Field(0, ge=0, le=1)
+    ollama_seed: int = Field(42, ge=0, le=2**31 - 1)
+    ollama_concurrency: int = Field(1, ge=1, le=1)
+
+    @field_validator("ollama_base_url")
+    @classmethod
+    def local_only(cls, value: str) -> str:
+        url = urlsplit(value)
+        hosts = {"127.0.0.1", "localhost", "::1"}
+        if os.environ.get("NEUROROUTE_MODE") == "container" and cls is Settings:
+            hosts = {"host.docker.internal"}
+        if (
+            url.scheme != "http"
+            or url.hostname not in hosts
+            or url.username
+            or url.password
+            or url.path not in {"", "/"}
+            or url.query
+            or url.fragment
+            or not url.port
+        ):
+            raise ValueError(
+                "expected a private Ollama HTTP origin with an explicit port"
+            )
+        return value.rstrip("/")
+
+
+def validate_db_url(value: SecretStr, *, runtime: bool) -> SecretStr:
+    url = urlsplit(value.get_secret_value())
+    modes = parse_qs(url.query).get("sslmode", [])
+    role, _, project = (url.username or "").partition(".")
+    runtime_login = role == "neuroroute_app"
+    qualified_session_login = (
+        runtime_login
+        and re.fullmatch(r"[a-z0-9]+", project) is not None
+        and bool(url.hostname and url.hostname.endswith(".pooler.supabase.com"))
+        and url.port == 5432
+    )
+    if (
+        url.scheme != "postgresql"
+        or not url.hostname
+        or not url.username
+        or not url.password
+        or modes not in [["require"], ["verify-ca"], ["verify-full"]]
+        or (
+            not (url.username == "neuroroute_app" or qualified_session_login)
+            if runtime
+            else runtime_login
+        )
+    ):
+        raise ValueError("expected a TLS PostgreSQL URL for the designated identity")
+    return value
+
+
+class Settings(LocalSettings):
+    model_config = SettingsConfigDict(
+        env_file=(".env", ".env.runtime"),
+        extra="ignore",
+        hide_input_in_errors=True,
+    )
+    neuroroute_mode: Literal["development", "demo", "production", "container"] = (
+        "development"
+    )
+    routing_experimental_owners: frozenset[UUID] = frozenset()
+    database_url: SecretStr
+
+    @field_validator("database_url")
+    @classmethod
+    def validate_runtime(cls, value: SecretStr) -> SecretStr:
+        return validate_db_url(value, runtime=True)
+
+
+class MigrationSettings(BaseSettings):
+    model_config = LocalSettings.model_config
+    migration_database_url: SecretStr
+
+    @field_validator("migration_database_url")
+    @classmethod
+    def validate_migration(cls, value: SecretStr) -> SecretStr:
+        raw = urlsplit(value.get_secret_value())
+        if "sslmode" not in parse_qs(raw.query, keep_blank_values=True):
+            query = "&".join(part for part in (raw.query, "sslmode=require") if part)
+            value = SecretStr(urlunsplit(raw._replace(query=query)))
+        return validate_db_url(value, runtime=False)
+
+
+def load_runtime() -> Settings:
+    mode = os.environ.get("NEUROROUTE_MODE", "development")
+    if mode == "development":
+        config = Settings()  # type: ignore[call-arg]
+        if config.neuroroute_mode != mode:
+            raise ValueError("Select the runtime mode in the process environment")
+        return config
+    if (
+        mode not in {"demo", "production", "container"}
+        or "MIGRATION_DATABASE_URL" in os.environ
+    ):
+        raise ValueError("Invalid production environment")
+    if mode == "demo":
+        return Settings(_env_file=".env.runtime")  # type: ignore[call-arg]
+    config = Settings(_env_file=None)  # type: ignore[call-arg]
+    query = parse_qs(urlsplit(config.database_url.get_secret_value()).query)
+    if query.get("sslmode") != ["verify-full"]:
+        raise ValueError("Production requires hostname-verifying database TLS")
+    return config

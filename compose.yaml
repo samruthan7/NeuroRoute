@@ -1,0 +1,53 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      NEUROROUTE_MODE: container
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      DATABASE_URL: ${DATABASE_URL:?Set the restricted hostname-verifying runtime DSN}
+      PGSSLROOTCERT: /run/neuroroute/provider-ca.pem
+    volumes:
+      - dispatch:/app/.runtime
+      - type: bind
+        source: ${DATABASE_CA_PATH:?Set the verified provider CA file}
+        target: /run/neuroroute/provider-ca.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${NLI_ASSETS_PATH:?Set the checksummed CPU NLI directory}
+        target: /app/.runtime/phase4-nli
+        read_only: true
+        bind:
+          create_host_path: false
+    restart: unless-stopped
+    stop_grace_period: 35s
+    cpus: 4
+    mem_limit: 4g
+    init: true
+    networks: [studio]
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      STUDIO_MODE: container
+      STUDIO_ORIGIN: http://localhost:3000
+      NEUROROUTE_API_ORIGIN: http://backend:8000
+      STUDIO_SESSION_KEY: ${STUDIO_SESSION_KEY:?Set the Studio session secret}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports: ["127.0.0.1:3000:3000"]
+    restart: unless-stopped
+    stop_grace_period: 20s
+    mem_limit: 1g
+    init: true
+    networks: [studio]
+networks:
+  studio:
+    driver: bridge
+volumes:
+  dispatch:

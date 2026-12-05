@@ -1,0 +1,14 @@
+{
+  "version": "phase4-retrieval-v1",
+  "question": "What is the official landing beacon call sign for the North Terrace field station?",
+  "directory_chunk": "North Terrace field station official landing beacon call sign. This directory entry for the official landing beacon call sign for the North Terrace field station lists no assigned call sign.",
+  "answer_chunk": "North Terrace station radio roster. The official landing beacon call sign is COBALT FINCH.",
+  "cases": [
+    {"id": "additional-support", "second_chunk": "answer", "max_attempts": 12},
+    {"id": "only-duplicate-evidence", "second_chunk": "duplicate", "max_attempts": 12},
+    {"id": "attempt-budget-denial", "second_chunk": "answer", "max_attempts": 7}
+  ],
+  "deadline_seconds": 120,
+  "max_output_tokens": 128,
+  "retrieval_output_tokens": 64
+}

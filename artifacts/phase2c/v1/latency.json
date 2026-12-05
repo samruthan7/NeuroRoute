@@ -1,0 +1,1099 @@
+{
+  "by_condition": {
+    "controlled": {
+      "qwen-fast/cold": {
+        "empirical": {
+          "mae_ms": 1115.5647500054301,
+          "n": 2
+        },
+        "hybrid": {
+          "mae_ms": 1109.2518538395352,
+          "n": 2
+        },
+        "learned": {
+          "mae_ms": 1739.6309017624835,
+          "n": 2
+        }
+      },
+      "qwen-fast/other-switch": {
+        "empirical": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "hybrid": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "learned": {
+          "mae_ms": null,
+          "n": 0
+        }
+      },
+      "qwen-fast/peer-switch": {
+        "empirical": {
+          "mae_ms": 330.31295000546515,
+          "n": 2
+        },
+        "hybrid": {
+          "mae_ms": 330.31295000546515,
+          "n": 2
+        },
+        "learned": {
+          "mae_ms": 330.31295000546515,
+          "n": 2
+        }
+      },
+      "qwen-fast/unknown": {
+        "empirical": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "hybrid": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "learned": {
+          "mae_ms": null,
+          "n": 0
+        }
+      },
+      "qwen-fast/warm": {
+        "empirical": {
+          "mae_ms": 236.08675000286507,
+          "n": 2
+        },
+        "hybrid": {
+          "mae_ms": 261.4155538301336,
+          "n": 2
+        },
+        "learned": {
+          "mae_ms": 318.6013059280326,
+          "n": 2
+        }
+      },
+      "qwen-strong/cold": {
+        "empirical": {
+          "mae_ms": 2952.28155000222,
+          "n": 2
+        },
+        "hybrid": {
+          "mae_ms": 3247.868889071412,
+          "n": 2
+        },
+        "learned": {
+          "mae_ms": 3305.697186817998,
+          "n": 2
+        }
+      },
+      "qwen-strong/other-switch": {
+        "empirical": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "hybrid": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "learned": {
+          "mae_ms": null,
+          "n": 0
+        }
+      },
+      "qwen-strong/peer-switch": {
+        "empirical": {
+          "mae_ms": 2128.5484999971495,
+          "n": 2
+        },
+        "hybrid": {
+          "mae_ms": 2375.4697390723404,
+          "n": 2
+        },
+        "learned": {
+          "mae_ms": 3284.186800622848,
+          "n": 2
+        }
+      },
+      "qwen-strong/unknown": {
+        "empirical": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "hybrid": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "learned": {
+          "mae_ms": null,
+          "n": 0
+        }
+      },
+      "qwen-strong/warm": {
+        "empirical": {
+          "mae_ms": 2730.048600002195,
+          "n": 2
+        },
+        "hybrid": {
+          "mae_ms": 2756.9182390767883,
+          "n": 2
+        },
+        "learned": {
+          "mae_ms": 2697.4713374391135,
+          "n": 2
+        }
+      }
+    },
+    "validation": {
+      "qwen-fast/cold": {
+        "empirical": {
+          "mae_ms": 857.9716999884149,
+          "n": 2
+        },
+        "hybrid": {
+          "mae_ms": 855.892928076139,
+          "n": 2
+        },
+        "learned": {
+          "mae_ms": 233.90554823136154,
+          "n": 2
+        }
+      },
+      "qwen-fast/other-switch": {
+        "empirical": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "hybrid": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "learned": {
+          "mae_ms": null,
+          "n": 0
+        }
+      },
+      "qwen-fast/peer-switch": {
+        "empirical": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "hybrid": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "learned": {
+          "mae_ms": null,
+          "n": 0
+        }
+      },
+      "qwen-fast/unknown": {
+        "empirical": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "hybrid": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "learned": {
+          "mae_ms": null,
+          "n": 0
+        }
+      },
+      "qwen-fast/warm": {
+        "empirical": {
+          "mae_ms": 89.17671481806961,
+          "n": 27
+        },
+        "hybrid": {
+          "mae_ms": 113.33014508188548,
+          "n": 27
+        },
+        "learned": {
+          "mae_ms": 153.06055526889355,
+          "n": 27
+        }
+      },
+      "qwen-strong/cold": {
+        "empirical": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "hybrid": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "learned": {
+          "mae_ms": null,
+          "n": 0
+        }
+      },
+      "qwen-strong/other-switch": {
+        "empirical": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "hybrid": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "learned": {
+          "mae_ms": null,
+          "n": 0
+        }
+      },
+      "qwen-strong/peer-switch": {
+        "empirical": {
+          "mae_ms": 515.3047000058014,
+          "n": 1
+        },
+        "hybrid": {
+          "mae_ms": 265.4879872630372,
+          "n": 1
+        },
+        "learned": {
+          "mae_ms": 620.4319265306713,
+          "n": 1
+        }
+      },
+      "qwen-strong/unknown": {
+        "empirical": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "hybrid": {
+          "mae_ms": null,
+          "n": 0
+        },
+        "learned": {
+          "mae_ms": null,
+          "n": 0
+        }
+      },
+      "qwen-strong/warm": {
+        "empirical": {
+          "mae_ms": 314.21368275889523,
+          "n": 29
+        },
+        "hybrid": {
+          "mae_ms": 257.72592682771176,
+          "n": 29
+        },
+        "learned": {
+          "mae_ms": 279.75278256140325,
+          "n": 29
+        }
+      }
+    }
+  },
+  "controlled": {
+    "empirical": {
+      "mae_ms": 1582.140516669221,
+      "n": 12
+    },
+    "hybrid": {
+      "mae_ms": 1680.2062041492793,
+      "n": 12
+    },
+    "learned": {
+      "mae_ms": 1945.983413762657,
+      "n": 12
+    }
+  },
+  "predictions": [
+    {
+      "actual_ms": 6194.58399999712,
+      "condition": "cold",
+      "empirical": 5310.30310000642,
+      "group": "unit-price",
+      "hybrid": 5319.130687391647,
+      "learned": 5934.369251763474,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "unit-price-01"
+    },
+    {
+      "actual_ms": 10797.6791999972,
+      "condition": "peer-switch",
+      "empirical": 11312.983900003,
+      "group": "unit-price",
+      "hybrid": 11063.167187260236,
+      "learned": 10177.247273466528,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "unit-price-01"
+    },
+    {
+      "actual_ms": 1492.86819998815,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "unit-price",
+      "hybrid": 1746.9626873865707,
+      "learned": 1789.0079559333476,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "unit-price-02"
+    },
+    {
+      "actual_ms": 1946.40020000224,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "unit-price",
+      "hybrid": 1917.9609872571043,
+      "learned": 1980.3033625623516,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "unit-price-02"
+    },
+    {
+      "actual_ms": 1567.34789999609,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "unit-price",
+      "hybrid": 1756.4857969191573,
+      "learned": 1789.0079559333476,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "unit-price-03"
+    },
+    {
+      "actual_ms": 1859.65600000054,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "unit-price",
+      "hybrid": 1927.484096789691,
+      "learned": 1980.3033625623516,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "unit-price-03"
+    },
+    {
+      "actual_ms": 1760.8665000007,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "unit-price",
+      "hybrid": 1756.4857969191573,
+      "learned": 1789.0079559333476,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "unit-price-04"
+    },
+    {
+      "actual_ms": 1860.79940000491,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "unit-price",
+      "hybrid": 1927.484096789691,
+      "learned": 1980.3033625623516,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "unit-price-04"
+    },
+    {
+      "actual_ms": 1679.98739999894,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "unit-price",
+      "hybrid": 1756.4857969191573,
+      "learned": 1789.0079559333476,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "unit-price-05"
+    },
+    {
+      "actual_ms": 1830.6797999976,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "unit-price",
+      "hybrid": 1927.484096789691,
+      "learned": 1980.3033625623516,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "unit-price-05"
+    },
+    {
+      "actual_ms": 1766.99350000126,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "fraction-equation",
+      "hybrid": 1731.8222038354486,
+      "learned": 1789.0079559333476,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "fraction-equation-01"
+    },
+    {
+      "actual_ms": 4705.70779999252,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "fraction-equation",
+      "hybrid": 1920.8564609246766,
+      "learned": 1980.3033625623516,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "fraction-equation-01"
+    },
+    {
+      "actual_ms": 1687.9304000031,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "fraction-equation",
+      "hybrid": 1731.8222038354486,
+      "learned": 1789.0079559333476,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "fraction-equation-02"
+    },
+    {
+      "actual_ms": 2162.33490000013,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "fraction-equation",
+      "hybrid": 1920.8564609246766,
+      "learned": 1980.3033625623516,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "fraction-equation-02"
+    },
+    {
+      "actual_ms": 1876.29490000836,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "fraction-equation",
+      "hybrid": 1731.8222038354486,
+      "learned": 1789.0079559333476,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "fraction-equation-03"
+    },
+    {
+      "actual_ms": 2315.99149999965,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "fraction-equation",
+      "hybrid": 1920.8564609246766,
+      "learned": 1980.3033625623516,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "fraction-equation-03"
+    },
+    {
+      "actual_ms": 1889.42189999216,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "fraction-equation",
+      "hybrid": 1731.8222038354486,
+      "learned": 1789.0079559333476,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "fraction-equation-04"
+    },
+    {
+      "actual_ms": 2032.07579998707,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "fraction-equation",
+      "hybrid": 1920.8564609246766,
+      "learned": 1980.3033625623516,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "fraction-equation-04"
+    },
+    {
+      "actual_ms": 1739.88290000125,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "fraction-equation",
+      "hybrid": 1731.8222038354486,
+      "learned": 1789.0079559333476,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "fraction-equation-05"
+    },
+    {
+      "actual_ms": 2740.34620000748,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "fraction-equation",
+      "hybrid": 1920.8564609246766,
+      "learned": 1980.3033625623516,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "fraction-equation-05"
+    },
+    {
+      "actual_ms": 1665.6537999952,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "truth-table",
+      "hybrid": 1749.858161054143,
+      "learned": 1789.0079559333476,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "truth-table-01"
+    },
+    {
+      "actual_ms": 1788.21169999719,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "truth-table",
+      "hybrid": 1920.8564609246766,
+      "learned": 1980.3033625623516,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "truth-table-01"
+    },
+    {
+      "actual_ms": 1664.95079999731,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "truth-table",
+      "hybrid": 1749.858161054143,
+      "learned": 1789.0079559333476,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "truth-table-02"
+    },
+    {
+      "actual_ms": 2154.75609998975,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "truth-table",
+      "hybrid": 1920.8564609246766,
+      "learned": 1980.3033625623516,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "truth-table-02"
+    },
+    {
+      "actual_ms": 1629.77340001089,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "truth-table",
+      "hybrid": 1749.858161054143,
+      "learned": 1789.0079559333476,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "truth-table-03"
+    },
+    {
+      "actual_ms": 1655.69220000179,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "truth-table",
+      "hybrid": 1920.8564609246766,
+      "learned": 1980.3033625623516,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "truth-table-03"
+    },
+    {
+      "actual_ms": 1544.79270000593,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "truth-table",
+      "hybrid": 1749.858161054143,
+      "learned": 1789.0079559333476,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "truth-table-04"
+    },
+    {
+      "actual_ms": 1822.45429999602,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "truth-table",
+      "hybrid": 1920.8564609246766,
+      "learned": 1980.3033625623516,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "truth-table-04"
+    },
+    {
+      "actual_ms": 1648.80709999125,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "truth-table",
+      "hybrid": 1749.858161054143,
+      "learned": 1789.0079559333476,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "truth-table-05"
+    },
+    {
+      "actual_ms": 1701.39299999573,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "truth-table",
+      "hybrid": 1920.8564609246766,
+      "learned": 1980.3033625623516,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "truth-table-05"
+    },
+    {
+      "actual_ms": 1737.389300004,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "timeseries",
+      "hybrid": 1754.3346128777405,
+      "learned": 1865.0273831432985,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "timeseries-01"
+    },
+    {
+      "actual_ms": 1946.51939999312,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "timeseries",
+      "hybrid": 2085.1575479245707,
+      "learned": 2056.3227897723045,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "timeseries-01"
+    },
+    {
+      "actual_ms": 1699.82170000731,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "timeseries",
+      "hybrid": 1807.7125333029999,
+      "learned": 1865.0273831432985,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "timeseries-02"
+    },
+    {
+      "actual_ms": 2064.35179999971,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "timeseries",
+      "hybrid": 2138.5354683498304,
+      "learned": 2056.3227897723045,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "timeseries-02"
+    },
+    {
+      "actual_ms": 1681.67820000963,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "timeseries",
+      "hybrid": 1754.3346128777405,
+      "learned": 1865.0273831432985,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "timeseries-03"
+    },
+    {
+      "actual_ms": 2057.19110000064,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "timeseries",
+      "hybrid": 2085.1575479245707,
+      "learned": 2056.3227897723045,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "timeseries-03"
+    },
+    {
+      "actual_ms": 1748.80879999546,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "timeseries",
+      "hybrid": 1807.7125333029999,
+      "learned": 1865.0273831432985,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "timeseries-04"
+    },
+    {
+      "actual_ms": 2071.40689999505,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "timeseries",
+      "hybrid": 2138.5354683498304,
+      "learned": 2056.3227897723045,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "timeseries-04"
+    },
+    {
+      "actual_ms": 1685.73840000317,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "timeseries",
+      "hybrid": 1807.7125333029999,
+      "learned": 1865.0273831432985,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "timeseries-05"
+    },
+    {
+      "actual_ms": 2063.26359999366,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "timeseries",
+      "hybrid": 2138.5354683498304,
+      "learned": 2056.3227897723045,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "timeseries-05"
+    },
+    {
+      "actual_ms": 1516.12790000218,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "water-cycle",
+      "hybrid": 1731.8222038354486,
+      "learned": 1789.0079559333476,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "water-cycle-01"
+    },
+    {
+      "actual_ms": 2823.42790000257,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "water-cycle",
+      "hybrid": 1920.8564609246766,
+      "learned": 1980.3033625623516,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "water-cycle-01"
+    },
+    {
+      "actual_ms": 1615.30369998945,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "water-cycle",
+      "hybrid": 1731.8222038354486,
+      "learned": 1789.0079559333476,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "water-cycle-02"
+    },
+    {
+      "actual_ms": 1872.64070000674,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "water-cycle",
+      "hybrid": 1920.8564609246766,
+      "learned": 1980.3033625623516,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "water-cycle-02"
+    },
+    {
+      "actual_ms": 2366.13819999911,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "water-cycle",
+      "hybrid": 2393.6859513928425,
+      "learned": 2029.3110250523064,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "water-cycle-03"
+    },
+    {
+      "actual_ms": 6141.96559999255,
+      "condition": "cold",
+      "empirical": 5310.30310000642,
+      "group": "water-cycle",
+      "hybrid": 5305.633056445745,
+      "learned": 5934.369251763474,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "water-cycle-04"
+    },
+    {
+      "actual_ms": 2583.77540000947,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "water-cycle",
+      "hybrid": 2428.1524217177607,
+      "learned": 2029.3110250523064,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "water-cycle-04"
+    },
+    {
+      "actual_ms": 1466.59180001006,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "water-cycle",
+      "hybrid": 1731.8222038354486,
+      "learned": 1789.0079559333476,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "water-cycle-05"
+    },
+    {
+      "actual_ms": 2083.18490000966,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "water-cycle",
+      "hybrid": 1920.8564609246766,
+      "learned": 1980.3033625623516,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "water-cycle-05"
+    },
+    {
+      "actual_ms": 1621.94620000082,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "studio-license",
+      "hybrid": 1801.6234745899558,
+      "learned": 1865.0273831432985,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "studio-license-01"
+    },
+    {
+      "actual_ms": 2074.151599998,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "studio-license",
+      "hybrid": 2132.446409636786,
+      "learned": 2056.3227897723045,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "studio-license-01"
+    },
+    {
+      "actual_ms": 1702.32620000024,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "studio-license",
+      "hybrid": 1785.2992379077139,
+      "learned": 1865.0273831432985,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "studio-license-02"
+    },
+    {
+      "actual_ms": 2119.16159999964,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "studio-license",
+      "hybrid": 2116.1221729545446,
+      "learned": 2056.3227897723045,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "studio-license-02"
+    },
+    {
+      "actual_ms": 1621.83609999192,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "studio-license",
+      "hybrid": 1801.6234745899558,
+      "learned": 1865.0273831432985,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "studio-license-03"
+    },
+    {
+      "actual_ms": 2209.02530000603,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "studio-license",
+      "hybrid": 2132.446409636786,
+      "learned": 2056.3227897723045,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "studio-license-03"
+    },
+    {
+      "actual_ms": 1793.06810001435,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "studio-license",
+      "hybrid": 1785.2992379077139,
+      "learned": 1865.0273831432985,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "studio-license-04"
+    },
+    {
+      "actual_ms": 2197.52350001363,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "studio-license",
+      "hybrid": 2116.1221729545446,
+      "learned": 2056.3227897723045,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "studio-license-04"
+    },
+    {
+      "actual_ms": 1930.08669999836,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "studio-license",
+      "hybrid": 2055.3597527714537,
+      "learned": 1865.0273831432985,
+      "route": "qwen-fast",
+      "source": "primary",
+      "task_id": "studio-license-05"
+    },
+    {
+      "actual_ms": 2102.3642999935,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "studio-license",
+      "hybrid": 2116.1221729545446,
+      "learned": 2056.3227897723045,
+      "route": "qwen-strong",
+      "source": "primary",
+      "task_id": "studio-license-05"
+    },
+    {
+      "actual_ms": 4158.77259999979,
+      "condition": "cold",
+      "empirical": 5310.30310000642,
+      "group": "fraction-equation",
+      "hybrid": 5303.990203840525,
+      "learned": 5934.369251763474,
+      "route": "qwen-fast",
+      "source": "phase2a_diagnostic",
+      "task_id": "fraction-equation-01"
+    },
+    {
+      "actual_ms": 1490.93410000205,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "fraction-equation",
+      "hybrid": 1731.8222038354486,
+      "learned": 1789.0079559333476,
+      "route": "qwen-fast",
+      "source": "phase2a_diagnostic",
+      "task_id": "fraction-equation-01"
+    },
+    {
+      "actual_ms": 13534.2388999998,
+      "condition": "peer-switch",
+      "empirical": 11312.983900003,
+      "group": "fraction-equation",
+      "hybrid": 11066.06266092781,
+      "learned": 10157.345599377302,
+      "route": "qwen-strong",
+      "source": "phase2a_diagnostic",
+      "task_id": "fraction-equation-01"
+    },
+    {
+      "actual_ms": 12528.1105000031,
+      "condition": "cold",
+      "empirical": 9564.28629999573,
+      "group": "fraction-equation",
+      "hybrid": 9268.698960926538,
+      "learned": 9210.870663179952,
+      "route": "qwen-strong",
+      "source": "phase2a_diagnostic",
+      "task_id": "fraction-equation-01"
+    },
+    {
+      "actual_ms": 4694.69720000052,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "fraction-equation",
+      "hybrid": 1920.8564609246766,
+      "learned": 1980.3033625623516,
+      "route": "qwen-strong",
+      "source": "phase2a_diagnostic",
+      "task_id": "fraction-equation-01"
+    },
+    {
+      "actual_ms": 7350.93660000712,
+      "condition": "peer-switch",
+      "empirical": 7301.026899993305,
+      "group": "fraction-equation",
+      "hybrid": 7310.29490382961,
+      "learned": 6718.437105918861,
+      "route": "qwen-fast",
+      "source": "phase2a_diagnostic",
+      "task_id": "fraction-equation-01"
+    },
+    {
+      "actual_ms": 4230.70410000219,
+      "condition": "cold",
+      "empirical": 5310.30310000642,
+      "group": "fraction-equation",
+      "hybrid": 5303.990203840525,
+      "learned": 5934.369251763474,
+      "route": "qwen-fast",
+      "source": "phase2a_diagnostic",
+      "task_id": "fraction-equation-01"
+    },
+    {
+      "actual_ms": 1449.87920000858,
+      "condition": "warm",
+      "empirical": 1706.49340000818,
+      "group": "fraction-equation",
+      "hybrid": 1731.8222038354486,
+      "learned": 1789.0079559333476,
+      "route": "qwen-fast",
+      "source": "phase2a_diagnostic",
+      "task_id": "fraction-equation-01"
+    },
+    {
+      "actual_ms": 13348.8259000005,
+      "condition": "peer-switch",
+      "empirical": 11312.983900003,
+      "group": "fraction-equation",
+      "hybrid": 11066.06266092781,
+      "learned": 10157.345599377302,
+      "route": "qwen-strong",
+      "source": "phase2a_diagnostic",
+      "task_id": "fraction-equation-01"
+    },
+    {
+      "actual_ms": 12505.0251999928,
+      "condition": "cold",
+      "empirical": 9564.28629999573,
+      "group": "fraction-equation",
+      "hybrid": 9268.698960926538,
+      "learned": 9210.870663179952,
+      "route": "qwen-strong",
+      "source": "phase2a_diagnostic",
+      "task_id": "fraction-equation-01"
+    },
+    {
+      "actual_ms": 4660.85220000241,
+      "condition": "warm",
+      "empirical": 1947.72609999927,
+      "group": "fraction-equation",
+      "hybrid": 1920.8564609246766,
+      "learned": 1980.3033625623516,
+      "route": "qwen-strong",
+      "source": "phase2a_diagnostic",
+      "task_id": "fraction-equation-01"
+    },
+    {
+      "actual_ms": 6690.31069999619,
+      "condition": "peer-switch",
+      "empirical": 7301.026899993305,
+      "group": "fraction-equation",
+      "hybrid": 7310.29490382961,
+      "learned": 6718.437105918861,
+      "route": "qwen-fast",
+      "source": "phase2a_diagnostic",
+      "task_id": "fraction-equation-01"
+    }
+  ],
+  "validation": {
+    "empirical": {
+      "mae_ms": 233.07146101827917,
+      "n": 59
+    },
+    "hybrid": {
+      "mae_ms": 212.0549091293197,
+      "n": 59
+    },
+    "learned": {
+      "mae_ms": 225.99506287346125,
+      "n": 59
+    }
+  }
+}

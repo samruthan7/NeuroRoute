@@ -1,0 +1,56 @@
+{
+  "credential_matches": 0,
+  "files_scanned": 15,
+  "offline_replays": 2,
+  "original_integrity": {
+    ".runtime\\phase5a-test-v1": {
+      "entries": {
+        "ablations-raw.jsonl": "9ca4a5f8a7df301c4aabd26ba1147be167ea9851fc11950c2c835cf3fc336cd6",
+        "ablations.json": "c7303c51972f2208e3b535398619036de7a2fd120ce54475631e7d0dda2d363c",
+        "ablations.sqlite": "66fc368faae6fa0e88e66dc7eb5df89e9b30d07f10b107ec08404c712311e167",
+        "execution.jsonl": "0fc419560b9ce9bd27114787056a895dd34703cd1b4f55e1f8d1dfa9d3140f7d",
+        "outcomes-raw.jsonl": "0b73260721504d193daa02160137bc0e8637f084c4c845151863f1acdaaa5150",
+        "outcomes.sqlite": "c1241b59926c942ce1993809190e4047c247b9243c13feaf4e6bfe3a12ae4056",
+        "run.json": "6f800fabe7113d7a4934a5d709f2bf9794dfec9972dcd7bd2bd31cc3f43780a9",
+        "scored.csv": "32943df03e7840f29443d6ebe4762fc8e161d069abd430f76e02e105fdcd4a0c",
+        "summary.json": "667056fe53d123b45d76c8f72e6acfb47b033570344498ecaa2a2741fd7f321d"
+      },
+      "manifest_sha256": "ecc614c1f07f232b59b78264de84cafea367c671a52bde81e6516ab8ba5e3ae9"
+    },
+    "artifacts\\phase2b\\models-v1": {
+      "entries": {
+        "correctness-audit.json": "69c3a46a8c6259a8ada5c506cbe6f412be0482fe69b5c7e40ad18f6fc0e09f59",
+        "correctness.joblib": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd",
+        "cross-validation.json": "01dea6f25fd84d8b8558fd1f5c010948605eace92dabdc29b05f8eef4257b020",
+        "feature-importance.json": "ca7dc00c532e8664ed58a8a4585c8340a0309639b88db7165fe81bb3133c3719",
+        "feature-overhead.json": "acd4899ca01af5d589048957d3f2885445cccc3876218d46c81d5968fed09670",
+        "feature-schema.json": "230dc8d5808e3257e886917f3b100dd343bf39a4428c39a44f71daf29be9ffdf",
+        "latency-components.json": "b55c976c796db80f50f836468e766b6c9c230b8ed314105d535a6fca606d7ae7",
+        "latency.joblib": "790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "model-cards.json": "0bd7fcd27fc9797b166744db59a633e9d68204ab91d390bee2519ba16e31d8d3",
+        "model-comparison.json": "cb662d6a96a8a79a6de8e7348ea332031fa7403f5cceaff9a7f3ac96d4f41d8f",
+        "offline-routing.json": "e3c38886cca3fc9a9d30413f701e098927dd485045cf70642bd9a7f008493a1f",
+        "symbolic-policy.json": "1ed0074ecb5870a9eb29aae2ab06acc9ae6f4807fded5155521f6439081504b0",
+        "training-manifest.json": "0fcc32f1a3f05eb75dbd359d0b4251a180b1f10063a886563ea62e395765b7e8",
+        "validation-predictions.json": "c2f56dc859f86c68bbecbbbeb53613b1a12a51b67d19ad799d1def8f5136103f"
+      },
+      "manifest_sha256": "60a53bb4badf112a96d844b1be296dc62691e052a305ad9035ed841d491e2c79"
+    },
+    "artifacts\\phase5a\\results-v1": {
+      "entries": {
+        "PROTOCOL_SHA256": "7a9b155180d7d9b38438fb1f038e887481d89117f263e1f208633e5455828bbf",
+        "accounting.json": "b411118e7e203fb7b9fd53582796d1699a62716f0462aad5ede661217e6d080e",
+        "api.json": "642385d1ba1e7166699bf954d25c258339bda47dea8c0ca789a78d38fd2b893d",
+        "dataset-integrity.json": "301c38ea68a55d4dbc70722fecc6d7af184d8d4263fde66ac41483c324b3ed9c",
+        "protocol.json": "93fa47bfd2a75a1096e91ebb238dca52ec632006e1e248ff6bb4cf55adf97c2d",
+        "regression-exit.json": "3f57d61f7b5df2710bdcedeb916539f5a4463c44ea2af97033b5771522deb455",
+        "regression-interrupted.log": "5ec1f7e700f37c3d0b2981d04855fc34b94aaa15457b05ca571817442d228f81",
+        "regression.log": "a852cf55ee67b084c5183d81d309e363675b5d4fd2d2fd5d23ada7328e3fa097",
+        "security.json": "4d82a1b7e654208621a744e775b5c3eb54d70b3571aaa1d7ae2277cb2b0587e6",
+        "summary.json": "667056fe53d123b45d76c8f72e6acfb47b033570344498ecaa2a2741fd7f321d"
+      },
+      "manifest_sha256": "d1a005d1e8863add9bb76f36e1072bd1fe169230ea735b43e7c1beb32eb0dc68"
+    }
+  },
+  "protocol_sha256": "60cbf732d9fcd25b54fa92e6161d7146c3d9a98d08c20efda8d41332ff4d90ae"
+}

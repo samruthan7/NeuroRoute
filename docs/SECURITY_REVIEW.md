@@ -1,0 +1,17 @@
+# Security review
+
+The public landing exposes reviewed aggregate highlights. All workspace API reads, writes and SSE streams require owner credentials. Browser writes use the exact Studio Origin check. Session tokens live in AES-GCM encrypted cookies with a one-hour expiry, HttpOnly, SameSite Strict, and Secure on HTTPS. Logout clears the cookie. A stolen bearer remains valid until its separately managed owner credential is revoked. Bring your own authorized workspace token. No public demo bearer has been provisioned.
+
+The server proxy uses a closed endpoint and query allowlist, an operator-configured upstream, disabled redirects and server-only service credentials. It never derives an owner from client input. The backend likewise derives the owner from the authenticated bearer and binds owner context transaction-locally. No cross-origin browser API access is needed or enabled. Uvicorn ignores forwarded proxy headers. The application sends clickjacking, content-sniffing, referrer, permission and limited CSP restrictions. React renders answer and evidence text as text. This CSP does not claim strict script isolation.
+
+The backend caps POST bodies at 16 KiB and buffering at five seconds. Studio also limits proxy request bodies. Existing task, evidence, execution and pagination bounds remain in force. Demo, production and container require authenticated write admission under 12 writes per owner and 24 total per one-minute window. Cancellation is exempt. This state is process-local and resets on restart. Uvicorn caps concurrency and the database caps concurrent client connections at eight per instance. Each database transaction opens, commits or rolls back, and closes its connection. There is no additional application-side reusable pool. Keep one dispatcher per Ollama instance. An approved public deployment additionally needs gateway request limits, sign-in throttling and an isolated demo owner.
+
+## Database findings
+
+The live restricted role was neither superuser nor BYPASSRLS and lacked role/database creation and schema CREATE privilege. Private graph, evidence, execution and benchmark relations inspected had forced RLS. Parameterized queries and the existing transaction-local owner context remain in use. The pre-existing owner and reference catalogs have different grants and ownership rules. The two-owner checks exercise app access and policy isolation.
+
+The existing Session Pooler profile connected with client-to-pooler TLS under `sslmode=require`. That mode did not establish hostname verification. Attempts at `verify-full` with system roots and the installed public CA bundle failed certificate verification. The server-side session inspection reported `pg_stat_ssl.ssl=false`, so record the pooler-to-database leg as unencrypted for the inspected session. Strict production requires verified TLS with the correct provider trust chain. Provider-side TLS enforcement, certificate remediation, and any change to roles or database configuration require explicit approval. [Supabase TLS enforcement](https://supabase.com/docs/guides/platform/ssl-enforcement) · [Supabase pooler TLS inspection](https://supabase.com/kb/troubleshooting/pg_stat_ssl-shows-ssl-false-when-connecting-via-the-connection-pooler-59edc3)
+
+## Publication
+
+Keep private scoring data, task-level journals and owner publication files outside any public export. Review the findings in the Phase 6 release report. No history rewrite, credential rotation or removal of tracked research artifacts is part of this change.

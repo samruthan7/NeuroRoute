@@ -1,0 +1,120 @@
+{
+  "version": "phase4-active-cancellation-v1",
+  "scenarios": [
+    {
+      "phase": "deterministic",
+      "terminal_cursor": 14,
+      "preserved_nodes": [
+        "analysis",
+        "calculate-1",
+        "result"
+      ],
+      "preserved_verifications": 0,
+      "committed_revisions": 0,
+      "worker_exit_observed": true,
+      "provider_response_seen_before_cancel_returned": null,
+      "provider_response_drained": null,
+      "external_termination_confirmed": false
+    },
+    {
+      "phase": "nli",
+      "terminal_cursor": 23,
+      "preserved_nodes": [
+        "analysis",
+        "embed",
+        "retrieve",
+        "prompt",
+        "generate",
+        "result"
+      ],
+      "preserved_verifications": 0,
+      "committed_revisions": 0,
+      "worker_exit_observed": true,
+      "provider_response_seen_before_cancel_returned": null,
+      "provider_response_drained": null,
+      "external_termination_confirmed": false
+    },
+    {
+      "phase": "pending",
+      "terminal_cursor": 18,
+      "preserved_nodes": [
+        "analysis",
+        "prompt",
+        "generate",
+        "result"
+      ],
+      "preserved_verifications": 1,
+      "committed_revisions": 0,
+      "worker_exit_observed": false,
+      "provider_response_seen_before_cancel_returned": null,
+      "provider_response_drained": null,
+      "external_termination_confirmed": false
+    },
+    {
+      "phase": "strong",
+      "terminal_cursor": 23,
+      "preserved_nodes": [
+        "analysis",
+        "prompt",
+        "generate",
+        "result"
+      ],
+      "preserved_verifications": 1,
+      "committed_revisions": 1,
+      "worker_exit_observed": false,
+      "provider_response_seen_before_cancel_returned": null,
+      "provider_response_drained": null,
+      "external_termination_confirmed": false
+    },
+    {
+      "phase": "retrieval",
+      "terminal_cursor": 32,
+      "preserved_nodes": [
+        "analysis",
+        "embed",
+        "retrieve",
+        "prompt",
+        "generate",
+        "result",
+        "retry-embed"
+      ],
+      "preserved_verifications": 1,
+      "committed_revisions": 1,
+      "worker_exit_observed": false,
+      "provider_response_seen_before_cancel_returned": null,
+      "provider_response_drained": null,
+      "external_termination_confirmed": false
+    },
+    {
+      "phase": "strong-live",
+      "terminal_cursor": 23,
+      "preserved_nodes": [
+        "analysis",
+        "prompt",
+        "generate",
+        "result"
+      ],
+      "preserved_verifications": 1,
+      "committed_revisions": 1,
+      "worker_exit_observed": false,
+      "provider_response_seen_before_cancel_returned": false,
+      "provider_response_drained": true,
+      "external_termination_confirmed": false
+    }
+  ],
+  "live_regressions": {
+    "passed": 9,
+    "failed": 0,
+    "deselected": 2
+  },
+  "postgresql_race_cases": [
+    "cancel-first",
+    "revision-first",
+    "concurrent"
+  ],
+  "initial_live_pass": {
+    "passed": 3,
+    "failed": 4,
+    "deselected": 2
+  }
+}

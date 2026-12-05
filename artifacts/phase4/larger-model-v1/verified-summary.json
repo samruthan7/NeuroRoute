@@ -1,0 +1,305 @@
+{
+  "panel_sha256": "a21dffd51667b1aa6b8706d06e92b8ecb5b1c74f23613ff2ca88a7b5a0398f90",
+  "cases": [
+    {
+      "id": "structured-retry",
+      "status": "abstained",
+      "expiries_preserved": true,
+      "work_starts_before_deadline": true,
+      "final_committed_before_deadline": true,
+      "attempts": 8,
+      "attempt_limit": 12,
+      "output_token_cap": 128,
+      "observed_output_tokens": 58,
+      "client_wall_ms": 54109.99999998603,
+      "generation": [
+        {
+          "answer": "```json\n{\n  \"museum\": \"Cedar Museum\",\n  \"",
+          "stop_reason": "length",
+          "status": "succeeded",
+          "model": "qwen2.5:1.5b",
+          "model_wall_ms": 16118.848200014327,
+          "node_wall_ms": 16700.949999998556,
+          "load_ms": 15483.7211,
+          "input_tokens": 101,
+          "output_tokens": 16,
+          "resident_before": [],
+          "resident_after": [
+            "qwen2.5:1.5b"
+          ]
+        },
+        {
+          "answer": "{\"museum\":\"Cedar Museum\",\"exhibit\":\"Glass Birds\",\"city\":\"Hill City\",\"curator\":\"Noor Lee\",\"accession\":\"CT-2026-041\"}",
+          "stop_reason": "stop",
+          "status": "succeeded",
+          "model": "qwen2.5:7b",
+          "model_wall_ms": 15514.36579998699,
+          "node_wall_ms": 16111.04640000849,
+          "load_ms": 12310.4779,
+          "input_tokens": 101,
+          "output_tokens": 42,
+          "resident_before": [
+            "qwen2.5:1.5b"
+          ],
+          "resident_after": [
+            "qwen2.5:7b"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "findings": [
+            {
+              "model": null,
+              "claims": [],
+              "reason": "invalid_json_object",
+              "status": "invalid",
+              "version": 1,
+              "wall_ms": 0.09889999637380242,
+              "evidence": [],
+              "verifier": "required-json-fields",
+              "model_revision": null,
+              "schema_version": "verification-finding-v1"
+            }
+          ],
+          "revision": 0,
+          "route_id": "qwen-fast",
+          "truncated": true,
+          "answer_length": 41,
+          "schema_version": "post-execution-v1",
+          "route_success_estimate": null
+        },
+        {
+          "findings": [
+            {
+              "model": null,
+              "claims": [],
+              "reason": "structure_valid_semantics_unverified",
+              "status": "inconclusive",
+              "version": 1,
+              "wall_ms": 0.04610000178217888,
+              "evidence": [],
+              "verifier": "required-json-fields",
+              "model_revision": null,
+              "schema_version": "verification-finding-v1"
+            }
+          ],
+          "revision": 1,
+          "route_id": "qwen-strong",
+          "truncated": false,
+          "answer_length": 115,
+          "schema_version": "post-execution-v1",
+          "route_success_estimate": null
+        }
+      ],
+      "request": {
+        "action": "larger_model",
+        "reason": "truncated_answer",
+        "revision": 0,
+        "to_component": "qwen-strong",
+        "from_component": "qwen-fast",
+        "schema_version": "escalation-v1",
+        "resident_models": [
+          "qwen2.5:1.5b"
+        ],
+        "switch_required": true,
+        "budget_latency_ms": 11338.2810000039,
+        "candidate_reasons": [
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "latency_estimator": "empirical",
+        "predicted_latency_ms": 11312.983900003,
+        "reserved_output_tokens": 112,
+        "remaining_ms_at_selection": 89577.99999997951
+      },
+      "rejection_reasons": [],
+      "revision_count": 1,
+      "revision_cursors": [
+        19
+      ],
+      "second_owner_denied": true
+    },
+    {
+      "id": "retry-still-truncated",
+      "status": "abstained",
+      "expiries_preserved": true,
+      "work_starts_before_deadline": true,
+      "final_committed_before_deadline": true,
+      "attempts": 8,
+      "attempt_limit": 12,
+      "output_token_cap": 32,
+      "observed_output_tokens": 32,
+      "client_wall_ms": 43000.0,
+      "generation": [
+        {
+          "answer": "```json\n{\n  \"program\": \"RED-2026-",
+          "stop_reason": "length",
+          "status": "succeeded",
+          "model": "qwen2.5:1.5b",
+          "model_wall_ms": 9154.265700024553,
+          "node_wall_ms": 9733.27430000063,
+          "load_ms": 8645.5552,
+          "input_tokens": 98,
+          "output_tokens": 16,
+          "resident_before": [
+            "qwen2.5:7b"
+          ],
+          "resident_after": [
+            "qwen2.5:1.5b"
+          ]
+        },
+        {
+          "answer": "{\n\"program\": \"River Exchange\",\n\"primary_destination\": \"East Harbour\",",
+          "stop_reason": "length",
+          "status": "succeeded",
+          "model": "qwen2.5:7b",
+          "model_wall_ms": 12326.150799985044,
+          "node_wall_ms": 12963.357700005872,
+          "load_ms": 10763.3897,
+          "input_tokens": 98,
+          "output_tokens": 16,
+          "resident_before": [
+            "qwen2.5:1.5b"
+          ],
+          "resident_after": [
+            "qwen2.5:7b"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "findings": [
+            {
+              "model": null,
+              "claims": [],
+              "reason": "invalid_json_object",
+              "status": "invalid",
+              "version": 1,
+              "wall_ms": 0.050700007705017924,
+              "evidence": [],
+              "verifier": "required-json-fields",
+              "model_revision": null,
+              "schema_version": "verification-finding-v1"
+            }
+          ],
+          "revision": 0,
+          "route_id": "qwen-fast",
+          "truncated": true,
+          "answer_length": 33,
+          "schema_version": "post-execution-v1",
+          "route_success_estimate": null
+        },
+        {
+          "findings": [
+            {
+              "model": null,
+              "claims": [],
+              "reason": "invalid_json_object",
+              "status": "invalid",
+              "version": 1,
+              "wall_ms": 0.11300001642666757,
+              "evidence": [],
+              "verifier": "required-json-fields",
+              "model_revision": null,
+              "schema_version": "verification-finding-v1"
+            }
+          ],
+          "revision": 1,
+          "route_id": "qwen-strong",
+          "truncated": true,
+          "answer_length": 69,
+          "schema_version": "post-execution-v1",
+          "route_success_estimate": null
+        }
+      ],
+      "request": {
+        "action": "larger_model",
+        "reason": "truncated_answer",
+        "revision": 0,
+        "to_component": "qwen-strong",
+        "from_component": "qwen-fast",
+        "schema_version": "escalation-v1",
+        "resident_models": [
+          "qwen2.5:1.5b"
+        ],
+        "switch_required": true,
+        "budget_latency_ms": 11338.2810000039,
+        "candidate_reasons": [
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "latency_estimator": "empirical",
+        "predicted_latency_ms": 11312.983900003,
+        "reserved_output_tokens": 16,
+        "remaining_ms_at_selection": 96781.00000001723
+      },
+      "rejection_reasons": [],
+      "revision_count": 1,
+      "revision_cursors": [
+        19
+      ],
+      "second_owner_denied": true
+    },
+    {
+      "id": "attempt-budget-denial",
+      "status": "abstained",
+      "expiries_preserved": true,
+      "work_starts_before_deadline": true,
+      "final_committed_before_deadline": true,
+      "attempts": 5,
+      "attempt_limit": 5,
+      "output_token_cap": 128,
+      "observed_output_tokens": 16,
+      "client_wall_ms": 23030.999999988126,
+      "generation": [
+        {
+          "answer": "```json\n{\n  \"expedition\": \"Blue Finch\",\n  \"launch",
+          "stop_reason": "length",
+          "status": "succeeded",
+          "model": "qwen2.5:1.5b",
+          "model_wall_ms": 7850.670100015122,
+          "node_wall_ms": 8532.019199978095,
+          "load_ms": 7296.589,
+          "input_tokens": 96,
+          "output_tokens": 16,
+          "resident_before": [
+            "qwen2.5:7b"
+          ],
+          "resident_after": [
+            "qwen2.5:1.5b"
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "findings": [
+            {
+              "model": null,
+              "claims": [],
+              "reason": "invalid_json_object",
+              "status": "invalid",
+              "version": 1,
+              "wall_ms": 0.06920000305399299,
+              "evidence": [],
+              "verifier": "required-json-fields",
+              "model_revision": null,
+              "schema_version": "verification-finding-v1"
+            }
+          ],
+          "revision": 0,
+          "route_id": "qwen-fast",
+          "truncated": true,
+          "answer_length": 49,
+          "schema_version": "post-execution-v1",
+          "route_success_estimate": null
+        }
+      ],
+      "request": null,
+      "rejection_reasons": [
+        "remaining_budget"
+      ],
+      "revision_count": 0,
+      "revision_cursors": [],
+      "second_owner_denied": true
+    }
+  ]
+}

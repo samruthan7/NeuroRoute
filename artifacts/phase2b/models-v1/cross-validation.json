@@ -1,0 +1,1122 @@
+{
+  "correctness": {
+    "candidates": [
+      {
+        "candidate": "baseline",
+        "fold_loss": [
+          0.6204732831656739,
+          0.7908542886456043,
+          0.5647919333546166,
+          0.6321819740559871
+        ],
+        "mean_loss": 0.6520753698054704,
+        "parameters": {}
+      },
+      {
+        "candidate": "lexical/logistic",
+        "fold_loss": [
+          0.6670307956415773,
+          0.8153056339380897,
+          0.5088081479883466,
+          0.4502762568606646
+        ],
+        "mean_loss": 0.6103552086071695,
+        "parameters": {
+          "model__C": 0.1,
+          "model__class_weight": null
+        },
+        "selected_in_cv": true
+      },
+      {
+        "candidate": "lexical/logistic",
+        "fold_loss": [
+          0.7798738193351359,
+          0.7328299299334483,
+          0.6119367450563534,
+          0.402395894934848
+        ],
+        "mean_loss": 0.6317590973149464,
+        "parameters": {
+          "model__C": 0.1,
+          "model__class_weight": "balanced"
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "lexical/logistic",
+        "fold_loss": [
+          0.7763188457626176,
+          1.2397913091661017,
+          0.7531988968852397,
+          0.5981996670596725
+        ],
+        "mean_loss": 0.8418771797184078,
+        "parameters": {
+          "model__C": 1.0,
+          "model__class_weight": null
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "lexical/logistic",
+        "fold_loss": [
+          0.880433032601912,
+          1.0870809581035414,
+          0.9215790820373911,
+          0.5183995589006513
+        ],
+        "mean_loss": 0.8518731579108739,
+        "parameters": {
+          "model__C": 1.0,
+          "model__class_weight": "balanced"
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "lexical/random_forest",
+        "fold_loss": [
+          0.6201958290762795,
+          0.8962166173221737,
+          0.5222098269703228,
+          0.4981351564028243
+        ],
+        "mean_loss": 0.6341893574429001,
+        "parameters": {
+          "model__class_weight": null,
+          "model__max_depth": 2
+        },
+        "selected_in_cv": true
+      },
+      {
+        "candidate": "lexical/random_forest",
+        "fold_loss": [
+          0.622773433512959,
+          0.9071417987518514,
+          0.5831842315676278,
+          0.49773820215819314
+        ],
+        "mean_loss": 0.6527094164976579,
+        "parameters": {
+          "model__class_weight": null,
+          "model__max_depth": 4
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "lexical/random_forest",
+        "fold_loss": [
+          0.7019063782889822,
+          0.7830201547964044,
+          0.5937234298244368,
+          0.510708084369918
+        ],
+        "mean_loss": 0.6473395118199353,
+        "parameters": {
+          "model__class_weight": "balanced",
+          "model__max_depth": 2
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "lexical/random_forest",
+        "fold_loss": [
+          0.6673063272073957,
+          0.798630085490891,
+          0.6158081548464495,
+          0.5372343527975485
+        ],
+        "mean_loss": 0.6547447300855711,
+        "parameters": {
+          "model__class_weight": "balanced",
+          "model__max_depth": 4
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "lexical/gradient_boosting",
+        "fold_loss": [
+          0.5724704315793887,
+          0.8737848122486878,
+          0.6385975538178986,
+          0.44652480337908107
+        ],
+        "mean_loss": 0.6328444002562641,
+        "parameters": {
+          "model__max_depth": 1
+        },
+        "selected_in_cv": true
+      },
+      {
+        "candidate": "lexical/gradient_boosting",
+        "fold_loss": [
+          0.5281350817771137,
+          0.9125197949931187,
+          0.7754805521327827,
+          0.7754748668336235
+        ],
+        "mean_loss": 0.7479025739341596,
+        "parameters": {
+          "model__max_depth": 2
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "semantic/logistic",
+        "fold_loss": [
+          0.6109450169147238,
+          0.7540721615763818,
+          0.5386890646202269,
+          0.5940327612409227
+        ],
+        "mean_loss": 0.6244347510880638,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__C": 0.1,
+          "model__class_weight": null
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "semantic/logistic",
+        "fold_loss": [
+          0.6887816228141892,
+          0.6662309624365578,
+          0.6291015051637855,
+          0.6301363243364854
+        ],
+        "mean_loss": 0.6535626036877544,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__C": 0.1,
+          "model__class_weight": "balanced"
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "semantic/logistic",
+        "fold_loss": [
+          0.5745664396990132,
+          0.8477397421732948,
+          0.450704589005667,
+          0.5355328079782453
+        ],
+        "mean_loss": 0.6021358947140552,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__C": 1.0,
+          "model__class_weight": null
+        },
+        "selected_in_cv": true
+      },
+      {
+        "candidate": "semantic/logistic",
+        "fold_loss": [
+          0.6853675354006019,
+          0.688882666482289,
+          0.5430987718130681,
+          0.53817405110165
+        ],
+        "mean_loss": 0.6138807561994022,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__C": 1.0,
+          "model__class_weight": "balanced"
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "semantic/logistic",
+        "fold_loss": [
+          0.6134583963150618,
+          0.7422306455381764,
+          0.5503285205521704,
+          0.6123347106295183
+        ],
+        "mean_loss": 0.6295880682587317,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__C": 0.1,
+          "model__class_weight": null
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "semantic/logistic",
+        "fold_loss": [
+          0.6913513478019045,
+          0.656669247534428,
+          0.6409674496448123,
+          0.6520268078043052
+        ],
+        "mean_loss": 0.6602537131963626,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__C": 0.1,
+          "model__class_weight": "balanced"
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "semantic/logistic",
+        "fold_loss": [
+          0.5853086466860918,
+          0.7988981481379153,
+          0.492122647996221,
+          0.6034254036289551
+        ],
+        "mean_loss": 0.6199387116122959,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__C": 1.0,
+          "model__class_weight": null
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "semantic/logistic",
+        "fold_loss": [
+          0.6929269010013916,
+          0.6585175073276612,
+          0.5901536581709027,
+          0.621686148941728
+        ],
+        "mean_loss": 0.6408210538604209,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__C": 1.0,
+          "model__class_weight": "balanced"
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "semantic/random_forest",
+        "fold_loss": [
+          0.619383324731982,
+          0.8282463651699921,
+          0.5152502338788933,
+          0.6598373162086038
+        ],
+        "mean_loss": 0.6556793099973678,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__class_weight": null,
+          "model__max_depth": 2
+        },
+        "selected_in_cv": true
+      },
+      {
+        "candidate": "semantic/random_forest",
+        "fold_loss": [
+          0.7521725357909034,
+          1.1054226252245378,
+          0.5384885922855659,
+          0.721803558933842
+        ],
+        "mean_loss": 0.7794718280587123,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__class_weight": null,
+          "model__max_depth": 4
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "semantic/random_forest",
+        "fold_loss": [
+          0.7369017523202327,
+          0.741117127233966,
+          0.5641238183328451,
+          0.6099977010538055
+        ],
+        "mean_loss": 0.6630350997352124,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__class_weight": "balanced",
+          "model__max_depth": 2
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "semantic/random_forest",
+        "fold_loss": [
+          0.8302580686433791,
+          0.9676423068818791,
+          0.5723373117020862,
+          0.6266554242295466
+        ],
+        "mean_loss": 0.7492232778642228,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__class_weight": "balanced",
+          "model__max_depth": 4
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "semantic/random_forest",
+        "fold_loss": [
+          0.5922102544235893,
+          0.869731019984006,
+          0.5459466893400178,
+          0.6813305977548744
+        ],
+        "mean_loss": 0.6723046403756219,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__class_weight": null,
+          "model__max_depth": 2
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "semantic/random_forest",
+        "fold_loss": [
+          0.587740936643275,
+          1.0938293664156802,
+          0.5381186539581535,
+          0.7309659141657574
+        ],
+        "mean_loss": 0.7376637177957166,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__class_weight": null,
+          "model__max_depth": 4
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "semantic/random_forest",
+        "fold_loss": [
+          0.6958266881735766,
+          0.7247231677129409,
+          0.6600356246063088,
+          0.6932432198954901
+        ],
+        "mean_loss": 0.693457175097079,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__class_weight": "balanced",
+          "model__max_depth": 2
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "semantic/random_forest",
+        "fold_loss": [
+          0.6600299348925543,
+          0.9261985575378381,
+          0.6021037543836585,
+          0.689450627891142
+        ],
+        "mean_loss": 0.7194457186762983,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__class_weight": "balanced",
+          "model__max_depth": 4
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "semantic/gradient_boosting",
+        "fold_loss": [
+          0.5882898198447988,
+          0.8387917498984234,
+          0.49906049014240966,
+          0.6928085228247058
+        ],
+        "mean_loss": 0.6547376456775844,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__max_depth": 1
+        },
+        "selected_in_cv": true
+      },
+      {
+        "candidate": "semantic/gradient_boosting",
+        "fold_loss": [
+          0.629073488391626,
+          0.8798219263607643,
+          0.5208946867864105,
+          0.7407659089698846
+        ],
+        "mean_loss": 0.6926390026271714,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__max_depth": 2
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "semantic/gradient_boosting",
+        "fold_loss": [
+          0.5772294208115266,
+          0.9749890844585041,
+          0.5501964340627771,
+          0.6894909332446801
+        ],
+        "mean_loss": 0.6979764681443719,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__max_depth": 1
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "semantic/gradient_boosting",
+        "fold_loss": [
+          0.5456546238437281,
+          1.1425605112151003,
+          0.5813097775046729,
+          0.7654011486751365
+        ],
+        "mean_loss": 0.7587315153096594,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__max_depth": 2
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "combined/logistic",
+        "fold_loss": [
+          0.6627004395723931,
+          0.8187204433168876,
+          0.5057294146528315,
+          0.4564770315138949
+        ],
+        "mean_loss": 0.6109068322640018,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__C": 0.1,
+          "model__class_weight": null
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "combined/logistic",
+        "fold_loss": [
+          0.7746245540893331,
+          0.7335694323333218,
+          0.6082945580675425,
+          0.4079634994942065
+        ],
+        "mean_loss": 0.631113010996101,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__C": 0.1,
+          "model__class_weight": "balanced"
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "combined/logistic",
+        "fold_loss": [
+          0.7613120175813612,
+          1.2277797309183263,
+          0.7412998108967952,
+          0.6478687693822412
+        ],
+        "mean_loss": 0.8445650821946811,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__C": 1.0,
+          "model__class_weight": null
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "combined/logistic",
+        "fold_loss": [
+          0.8661839297138779,
+          1.0633231218211356,
+          0.9098147952805974,
+          0.5661678031925631
+        ],
+        "mean_loss": 0.8513724125020435,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__C": 1.0,
+          "model__class_weight": "balanced"
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "combined/logistic",
+        "fold_loss": [
+          0.6648048398441272,
+          0.8107299726788065,
+          0.5139469316883469,
+          0.4532492170527231
+        ],
+        "mean_loss": 0.6106827403160009,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__C": 0.1,
+          "model__class_weight": null
+        },
+        "selected_in_cv": true
+      },
+      {
+        "candidate": "combined/logistic",
+        "fold_loss": [
+          0.7765121737974132,
+          0.7256287115244159,
+          0.6132348167123889,
+          0.40805640650525843
+        ],
+        "mean_loss": 0.630858027134869,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__C": 0.1,
+          "model__class_weight": "balanced"
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "combined/logistic",
+        "fold_loss": [
+          0.7608562236142444,
+          1.124183910879281,
+          0.6710320063870988,
+          0.5900921318923771
+        ],
+        "mean_loss": 0.7865410681932503,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__C": 1.0,
+          "model__class_weight": null
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "combined/logistic",
+        "fold_loss": [
+          0.868613004291612,
+          0.9624395841110908,
+          0.8169832349787842,
+          0.515479698797092
+        ],
+        "mean_loss": 0.7908788805446447,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__C": 1.0,
+          "model__class_weight": "balanced"
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "combined/random_forest",
+        "fold_loss": [
+          0.604800663951049,
+          0.8580511466469296,
+          0.5106072908736798,
+          0.5720590840782265
+        ],
+        "mean_loss": 0.6363795463874713,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__class_weight": null,
+          "model__max_depth": 2
+        },
+        "selected_in_cv": true
+      },
+      {
+        "candidate": "combined/random_forest",
+        "fold_loss": [
+          0.5859960473997686,
+          0.9119887545557741,
+          0.5025110196318863,
+          0.5920577629127287
+        ],
+        "mean_loss": 0.6481383961250394,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__class_weight": null,
+          "model__max_depth": 4
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "combined/random_forest",
+        "fold_loss": [
+          0.703604376775871,
+          0.7625043553633459,
+          0.5669665302868296,
+          0.5273944001291466
+        ],
+        "mean_loss": 0.6401174156387983,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__class_weight": "balanced",
+          "model__max_depth": 2
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "combined/random_forest",
+        "fold_loss": [
+          0.6685403712951316,
+          0.8397942631147265,
+          0.5346806124331223,
+          0.5686068899844358
+        ],
+        "mean_loss": 0.652905534206854,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__class_weight": "balanced",
+          "model__max_depth": 4
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "combined/random_forest",
+        "fold_loss": [
+          0.6148638976825457,
+          0.9046613268057093,
+          0.5056749368791223,
+          0.5973588269958228
+        ],
+        "mean_loss": 0.6556397470908,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__class_weight": null,
+          "model__max_depth": 2
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "combined/random_forest",
+        "fold_loss": [
+          0.5965094542224275,
+          0.9564436676650453,
+          0.5578527936973972,
+          0.6488950171369072
+        ],
+        "mean_loss": 0.6899252331804444,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__class_weight": null,
+          "model__max_depth": 4
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "combined/random_forest",
+        "fold_loss": [
+          0.7140787537200519,
+          0.7812794913131207,
+          0.5953593411426812,
+          0.5732140802663157
+        ],
+        "mean_loss": 0.6659829166105424,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__class_weight": "balanced",
+          "model__max_depth": 2
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "combined/random_forest",
+        "fold_loss": [
+          0.6696143167784274,
+          0.8683348057942449,
+          0.6128317178499818,
+          0.6106371900530104
+        ],
+        "mean_loss": 0.6903545076189161,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__class_weight": "balanced",
+          "model__max_depth": 4
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "combined/gradient_boosting",
+        "fold_loss": [
+          0.5536445719229348,
+          0.8550379738045352,
+          0.5600800268115018,
+          0.6737060816831247
+        ],
+        "mean_loss": 0.6606171635555241,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__max_depth": 1
+        },
+        "selected_in_cv": true
+      },
+      {
+        "candidate": "combined/gradient_boosting",
+        "fold_loss": [
+          0.5652578909604151,
+          0.8737246094581538,
+          0.6717024030214409,
+          0.7652903840380659
+        ],
+        "mean_loss": 0.718993821869519,
+        "parameters": {
+          "features__semantic__n_components": 2,
+          "model__max_depth": 2
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "combined/gradient_boosting",
+        "fold_loss": [
+          0.5460441057211812,
+          0.9306532660197284,
+          0.5696700950356153,
+          0.6244002507927697
+        ],
+        "mean_loss": 0.6676919293923237,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__max_depth": 1
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "combined/gradient_boosting",
+        "fold_loss": [
+          0.5451193392046071,
+          1.0631032502693791,
+          0.6477999672142166,
+          0.7073797298972933
+        ],
+        "mean_loss": 0.740850571646374,
+        "parameters": {
+          "features__semantic__n_components": 4,
+          "model__max_depth": 2
+        },
+        "selected_in_cv": false
+      }
+    ],
+    "folds": [
+      {
+        "fit_groups": [
+          "batch-count",
+          "filter",
+          "garden-rules",
+          "grant-eligibility",
+          "implication",
+          "inventory",
+          "linear",
+          "polynomial-value",
+          "powers",
+          "product",
+          "sequence",
+          "solar-order",
+          "support-intent"
+        ],
+        "fit_rows": 130,
+        "score_groups": [
+          "ferry-policy",
+          "graph",
+          "order",
+          "reorder",
+          "weather-tags"
+        ],
+        "score_rows": 50
+      },
+      {
+        "fit_groups": [
+          "ferry-policy",
+          "filter",
+          "garden-rules",
+          "graph",
+          "implication",
+          "inventory",
+          "order",
+          "polynomial-value",
+          "powers",
+          "reorder",
+          "sequence",
+          "solar-order",
+          "weather-tags"
+        ],
+        "fit_rows": 130,
+        "score_groups": [
+          "batch-count",
+          "grant-eligibility",
+          "linear",
+          "product",
+          "support-intent"
+        ],
+        "score_rows": 50
+      },
+      {
+        "fit_groups": [
+          "batch-count",
+          "ferry-policy",
+          "filter",
+          "grant-eligibility",
+          "graph",
+          "implication",
+          "linear",
+          "order",
+          "polynomial-value",
+          "product",
+          "reorder",
+          "sequence",
+          "support-intent",
+          "weather-tags"
+        ],
+        "fit_rows": 140,
+        "score_groups": [
+          "garden-rules",
+          "inventory",
+          "powers",
+          "solar-order"
+        ],
+        "score_rows": 40
+      },
+      {
+        "fit_groups": [
+          "batch-count",
+          "ferry-policy",
+          "garden-rules",
+          "grant-eligibility",
+          "graph",
+          "inventory",
+          "linear",
+          "order",
+          "powers",
+          "product",
+          "reorder",
+          "solar-order",
+          "support-intent",
+          "weather-tags"
+        ],
+        "fit_rows": 140,
+        "score_groups": [
+          "filter",
+          "implication",
+          "polynomial-value",
+          "sequence"
+        ],
+        "score_rows": 40
+      }
+    ]
+  },
+  "latency": {
+    "candidates": [
+      {
+        "candidate": "baseline",
+        "fold_loss": [
+          270.70174673897867,
+          193.32710978383327,
+          129.5007380009338,
+          159.88129795895978
+        ],
+        "mean_loss": 188.35272312067636,
+        "parameters": {}
+      },
+      {
+        "candidate": "lexical/ridge",
+        "fold_loss": [
+          412.01146809237275,
+          455.55714909396187,
+          224.13224232697138,
+          252.56453113130144
+        ],
+        "mean_loss": 336.0663476611519,
+        "parameters": {
+          "model__alpha": 1.0
+        },
+        "selected_in_cv": true
+      },
+      {
+        "candidate": "lexical/ridge",
+        "fold_loss": [
+          738.0970345664982,
+          799.261685756321,
+          287.0022966936113,
+          336.0515525009207
+        ],
+        "mean_loss": 540.1031423793378,
+        "parameters": {
+          "model__alpha": 10.0
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "lexical/ridge",
+        "fold_loss": [
+          1121.697950820522,
+          938.1515415627275,
+          367.8890957873371,
+          367.1314509965364
+        ],
+        "mean_loss": 698.7175097917808,
+        "parameters": {
+          "model__alpha": 100.0
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "lexical/random_forest",
+        "fold_loss": [
+          969.3596896415697,
+          629.1825890203728,
+          137.3580722773592,
+          211.0622063512591
+        ],
+        "mean_loss": 486.7406393226402,
+        "parameters": {
+          "model__max_depth": 2
+        },
+        "selected_in_cv": true
+      },
+      {
+        "candidate": "lexical/random_forest",
+        "fold_loss": [
+          943.8663955787679,
+          650.3703984178358,
+          140.6443002853532,
+          215.351026432514
+        ],
+        "mean_loss": 487.55803017861774,
+        "parameters": {
+          "model__max_depth": 4
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "lexical/gradient_boosting",
+        "fold_loss": [
+          414.95237427942504,
+          334.81761038849373,
+          165.49728741214028,
+          274.1447440949202
+        ],
+        "mean_loss": 297.3530040437448,
+        "parameters": {
+          "model__max_depth": 1
+        },
+        "selected_in_cv": false
+      },
+      {
+        "candidate": "lexical/gradient_boosting",
+        "fold_loss": [
+          261.28603395866173,
+          245.71214543091668,
+          140.91492152072732,
+          209.41446792162014
+        ],
+        "mean_loss": 214.33189220798147,
+        "parameters": {
+          "model__max_depth": 2
+        },
+        "selected_in_cv": true
+      }
+    ],
+    "folds": [
+      {
+        "fit_groups": [
+          "batch-count",
+          "ferry-policy",
+          "filter",
+          "graph",
+          "implication",
+          "inventory",
+          "order",
+          "polynomial-value",
+          "powers",
+          "reorder",
+          "sequence",
+          "solar-order",
+          "support-intent",
+          "weather-tags"
+        ],
+        "fit_rows": 145,
+        "score_groups": [
+          "garden-rules",
+          "grant-eligibility",
+          "linear",
+          "product"
+        ],
+        "score_rows": 46
+      },
+      {
+        "fit_groups": [
+          "batch-count",
+          "filter",
+          "garden-rules",
+          "grant-eligibility",
+          "graph",
+          "implication",
+          "linear",
+          "order",
+          "product",
+          "reorder",
+          "sequence",
+          "solar-order",
+          "support-intent",
+          "weather-tags"
+        ],
+        "fit_rows": 145,
+        "score_groups": [
+          "ferry-policy",
+          "inventory",
+          "polynomial-value",
+          "powers"
+        ],
+        "score_rows": 46
+      },
+      {
+        "fit_groups": [
+          "ferry-policy",
+          "filter",
+          "garden-rules",
+          "grant-eligibility",
+          "graph",
+          "inventory",
+          "linear",
+          "polynomial-value",
+          "powers",
+          "product",
+          "sequence",
+          "solar-order",
+          "weather-tags"
+        ],
+        "fit_rows": 141,
+        "score_groups": [
+          "batch-count",
+          "implication",
+          "order",
+          "reorder",
+          "support-intent"
+        ],
+        "score_rows": 50
+      },
+      {
+        "fit_groups": [
+          "batch-count",
+          "ferry-policy",
+          "garden-rules",
+          "grant-eligibility",
+          "implication",
+          "inventory",
+          "linear",
+          "order",
+          "polynomial-value",
+          "powers",
+          "product",
+          "reorder",
+          "support-intent"
+        ],
+        "fit_rows": 142,
+        "score_groups": [
+          "filter",
+          "graph",
+          "sequence",
+          "solar-order",
+          "weather-tags"
+        ],
+        "score_rows": 49
+      }
+    ]
+  }
+}

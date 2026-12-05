@@ -1,0 +1,15 @@
+{"case": "arithmetic", "compile_ms": 0.5225999921094626, "correct": true, "status": "completed", "total_ms": 354.30529998848215, "wall_ms": 353.70570002123713}
+{"case": "fraction", "compile_ms": 0.1703999878372997, "correct": true, "status": "completed", "total_ms": 329.03779999469407, "wall_ms": 328.82619998417795}
+{"case": "algebra", "compile_ms": 0.26149998302571476, "correct": true, "status": "completed", "total_ms": 392.61539999279194, "wall_ms": 392.2852999821771}
+{"case": "negative", "compile_ms": 0.24590000975877047, "correct": true, "status": "completed", "total_ms": 384.4212999974843, "wall_ms": 384.10989998374134}
+{"case": "power", "compile_ms": 0.3074999840464443, "correct": true, "status": "completed", "total_ms": 369.89509998238645, "wall_ms": 369.49510002159514}
+{"case": "unsafe-input", "compile_ms": 0.3263000107835978, "correct": null, "status": "failed", "total_ms": 355.6766000110656, "wall_ms": 355.2882999938447}
+{"case": "parallel-arithmetic", "compile_ms": 0.1689000055193901, "correct": true, "status": "completed", "total_ms": 389.7276000061538, "wall_ms": 389.5065000106115}
+{"case": "parallel-algebra", "compile_ms": 0.34649998997338116, "correct": true, "status": "completed", "total_ms": 397.8540999814868, "wall_ms": 397.3667999962345}
+{"case": "short-attempt-budget", "compile_ms": null, "correct": null, "status": "rejected", "total_ms": null, "wall_ms": null}
+{"case": "deadline", "compile_ms": 0.17490002210251987, "correct": null, "status": "timed_out", "total_ms": 101.58129999763332, "wall_ms": 101.33539998787455}
+{"case": "language-capital", "compile_ms": 141.26240002224222, "correct": true, "status": "completed", "total_ms": 4938.271600025473, "wall_ms": 4796.924800000852}
+{"case": "language-reasoning", "compile_ms": 67.82379999640398, "correct": true, "status": "completed", "total_ms": 177.0801999955438, "wall_ms": 109.18110000784509}
+{"case": "assisted", "compile_ms": 75.97689999965951, "correct": true, "status": "completed", "total_ms": 1045.835700002499, "wall_ms": 969.7535999875981}
+{"case": "limited-language", "compile_ms": 73.44399997964501, "correct": true, "status": "completed", "total_ms": 186.3588999840431, "wall_ms": 112.82799998298287}
+{"case": "evidence", "compile_ms": null, "correct": null, "status": "blocked", "total_ms": null, "wall_ms": null}

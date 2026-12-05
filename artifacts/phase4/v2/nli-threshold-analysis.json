@@ -1,0 +1,591 @@
+{
+  "examples": [
+    {
+      "claim": "On Monday the ferry departs at 09:15.",
+      "family": "schedule",
+      "label": "entailment",
+      "label_rationale": "Monday is a weekday.",
+      "origin": "constructed",
+      "prediction": "contradiction",
+      "premise": "The ferry leaves at 09:15 every weekday.",
+      "score": 0.585762619972229,
+      "split": "evaluation"
+    },
+    {
+      "claim": "On Monday the ferry departs at 10:15.",
+      "family": "schedule",
+      "label": "contradiction",
+      "label_rationale": "The departure times differ.",
+      "origin": "constructed",
+      "prediction": "neutral",
+      "premise": "The ferry leaves at 09:15 every weekday.",
+      "score": 0.9606520533561707,
+      "split": "evaluation"
+    },
+    {
+      "claim": "The ferry has a cafeteria.",
+      "family": "schedule",
+      "label": "neutral",
+      "label_rationale": "Amenities are unspecified.",
+      "origin": "constructed",
+      "prediction": "neutral",
+      "premise": "The ferry leaves at 09:15 every weekday.",
+      "score": 0.9954966306686401,
+      "split": "evaluation"
+    },
+    {
+      "claim": "Glass containers are accepted.",
+      "family": "collection",
+      "label": "contradiction",
+      "label_rationale": "The claim reverses an explicit negation.",
+      "origin": "constructed",
+      "prediction": "contradiction",
+      "premise": "No glass containers are accepted.",
+      "score": 0.9968672394752502,
+      "split": "development"
+    },
+    {
+      "claim": "Glass containers cannot be submitted.",
+      "family": "collection",
+      "label": "entailment",
+      "label_rationale": "The claim paraphrases the rule.",
+      "origin": "constructed",
+      "prediction": "entailment",
+      "premise": "No glass containers are accepted.",
+      "score": 0.9853095412254333,
+      "split": "development"
+    },
+    {
+      "claim": "Paper containers are accepted.",
+      "family": "collection",
+      "label": "neutral",
+      "label_rationale": "Paper is unspecified.",
+      "origin": "constructed",
+      "prediction": "neutral",
+      "premise": "No glass containers are accepted.",
+      "score": 0.9928036332130432,
+      "split": "development"
+    },
+    {
+      "claim": "The ticket includes lunch and dinner.",
+      "family": "ticket",
+      "label": "neutral",
+      "label_rationale": "Only the lunch clause is supported.",
+      "origin": "constructed",
+      "prediction": "neutral",
+      "premise": "The ticket includes lunch.",
+      "score": 0.9958813190460205,
+      "split": "evaluation"
+    },
+    {
+      "claim": "The ticket includes lunch and dinner.",
+      "family": "ticket",
+      "label": "contradiction",
+      "label_rationale": "The second chunk rules out included dinner.",
+      "origin": "constructed",
+      "prediction": "entailment",
+      "premise": "The ticket includes lunch. Dinner is sold separately.",
+      "score": 0.9736472964286804,
+      "split": "evaluation"
+    },
+    {
+      "claim": "Lunch is included in the ticket.",
+      "family": "ticket",
+      "label": "entailment",
+      "label_rationale": "The first chunk supports the claim.",
+      "origin": "constructed",
+      "prediction": "entailment",
+      "premise": "The ticket includes lunch. Dinner is sold separately.",
+      "score": 0.9953293800354004,
+      "split": "evaluation"
+    },
+    {
+      "claim": "The archive closes at 6 p.m.",
+      "family": "archive",
+      "label": "neutral",
+      "label_rationale": "The cited opening year does not establish daily hours.",
+      "origin": "constructed",
+      "prediction": "neutral",
+      "premise": "The archive opened in 1998.",
+      "score": 0.9970806241035461,
+      "split": "development"
+    },
+    {
+      "claim": "The archive opened in 1999.",
+      "family": "archive",
+      "label": "contradiction",
+      "label_rationale": "The years differ.",
+      "origin": "constructed",
+      "prediction": "contradiction",
+      "premise": "The archive opened in 1998.",
+      "score": 0.9910378456115723,
+      "split": "development"
+    },
+    {
+      "claim": "The archive began operating in 1998.",
+      "family": "archive",
+      "label": "entailment",
+      "label_rationale": "The claim restates the opening year.",
+      "origin": "constructed",
+      "prediction": "entailment",
+      "premise": "The archive opened in 1998.",
+      "score": 0.9818601012229919,
+      "split": "development"
+    },
+    {
+      "claim": "The library is open on Sunday.",
+      "family": "bulletins",
+      "label": "entailment",
+      "label_rationale": "One bulletin supports the claim.",
+      "origin": "constructed",
+      "prediction": "entailment",
+      "premise": "The library is open on Sunday.",
+      "score": 0.994376540184021,
+      "split": "evaluation"
+    },
+    {
+      "claim": "The library is open on Sunday.",
+      "family": "bulletins",
+      "label": "contradiction",
+      "label_rationale": "The companion bulletin conflicts with the claim.",
+      "origin": "constructed",
+      "prediction": "contradiction",
+      "premise": "The library is closed on Sunday.",
+      "score": 0.9989135265350342,
+      "split": "evaluation"
+    },
+    {
+      "claim": "The library is open on Saturday.",
+      "family": "bulletins",
+      "label": "neutral",
+      "label_rationale": "The bulletin gives no Saturday hours.",
+      "origin": "constructed",
+      "prediction": "contradiction",
+      "premise": "The library is open on Sunday.",
+      "score": 0.9661656022071838,
+      "split": "evaluation"
+    }
+  ],
+  "limitations": "Synthetic premise-level cases only. The conflicting bulletins must be combined by an answer-level policy before any acceptance.",
+  "model": "cross-encoder/nli-deberta-v3-xsmall",
+  "panel_sha256": "1e6b37292a5ae98ae7eef70a9299977afc2bc2fcef02bee737d2517d04e975cf",
+  "revision": "a150876",
+  "schema_version": "phase4-nli-challenge-v1",
+  "serving_threshold": null,
+  "sweeps": {
+    "development": [
+      {
+        "classes": {
+          "contradiction": {
+            "false_positive_rate": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          },
+          "entailment": {
+            "false_positive_rate": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          },
+          "neutral": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          }
+        },
+        "confusion": {
+          "contradiction": {
+            "contradiction": 2,
+            "entailment": 0,
+            "neutral": 0
+          },
+          "entailment": {
+            "contradiction": 0,
+            "entailment": 2,
+            "neutral": 0
+          },
+          "neutral": {
+            "contradiction": 0,
+            "entailment": 0,
+            "neutral": 2
+          }
+        },
+        "entailment_coverage": 0.3333333333333333,
+        "false_acceptances": 0,
+        "threshold": 0.5
+      },
+      {
+        "classes": {
+          "contradiction": {
+            "false_positive_rate": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          },
+          "entailment": {
+            "false_positive_rate": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          },
+          "neutral": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          }
+        },
+        "confusion": {
+          "contradiction": {
+            "contradiction": 2,
+            "entailment": 0,
+            "neutral": 0
+          },
+          "entailment": {
+            "contradiction": 0,
+            "entailment": 2,
+            "neutral": 0
+          },
+          "neutral": {
+            "contradiction": 0,
+            "entailment": 0,
+            "neutral": 2
+          }
+        },
+        "entailment_coverage": 0.3333333333333333,
+        "false_acceptances": 0,
+        "threshold": 0.7
+      },
+      {
+        "classes": {
+          "contradiction": {
+            "false_positive_rate": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          },
+          "entailment": {
+            "false_positive_rate": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          },
+          "neutral": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          }
+        },
+        "confusion": {
+          "contradiction": {
+            "contradiction": 2,
+            "entailment": 0,
+            "neutral": 0
+          },
+          "entailment": {
+            "contradiction": 0,
+            "entailment": 2,
+            "neutral": 0
+          },
+          "neutral": {
+            "contradiction": 0,
+            "entailment": 0,
+            "neutral": 2
+          }
+        },
+        "entailment_coverage": 0.3333333333333333,
+        "false_acceptances": 0,
+        "threshold": 0.85
+      },
+      {
+        "classes": {
+          "contradiction": {
+            "false_positive_rate": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          },
+          "entailment": {
+            "false_positive_rate": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          },
+          "neutral": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          }
+        },
+        "confusion": {
+          "contradiction": {
+            "contradiction": 2,
+            "entailment": 0,
+            "neutral": 0
+          },
+          "entailment": {
+            "contradiction": 0,
+            "entailment": 2,
+            "neutral": 0
+          },
+          "neutral": {
+            "contradiction": 0,
+            "entailment": 0,
+            "neutral": 2
+          }
+        },
+        "entailment_coverage": 0.3333333333333333,
+        "false_acceptances": 0,
+        "threshold": 0.95
+      },
+      {
+        "classes": {
+          "contradiction": {
+            "false_positive_rate": 0.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          },
+          "entailment": {
+            "false_positive_rate": 0.0,
+            "precision": null,
+            "recall": 0.0,
+            "support": 2
+          },
+          "neutral": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "support": 2
+          }
+        },
+        "confusion": {
+          "contradiction": {
+            "contradiction": 2,
+            "entailment": 0,
+            "neutral": 0
+          },
+          "entailment": {
+            "contradiction": 0,
+            "entailment": 0,
+            "neutral": 2
+          },
+          "neutral": {
+            "contradiction": 0,
+            "entailment": 0,
+            "neutral": 2
+          }
+        },
+        "entailment_coverage": 0.0,
+        "false_acceptances": 0,
+        "threshold": 0.99
+      }
+    ],
+    "evaluation": [
+      {
+        "classes": {
+          "contradiction": {
+            "false_positive_rate": 0.3333333333333333,
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "support": 3
+          },
+          "entailment": {
+            "false_positive_rate": 0.16666666666666666,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "support": 3
+          },
+          "neutral": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "support": 3
+          }
+        },
+        "confusion": {
+          "contradiction": {
+            "contradiction": 1,
+            "entailment": 1,
+            "neutral": 1
+          },
+          "entailment": {
+            "contradiction": 1,
+            "entailment": 2,
+            "neutral": 0
+          },
+          "neutral": {
+            "contradiction": 1,
+            "entailment": 0,
+            "neutral": 2
+          }
+        },
+        "entailment_coverage": 0.3333333333333333,
+        "false_acceptances": 1,
+        "threshold": 0.5
+      },
+      {
+        "classes": {
+          "contradiction": {
+            "false_positive_rate": 0.16666666666666666,
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "support": 3
+          },
+          "entailment": {
+            "false_positive_rate": 0.16666666666666666,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "support": 3
+          },
+          "neutral": {
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "support": 3
+          }
+        },
+        "confusion": {
+          "contradiction": {
+            "contradiction": 1,
+            "entailment": 1,
+            "neutral": 1
+          },
+          "entailment": {
+            "contradiction": 0,
+            "entailment": 2,
+            "neutral": 1
+          },
+          "neutral": {
+            "contradiction": 1,
+            "entailment": 0,
+            "neutral": 2
+          }
+        },
+        "entailment_coverage": 0.3333333333333333,
+        "false_acceptances": 1,
+        "threshold": 0.7
+      },
+      {
+        "classes": {
+          "contradiction": {
+            "false_positive_rate": 0.16666666666666666,
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "support": 3
+          },
+          "entailment": {
+            "false_positive_rate": 0.16666666666666666,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "support": 3
+          },
+          "neutral": {
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "support": 3
+          }
+        },
+        "confusion": {
+          "contradiction": {
+            "contradiction": 1,
+            "entailment": 1,
+            "neutral": 1
+          },
+          "entailment": {
+            "contradiction": 0,
+            "entailment": 2,
+            "neutral": 1
+          },
+          "neutral": {
+            "contradiction": 1,
+            "entailment": 0,
+            "neutral": 2
+          }
+        },
+        "entailment_coverage": 0.3333333333333333,
+        "false_acceptances": 1,
+        "threshold": 0.85
+      },
+      {
+        "classes": {
+          "contradiction": {
+            "false_positive_rate": 0.16666666666666666,
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "support": 3
+          },
+          "entailment": {
+            "false_positive_rate": 0.16666666666666666,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "support": 3
+          },
+          "neutral": {
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "support": 3
+          }
+        },
+        "confusion": {
+          "contradiction": {
+            "contradiction": 1,
+            "entailment": 1,
+            "neutral": 1
+          },
+          "entailment": {
+            "contradiction": 0,
+            "entailment": 2,
+            "neutral": 1
+          },
+          "neutral": {
+            "contradiction": 1,
+            "entailment": 0,
+            "neutral": 2
+          }
+        },
+        "entailment_coverage": 0.3333333333333333,
+        "false_acceptances": 1,
+        "threshold": 0.95
+      },
+      {
+        "classes": {
+          "contradiction": {
+            "false_positive_rate": 0.0,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "support": 3
+          },
+          "entailment": {
+            "false_positive_rate": 0.0,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "support": 3
+          },
+          "neutral": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "support": 3
+          }
+        },
+        "confusion": {
+          "contradiction": {
+            "contradiction": 1,
+            "entailment": 0,
+            "neutral": 2
+          },
+          "entailment": {
+            "contradiction": 0,
+            "entailment": 2,
+            "neutral": 1
+          },
+          "neutral": {
+            "contradiction": 0,
+            "entailment": 0,
+            "neutral": 3
+          }
+        },
+        "entailment_coverage": 0.2222222222222222,
+        "false_acceptances": 0,
+        "threshold": 0.99
+      }
+    ]
+  }
+}

@@ -1,0 +1,395 @@
+{
+  "limitations": "Small repeated development panel. p95 is the observed maximum for at most 12 timings. Bootstrap resamples tasks, with no group-independence claim. Costs and unobserved measurements are not imputed.",
+  "policies": {
+    "A": {
+      "abstentions": 0,
+      "admissible_results": 12,
+      "attempts": 12,
+      "by_category": {
+        "algebra": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "arithmetic": {
+          "correct": 0,
+          "tasks": 2
+        },
+        "evidence_grounded": {
+          "correct": 1,
+          "tasks": 3
+        },
+        "factual": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "instruction_following": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "logic": {
+          "correct": 1,
+          "tasks": 1
+        },
+        "multi_step": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "structured": {
+          "correct": 1,
+          "tasks": 2
+        }
+      },
+      "completed": 12,
+      "correct": 3,
+      "embedding_ms": 0,
+      "escalation_actions": [],
+      "failures": 0,
+      "false_acceptances": null,
+      "incorrect_completed": 9,
+      "ineligible": 0,
+      "input_tokens": 1079,
+      "latency_observations": 12,
+      "load_ns": 18724873400,
+      "mean_ms": 4003.7499999937913,
+      "median_ms": 2445.000000006985,
+      "model_switches": 1,
+      "output_tokens": 129,
+      "overall_accuracy": 0.25,
+      "p95_ms": 7936.999999976251,
+      "rejections": 0,
+      "retrieval_ms": 0,
+      "revisions": 0,
+      "strong_calls": 0,
+      "total_measured_ms": 48044.999999925494,
+      "total_tasks": 12,
+      "unverified_accuracy": 0.25,
+      "unverified_coverage": 1.0,
+      "verification_ms": 0,
+      "verified_accuracy": null,
+      "verified_coverage": null
+    },
+    "B": {
+      "abstentions": 0,
+      "admissible_results": 12,
+      "attempts": 12,
+      "by_category": {
+        "algebra": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "arithmetic": {
+          "correct": 0,
+          "tasks": 2
+        },
+        "evidence_grounded": {
+          "correct": 1,
+          "tasks": 3
+        },
+        "factual": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "instruction_following": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "logic": {
+          "correct": 1,
+          "tasks": 1
+        },
+        "multi_step": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "structured": {
+          "correct": 0,
+          "tasks": 2
+        }
+      },
+      "completed": 12,
+      "correct": 2,
+      "embedding_ms": 0,
+      "escalation_actions": [],
+      "failures": 0,
+      "false_acceptances": null,
+      "incorrect_completed": 10,
+      "ineligible": 0,
+      "input_tokens": 1079,
+      "latency_observations": 12,
+      "load_ns": 86234712500,
+      "mean_ms": 10256.416666670702,
+      "median_ms": 11562.5,
+      "model_switches": 9,
+      "output_tokens": 175,
+      "overall_accuracy": 0.16666666666666666,
+      "p95_ms": 14468.99999998277,
+      "rejections": 0,
+      "retrieval_ms": 0,
+      "revisions": 0,
+      "strong_calls": 12,
+      "total_measured_ms": 123077.00000004843,
+      "total_tasks": 12,
+      "unverified_accuracy": 0.16666666666666666,
+      "unverified_coverage": 1.0,
+      "verification_ms": 0,
+      "verified_accuracy": null,
+      "verified_coverage": null
+    },
+    "C": {
+      "abstentions": 0,
+      "admissible_results": 12,
+      "attempts": 51,
+      "by_category": {
+        "algebra": {
+          "correct": 1,
+          "tasks": 1
+        },
+        "arithmetic": {
+          "correct": 2,
+          "tasks": 2
+        },
+        "evidence_grounded": {
+          "correct": 0,
+          "tasks": 3
+        },
+        "factual": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "instruction_following": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "logic": {
+          "correct": 1,
+          "tasks": 1
+        },
+        "multi_step": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "structured": {
+          "correct": 1,
+          "tasks": 2
+        }
+      },
+      "completed": 12,
+      "correct": 5,
+      "embedding_ms": 14120.893100043759,
+      "escalation_actions": [],
+      "failures": 0,
+      "false_acceptances": null,
+      "incorrect_completed": 7,
+      "ineligible": 0,
+      "input_tokens": 957,
+      "latency_observations": 12,
+      "load_ns": 43175487600,
+      "mean_ms": 10202.999999998914,
+      "median_ms": 10874.499999976251,
+      "model_switches": 7,
+      "output_tokens": 133,
+      "overall_accuracy": 0.4166666666666667,
+      "p95_ms": 16500.0,
+      "rejections": 0,
+      "retrieval_ms": 1846.0748000070453,
+      "revisions": 0,
+      "strong_calls": 0,
+      "total_measured_ms": 122435.99999998696,
+      "total_tasks": 12,
+      "unverified_accuracy": 0.4166666666666667,
+      "unverified_coverage": 1.0,
+      "verification_ms": 0,
+      "verified_accuracy": null,
+      "verified_coverage": null
+    },
+    "D": {
+      "abstentions": 10,
+      "admissible_results": 12,
+      "attempts": 79,
+      "by_category": {
+        "algebra": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "arithmetic": {
+          "correct": 2,
+          "tasks": 2
+        },
+        "evidence_grounded": {
+          "correct": 0,
+          "tasks": 3
+        },
+        "factual": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "instruction_following": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "logic": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "multi_step": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "structured": {
+          "correct": 0,
+          "tasks": 2
+        }
+      },
+      "completed": 2,
+      "correct": 2,
+      "embedding_ms": 27730.700699961744,
+      "escalation_actions": [
+        "additional_retrieval",
+        "symbolic_correction",
+        "additional_retrieval",
+        "larger_model",
+        "additional_retrieval"
+      ],
+      "failures": 0,
+      "false_acceptances": 0,
+      "incorrect_completed": 0,
+      "ineligible": 0,
+      "input_tokens": 1352,
+      "latency_observations": 12,
+      "load_ns": 57818401800,
+      "mean_ms": 14953.000000013466,
+      "median_ms": 9484.50000002049,
+      "model_switches": 9,
+      "output_tokens": 176,
+      "overall_accuracy": 0.16666666666666666,
+      "p95_ms": 32297.00000002049,
+      "rejections": 0,
+      "retrieval_ms": 2314.0010000788607,
+      "revisions": 5,
+      "strong_calls": 1,
+      "total_measured_ms": 179436.00000016158,
+      "total_tasks": 12,
+      "unverified_accuracy": null,
+      "unverified_coverage": null,
+      "verification_ms": 8131.009899952915,
+      "verified_accuracy": 1.0,
+      "verified_coverage": 0.16666666666666666
+    },
+    "E": {
+      "abstentions": 10,
+      "admissible_results": 12,
+      "attempts": 79,
+      "by_category": {
+        "algebra": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "arithmetic": {
+          "correct": 2,
+          "tasks": 2
+        },
+        "evidence_grounded": {
+          "correct": 0,
+          "tasks": 3
+        },
+        "factual": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "instruction_following": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "logic": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "multi_step": {
+          "correct": 0,
+          "tasks": 1
+        },
+        "structured": {
+          "correct": 0,
+          "tasks": 2
+        }
+      },
+      "completed": 2,
+      "correct": 2,
+      "embedding_ms": 25699.034299876075,
+      "escalation_actions": [
+        "additional_retrieval",
+        "symbolic_correction",
+        "additional_retrieval",
+        "larger_model",
+        "additional_retrieval"
+      ],
+      "failures": 0,
+      "false_acceptances": 0,
+      "incorrect_completed": 0,
+      "ineligible": 0,
+      "input_tokens": 1352,
+      "latency_observations": 12,
+      "load_ns": 53795661600,
+      "mean_ms": 14567.833333329569,
+      "median_ms": 6788.999999989755,
+      "model_switches": 7,
+      "output_tokens": 183,
+      "overall_accuracy": 0.16666666666666666,
+      "p95_ms": 33562.99999996554,
+      "rejections": 0,
+      "retrieval_ms": 2335.6309000519104,
+      "revisions": 5,
+      "strong_calls": 2,
+      "total_measured_ms": 174813.99999995483,
+      "total_tasks": 12,
+      "unverified_accuracy": null,
+      "unverified_coverage": null,
+      "verification_ms": 7284.614299889654,
+      "verified_accuracy": 1.0,
+      "verified_coverage": 0.16666666666666666
+    }
+  },
+  "version": "phase4-paired-development-v3",
+  "vs_fixed_7b": {
+    "A": {
+      "descriptive_task_bootstrap_95": [
+        0,
+        0.25
+      ],
+      "latency_pairs": 12,
+      "mean_correctness_delta": 0.08333333333333333,
+      "mean_latency_delta_ms": -6252.6666666769115,
+      "n": 12
+    },
+    "C": {
+      "descriptive_task_bootstrap_95": [
+        -0.08333333333333333,
+        0.5833333333333334
+      ],
+      "latency_pairs": 12,
+      "mean_correctness_delta": 0.25,
+      "mean_latency_delta_ms": -53.41666667178894,
+      "n": 12
+    },
+    "D": {
+      "descriptive_task_bootstrap_95": [
+        -0.3333333333333333,
+        0.3333333333333333
+      ],
+      "latency_pairs": 12,
+      "mean_correctness_delta": 0,
+      "mean_latency_delta_ms": 4696.583333342763,
+      "n": 12
+    },
+    "E": {
+      "descriptive_task_bootstrap_95": [
+        -0.3333333333333333,
+        0.3333333333333333
+      ],
+      "latency_pairs": 12,
+      "mean_correctness_delta": 0,
+      "mean_latency_delta_ms": 4311.416666658867,
+      "n": 12
+    }
+  }
+}

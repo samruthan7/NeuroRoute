@@ -1,0 +1,190 @@
+{
+  "version": "phase2d-summary-v1",
+  "panel": {
+    "version": "phase2d-development-v1",
+    "manifest_sha256": "35e5762c6aeb55c11f630624dd1a50786e4b8d64611e4e6431ee5669aa0ed39e",
+    "selection": "Up to two distinct groups per supported category, sorted by ordinal then ID, then unused groups to reach 12. Last two tasks use a two-token cap.",
+    "tasks": [
+      "powers-01",
+      "product-01",
+      "fraction-equation-01",
+      "linear-01",
+      "implication-01",
+      "order-01",
+      "filter-01",
+      "inventory-01",
+      "ferry-policy-01",
+      "garden-rules-01",
+      "batch-count-01",
+      "grant-eligibility-01"
+    ],
+    "model_status": {
+      "learned_available": true,
+      "reason": null,
+      "artifacts": {
+        "correctness": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd",
+        "latency": "790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "warm-execution": "6493b8411fd8e1566e8d52a4a73b26b6b0d5d7751df3d50d798f0ed4176f842e"
+      },
+      "feature_schema": "phase2b-features-v1"
+    }
+  },
+  "run_count": 51,
+  "initial_residency": [],
+  "persisted_revalidations": 40,
+  "predispatch_route_changes": 0,
+  "two_token_probe": {
+    "accepted_runs": 6,
+    "measured_attempts": 6,
+    "observed_max_tokens": 2
+  },
+  "held_out_tasks": 30,
+  "held_out_route_outcomes": 0,
+  "policies": {
+    "fixed-fast": {
+      "n": 12,
+      "http_statuses": {
+        "202": 12
+      },
+      "terminal_statuses": {
+        "completed": 12
+      },
+      "correct": 4,
+      "executed_routes": {
+        "qwen-fast": 12
+      },
+      "median_client_wall_ms": 5328.50000000326,
+      "median_server_wall_ms": 4168.428300014055
+    },
+    "fixed-strong": {
+      "n": 12,
+      "http_statuses": {
+        "202": 12
+      },
+      "terminal_statuses": {
+        "completed": 12
+      },
+      "correct": 3,
+      "executed_routes": {
+        "qwen-strong": 12
+      },
+      "median_client_wall_ms": 14741.999999991094,
+      "median_server_wall_ms": 13336.26369999545
+    },
+    "capability": {
+      "n": 12,
+      "http_statuses": {
+        "202": 12
+      },
+      "terminal_statuses": {
+        "completed": 12
+      },
+      "correct": 7,
+      "executed_routes": {
+        "symbolic": 4,
+        "qwen-fast": 8
+      },
+      "median_client_wall_ms": 8624.999999992724,
+      "median_server_wall_ms": 6975.0855500024045
+    },
+    "learned": {
+      "n": 12,
+      "http_statuses": {
+        "202": 10,
+        "422": 2
+      },
+      "terminal_statuses": {
+        "completed": 10
+      },
+      "correct": 7,
+      "executed_routes": {
+        "symbolic": 4,
+        "qwen-fast": 5,
+        "qwen-strong": 1
+      },
+      "median_client_wall_ms": 5327.999999994063,
+      "median_server_wall_ms": 3957.58845000819
+    },
+    "shadow": {
+      "n": 3,
+      "http_statuses": {
+        "202": 3
+      },
+      "terminal_statuses": {
+        "completed": 3
+      },
+      "correct": 2,
+      "executed_routes": {
+        "symbolic": 1,
+        "qwen-fast": 2
+      },
+      "median_client_wall_ms": 5389.999999984866,
+      "median_server_wall_ms": 4158.02449997864
+    }
+  },
+  "paired_execution": {
+    "count": 10,
+    "agreed": 9,
+    "median_learned_minus_capability_server_ms": -167.19529999682004,
+    "note": "Separate executions can start with different residency and queue conditions."
+  },
+  "provider_load": {
+    "qwen2.5:1.5b/cold": {
+      "count": 1,
+      "median_ms": 4603.2359
+    },
+    "qwen2.5:1.5b/switch": {
+      "count": 7,
+      "median_ms": 6152.6722
+    },
+    "qwen2.5:1.5b/warm": {
+      "count": 19,
+      "median_ms": 7.3059
+    },
+    "qwen2.5:7b/switch": {
+      "count": 7,
+      "median_ms": 9417.7153
+    },
+    "qwen2.5:7b/warm": {
+      "count": 6,
+      "median_ms": 8.7401
+    }
+  },
+  "shadow": {
+    "n": 3,
+    "agreed": 3,
+    "disagreed": 0,
+    "champion_routes": {
+      "symbolic": 1,
+      "qwen-fast": 2
+    },
+    "challenger_routes": {
+      "symbolic": 1,
+      "qwen-fast": 2
+    },
+    "median_overhead_ms": 0.033199990866705775,
+    "mean_challenger_minus_champion_prediction": {
+      "correctness": 0.0,
+      "latency": 0.0,
+      "compute": 0.0
+    }
+  },
+  "probes": [
+    {
+      "probe": "deadline_preview",
+      "status": 504,
+      "body": {
+        "error": "deadline_exceeded",
+        "request_id": "ee1cd5909a3a48c884a2c38a1503d7a5"
+      }
+    },
+    {
+      "probe": "deadline_preview",
+      "status": 504,
+      "body": {
+        "error": "deadline_exceeded",
+        "request_id": "b926333cb8864a23a60a7408d82bffd1"
+      }
+    }
+  ]
+}

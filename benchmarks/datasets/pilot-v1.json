@@ -1,0 +1,97 @@
+{
+  "version": "pilot-v1",
+  "split": "development",
+  "rubric": "pilot-rubric-v1",
+  "tasks": [
+    {
+      "id": "text-01",
+      "group": "astronomy",
+      "category": "text_qa",
+      "input": "Which planet in our solar system is known as the Red Planet? Answer with its name only.",
+      "expected": "Mars",
+      "scorer": "exact",
+      "provenance": "synthetic:NeuroRoute Phase 1"
+    },
+    {
+      "id": "text-02",
+      "group": "geography",
+      "category": "text_qa",
+      "input": "What is the capital of Japan? Answer with the city name only.",
+      "expected": "Tokyo",
+      "scorer": "exact",
+      "provenance": "synthetic:NeuroRoute Phase 1"
+    },
+    {
+      "id": "text-03",
+      "group": "chemistry",
+      "category": "text_qa",
+      "input": "What is the chemical symbol for sodium? Answer with the symbol only.",
+      "expected": "Na",
+      "scorer": "exact",
+      "provenance": "synthetic:NeuroRoute Phase 1"
+    },
+    {
+      "id": "math-01",
+      "group": "integer-operations",
+      "category": "math",
+      "input": "What is 38 multiplied by 7, minus 19? Give only the final number.",
+      "expected": "247",
+      "scorer": "number",
+      "provenance": "synthetic:NeuroRoute Phase 1"
+    },
+    {
+      "id": "math-02",
+      "group": "linear-equations",
+      "category": "math",
+      "input": "If 3x + 5 = 26, what is x? Give only the number.",
+      "expected": "7",
+      "scorer": "number",
+      "provenance": "synthetic:NeuroRoute Phase 1"
+    },
+    {
+      "id": "math-03",
+      "group": "rational-arithmetic",
+      "category": "math",
+      "input": "Add 3/8 and 1/4. Give only the simplest fraction.",
+      "expected": "5/8",
+      "scorer": "number",
+      "provenance": "synthetic:NeuroRoute Phase 1"
+    },
+    {
+      "id": "math-04",
+      "group": "percent-change",
+      "category": "math",
+      "input": "A price of 80 rises by 25 percent and then falls by 20 percent. Give only the final number.",
+      "expected": "80",
+      "scorer": "number",
+      "provenance": "synthetic:NeuroRoute Phase 1"
+    },
+    {
+      "id": "doc-01",
+      "group": "fenwick-library-policy",
+      "category": "document_qa",
+      "input": "Passage [L1]: The Fenwick library lends microscopes for 3 days. Tablets may be borrowed for 14 days.\nQuestion: How many days may a tablet be borrowed? Answer using the format NUMBER [L1].",
+      "expected": "14 [L1]",
+      "scorer": "citation",
+      "provenance": "synthetic:NeuroRoute Phase 1"
+    },
+    {
+      "id": "doc-02",
+      "group": "orchard-museum-hours",
+      "category": "document_qa",
+      "input": "Passage [M1]: The Orchard Museum opens at 10:00 on Saturday and 11:00 on Sunday.\nQuestion: When does the museum open on Sunday? Answer using HH:MM [M1].",
+      "expected": "11:00 [M1]",
+      "scorer": "citation",
+      "provenance": "synthetic:NeuroRoute Phase 1"
+    },
+    {
+      "id": "doc-03",
+      "group": "cedar-archive-rules",
+      "category": "document_qa",
+      "input": "Passage [A1]: Archive staff may digitize maps. Visitors may view maps only with an appointment.\nQuestion: What must visitors arrange before viewing a map? Answer with two words followed by [A1].",
+      "expected": "an appointment [A1]",
+      "scorer": "citation",
+      "provenance": "synthetic:NeuroRoute Phase 1"
+    }
+  ]
+}

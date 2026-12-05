@@ -1,0 +1,66 @@
+{
+  "protocol": "offline-oracle-development-v1",
+  "tasks": 50,
+  "llm_pair_counts": {
+    "both_correct": 9,
+    "small_only": 2,
+    "strong_only": 6,
+    "both_incorrect": 33,
+    "missing_binary_label": 0
+  },
+  "symbolic_eligible_and_correct": 15,
+  "llm_only_oracle_correct": 17,
+  "any_eligible_route_correct": 31,
+  "no_correct_route_task_ids": [
+    "unit-price-01",
+    "unit-price-02",
+    "unit-price-03",
+    "unit-price-04",
+    "unit-price-05",
+    "order-01",
+    "order-02",
+    "order-03",
+    "order-05",
+    "reorder-01",
+    "reorder-02",
+    "reorder-03",
+    "reorder-04",
+    "reorder-05",
+    "solar-order-01",
+    "solar-order-02",
+    "solar-order-03",
+    "support-intent-05",
+    "studio-license-02"
+  ],
+  "fastest_correct_choices": {
+    "qwen-fast": 9,
+    "qwen-strong": 8,
+    "symbolic": 14
+  },
+  "fastest_correct_latency_seconds": {
+    "n": 31,
+    "mean": 1.7937092322582981,
+    "p50": 1.7427822999889,
+    "p90": 1.9938395999925,
+    "p95": 2.059151050001675
+  },
+  "saved_seconds_vs_strong_on_strong_correct_tasks": {
+    "n": 15,
+    "mean": 0.0913628599994507,
+    "p50": 0.0,
+    "p90": 0.2664594199886741,
+    "p95": 0.3257118299923571
+  },
+  "saved_seconds_vs_strong_on_both_llms_correct_tasks": {
+    "n": 9,
+    "mean": 0.15227143333241783,
+    "p50": 0.08949300000676995,
+    "p90": 0.30764131999166805,
+    "p95": 0.37992335999442417
+  },
+  "total_seconds_saved_vs_strong_on_strong_correct_tasks": 1.3704428999917604,
+  "fixed_strong_invocations": 50,
+  "oracle_strong_invocations": 8,
+  "potential_fewer_strong_invocations_among_solved_tasks": 23,
+  "oracle_abstentions": 19
+}

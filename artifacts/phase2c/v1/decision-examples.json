@@ -1,0 +1,5622 @@
+[
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 7632.49659999565,
+        "calibrated": 0.31796438001189464,
+        "compute": 444.0,
+        "condition": "cold",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 5310.30310000642,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.26631646990615354,
+        "reason_codes": [],
+        "switch_required": false,
+        "utility": -0.10278798340307972
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2072.0,
+        "condition": "cold",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 9564.28629999573,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [],
+        "switch_required": false,
+        "utility": -0.46154778365447924
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "unit-price-01",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 7632.49659999565,
+        "calibrated": 0.31796438001189464,
+        "compute": 444.0,
+        "condition": "cold",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 5310.30310000642,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2072.0,
+        "condition": "cold",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 9564.28629999573,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "unit-price-01",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.31796438001189464,
+        "compute": 442.5,
+        "condition": "warm",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.1328388903529564
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2065.0,
+        "condition": "peer-switch",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.575499265702215
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "unit-price-02",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.31796438001189464,
+        "compute": 442.5,
+        "condition": "warm",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2065.0,
+        "condition": "peer-switch",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "unit-price-02",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.31796438001189464,
+        "compute": 444.0,
+        "condition": "warm",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.1327645255522954
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2072.0,
+        "condition": "peer-switch",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.5758463014386331
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "unit-price-03",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.31796438001189464,
+        "compute": 444.0,
+        "condition": "warm",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2072.0,
+        "condition": "peer-switch",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "unit-price-03",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.31796438001189464,
+        "compute": 444.0,
+        "condition": "warm",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.1327645255522954
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2072.0,
+        "condition": "peer-switch",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.5758463014386331
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "unit-price-04",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.31796438001189464,
+        "compute": 444.0,
+        "condition": "warm",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2072.0,
+        "condition": "peer-switch",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "unit-price-04",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.31796438001189464,
+        "compute": 444.0,
+        "condition": "warm",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.1327645255522954
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2072.0,
+        "condition": "peer-switch",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.5758463014386331
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "unit-price-05",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.31796438001189464,
+        "compute": 444.0,
+        "condition": "warm",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2072.0,
+        "condition": "peer-switch",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "unit-price-05",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.2361742903555692,
+        "compute": 412.5,
+        "condition": "warm",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.1284651229863436,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": -0.0035251605536331075
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.2361742903555692,
+        "compute": 1925.0,
+        "condition": "peer-switch",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.1284651229863436,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.706409897893663
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": 2601.47400001006,
+        "calibrated": null,
+        "compute": 0.0,
+        "condition": "cpu",
+        "correctness": 0.9545454545454546,
+        "eligible": true,
+        "grammar_eligible": true,
+        "latency": 1872.52549999539,
+        "latency_estimator": "symbolic-training-median",
+        "method": "symbolic-beta-uniform",
+        "model_version": "phase2c-v1",
+        "operation_supported": true,
+        "output_cap": 0,
+        "pareto": true,
+        "raw": null,
+        "reason_codes": [
+          "SYMBOLIC_CAPABILITY_MATCH"
+        ],
+        "switch_required": false,
+        "utility": 0.8321532872767312
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "symbolic",
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "symbolic",
+    "selection_utility_margin": 0.8356784478303643,
+    "status": "selected",
+    "task_id": "fraction-equation-01",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.2361742903555692,
+        "compute": 412.5,
+        "condition": "warm",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.1284651229863436,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.2361742903555692,
+        "compute": 1925.0,
+        "condition": "peer-switch",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.1284651229863436,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": 2601.47400001006,
+        "calibrated": null,
+        "compute": 0.0,
+        "condition": "cpu",
+        "correctness": 0.9545454545454546,
+        "eligible": true,
+        "grammar_eligible": true,
+        "latency": 1872.52549999539,
+        "latency_estimator": "symbolic-training-median",
+        "method": "symbolic-beta-uniform",
+        "model_version": "phase2c-v1",
+        "operation_supported": true,
+        "output_cap": 0,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "SYMBOLIC_CAPABILITY_MATCH",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "fraction-equation-01",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.2361742903555692,
+        "compute": 414.0,
+        "condition": "warm",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.1284651229863436,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": -0.003599525354294128
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.2361742903555692,
+        "compute": 1932.0,
+        "condition": "peer-switch",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.1284651229863436,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.7067569336300812
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": 2601.47400001006,
+        "calibrated": null,
+        "compute": 0.0,
+        "condition": "cpu",
+        "correctness": 0.9545454545454546,
+        "eligible": true,
+        "grammar_eligible": true,
+        "latency": 1872.52549999539,
+        "latency_estimator": "symbolic-training-median",
+        "method": "symbolic-beta-uniform",
+        "model_version": "phase2c-v1",
+        "operation_supported": true,
+        "output_cap": 0,
+        "pareto": true,
+        "raw": null,
+        "reason_codes": [
+          "SYMBOLIC_CAPABILITY_MATCH"
+        ],
+        "switch_required": false,
+        "utility": 0.8321532872767312
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "symbolic",
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "symbolic",
+    "selection_utility_margin": 0.8357528126310253,
+    "status": "selected",
+    "task_id": "fraction-equation-02",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.2361742903555692,
+        "compute": 414.0,
+        "condition": "warm",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.1284651229863436,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.2361742903555692,
+        "compute": 1932.0,
+        "condition": "peer-switch",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.1284651229863436,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": 2601.47400001006,
+        "calibrated": null,
+        "compute": 0.0,
+        "condition": "cpu",
+        "correctness": 0.9545454545454546,
+        "eligible": true,
+        "grammar_eligible": true,
+        "latency": 1872.52549999539,
+        "latency_estimator": "symbolic-training-median",
+        "method": "symbolic-beta-uniform",
+        "model_version": "phase2c-v1",
+        "operation_supported": true,
+        "output_cap": 0,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "SYMBOLIC_CAPABILITY_MATCH",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "fraction-equation-02",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.2361742903555692,
+        "compute": 414.0,
+        "condition": "warm",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.1284651229863436,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": -0.003599525354294128
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.2361742903555692,
+        "compute": 1932.0,
+        "condition": "peer-switch",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.1284651229863436,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.7067569336300812
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": 2601.47400001006,
+        "calibrated": null,
+        "compute": 0.0,
+        "condition": "cpu",
+        "correctness": 0.9545454545454546,
+        "eligible": true,
+        "grammar_eligible": true,
+        "latency": 1872.52549999539,
+        "latency_estimator": "symbolic-training-median",
+        "method": "symbolic-beta-uniform",
+        "model_version": "phase2c-v1",
+        "operation_supported": true,
+        "output_cap": 0,
+        "pareto": true,
+        "raw": null,
+        "reason_codes": [
+          "SYMBOLIC_CAPABILITY_MATCH"
+        ],
+        "switch_required": false,
+        "utility": 0.8321532872767312
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "symbolic",
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "symbolic",
+    "selection_utility_margin": 0.8357528126310253,
+    "status": "selected",
+    "task_id": "fraction-equation-03",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.2361742903555692,
+        "compute": 414.0,
+        "condition": "warm",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.1284651229863436,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.2361742903555692,
+        "compute": 1932.0,
+        "condition": "peer-switch",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.1284651229863436,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": 2601.47400001006,
+        "calibrated": null,
+        "compute": 0.0,
+        "condition": "cpu",
+        "correctness": 0.9545454545454546,
+        "eligible": true,
+        "grammar_eligible": true,
+        "latency": 1872.52549999539,
+        "latency_estimator": "symbolic-training-median",
+        "method": "symbolic-beta-uniform",
+        "model_version": "phase2c-v1",
+        "operation_supported": true,
+        "output_cap": 0,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "SYMBOLIC_CAPABILITY_MATCH",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "fraction-equation-03",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.2361742903555692,
+        "compute": 414.0,
+        "condition": "warm",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.1284651229863436,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": -0.003599525354294128
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.2361742903555692,
+        "compute": 1932.0,
+        "condition": "peer-switch",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.1284651229863436,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.7067569336300812
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": 2601.47400001006,
+        "calibrated": null,
+        "compute": 0.0,
+        "condition": "cpu",
+        "correctness": 0.9545454545454546,
+        "eligible": true,
+        "grammar_eligible": true,
+        "latency": 1872.52549999539,
+        "latency_estimator": "symbolic-training-median",
+        "method": "symbolic-beta-uniform",
+        "model_version": "phase2c-v1",
+        "operation_supported": true,
+        "output_cap": 0,
+        "pareto": true,
+        "raw": null,
+        "reason_codes": [
+          "SYMBOLIC_CAPABILITY_MATCH"
+        ],
+        "switch_required": false,
+        "utility": 0.8321532872767312
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "symbolic",
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "symbolic",
+    "selection_utility_margin": 0.8357528126310253,
+    "status": "selected",
+    "task_id": "fraction-equation-04",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.2361742903555692,
+        "compute": 414.0,
+        "condition": "warm",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.1284651229863436,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.2361742903555692,
+        "compute": 1932.0,
+        "condition": "peer-switch",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.1284651229863436,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": 2601.47400001006,
+        "calibrated": null,
+        "compute": 0.0,
+        "condition": "cpu",
+        "correctness": 0.9545454545454546,
+        "eligible": true,
+        "grammar_eligible": true,
+        "latency": 1872.52549999539,
+        "latency_estimator": "symbolic-training-median",
+        "method": "symbolic-beta-uniform",
+        "model_version": "phase2c-v1",
+        "operation_supported": true,
+        "output_cap": 0,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "SYMBOLIC_CAPABILITY_MATCH",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "fraction-equation-04",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.2361742903555692,
+        "compute": 414.0,
+        "condition": "warm",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.1284651229863436,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": -0.003599525354294128
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.2361742903555692,
+        "compute": 1932.0,
+        "condition": "peer-switch",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.1284651229863436,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.7067569336300812
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": 2601.47400001006,
+        "calibrated": null,
+        "compute": 0.0,
+        "condition": "cpu",
+        "correctness": 0.9545454545454546,
+        "eligible": true,
+        "grammar_eligible": true,
+        "latency": 1872.52549999539,
+        "latency_estimator": "symbolic-training-median",
+        "method": "symbolic-beta-uniform",
+        "model_version": "phase2c-v1",
+        "operation_supported": true,
+        "output_cap": 0,
+        "pareto": true,
+        "raw": null,
+        "reason_codes": [
+          "SYMBOLIC_CAPABILITY_MATCH"
+        ],
+        "switch_required": false,
+        "utility": 0.8321532872767312
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "symbolic",
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "symbolic",
+    "selection_utility_margin": 0.8357528126310253,
+    "status": "selected",
+    "task_id": "fraction-equation-05",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.2361742903555692,
+        "compute": 414.0,
+        "condition": "warm",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.1284651229863436,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.2361742903555692,
+        "compute": 1932.0,
+        "condition": "peer-switch",
+        "correctness": 0.1284651229863436,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.1284651229863436,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": 2601.47400001006,
+        "calibrated": null,
+        "compute": 0.0,
+        "condition": "cpu",
+        "correctness": 0.9545454545454546,
+        "eligible": true,
+        "grammar_eligible": true,
+        "latency": 1872.52549999539,
+        "latency_estimator": "symbolic-training-median",
+        "method": "symbolic-beta-uniform",
+        "model_version": "phase2c-v1",
+        "operation_supported": true,
+        "output_cap": 0,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "SYMBOLIC_CAPABILITY_MATCH",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "fraction-equation-05",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.31796438001189464,
+        "compute": 430.5,
+        "condition": "warm",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.13343380875824457
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2009.0,
+        "condition": "peer-switch",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.5727229798108703
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "truth-table-01",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.31796438001189464,
+        "compute": 430.5,
+        "condition": "warm",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2009.0,
+        "condition": "peer-switch",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "truth-table-01",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.31796438001189464,
+        "compute": 430.5,
+        "condition": "warm",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.13343380875824457
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2009.0,
+        "condition": "peer-switch",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.5727229798108703
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "truth-table-02",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.31796438001189464,
+        "compute": 430.5,
+        "condition": "warm",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2009.0,
+        "condition": "peer-switch",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "truth-table-02",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.31796438001189464,
+        "compute": 429.0,
+        "condition": "warm",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.1335081735589056
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2002.0,
+        "condition": "peer-switch",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.5723759440744521
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "truth-table-03",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.31796438001189464,
+        "compute": 429.0,
+        "condition": "warm",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2002.0,
+        "condition": "peer-switch",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "truth-table-03",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.31796438001189464,
+        "compute": 430.5,
+        "condition": "warm",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.13343380875824457
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2009.0,
+        "condition": "peer-switch",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.5727229798108703
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "truth-table-04",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.31796438001189464,
+        "compute": 430.5,
+        "condition": "warm",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2009.0,
+        "condition": "peer-switch",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "truth-table-04",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.31796438001189464,
+        "compute": 430.5,
+        "condition": "warm",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.13343380875824457
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2009.0,
+        "condition": "peer-switch",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.5727229798108703
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "truth-table-05",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.31796438001189464,
+        "compute": 430.5,
+        "condition": "warm",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.31796438001189464,
+        "compute": 2009.0,
+        "condition": "peer-switch",
+        "correctness": 0.26631646990615354,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.26631646990615354,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "truth-table-05",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.32849441652553074,
+        "compute": 475.5,
+        "condition": "warm",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.28746269218178006,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.15234908701404049
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.32849441652553074,
+        "compute": 2219.0,
+        "condition": "peer-switch",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.28746269218178006,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.5619878296277866
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "timeseries-01",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.32849441652553074,
+        "compute": 475.5,
+        "condition": "warm",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.28746269218178006,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.32849441652553074,
+        "compute": 2219.0,
+        "condition": "peer-switch",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.28746269218178006,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "timeseries-01",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.32849441652553074,
+        "compute": 475.5,
+        "condition": "warm",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.28746269218178006,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.15234908701404049
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.32849441652553074,
+        "compute": 2219.0,
+        "condition": "peer-switch",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.28746269218178006,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.5619878296277866
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "timeseries-02",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.32849441652553074,
+        "compute": 475.5,
+        "condition": "warm",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.28746269218178006,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.32849441652553074,
+        "compute": 2219.0,
+        "condition": "peer-switch",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.28746269218178006,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "timeseries-02",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.32849441652553074,
+        "compute": 475.5,
+        "condition": "warm",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.28746269218178006,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.15234908701404049
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.32849441652553074,
+        "compute": 2219.0,
+        "condition": "peer-switch",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.28746269218178006,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.5619878296277866
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "timeseries-03",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.32849441652553074,
+        "compute": 475.5,
+        "condition": "warm",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.28746269218178006,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.32849441652553074,
+        "compute": 2219.0,
+        "condition": "peer-switch",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.28746269218178006,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "timeseries-03",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.32849441652553074,
+        "compute": 475.5,
+        "condition": "warm",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.28746269218178006,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.15234908701404049
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.32849441652553074,
+        "compute": 2219.0,
+        "condition": "peer-switch",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.28746269218178006,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.5619878296277866
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "timeseries-04",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.32849441652553074,
+        "compute": 475.5,
+        "condition": "warm",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.28746269218178006,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.32849441652553074,
+        "compute": 2219.0,
+        "condition": "peer-switch",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.28746269218178006,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "timeseries-04",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.32849441652553074,
+        "compute": 475.5,
+        "condition": "warm",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.28746269218178006,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.15234908701404049
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.32849441652553074,
+        "compute": 2219.0,
+        "condition": "peer-switch",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.28746269218178006,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.5619878296277866
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "timeseries-05",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.32849441652553074,
+        "compute": 475.5,
+        "condition": "warm",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.28746269218178006,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.32849441652553074,
+        "compute": 2219.0,
+        "condition": "peer-switch",
+        "correctness": 0.28746269218178006,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.28746269218178006,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "timeseries-05",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.43167543039099354,
+        "compute": 417.0,
+        "condition": "warm",
+        "correctness": 0.514470015547134,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.514470015547134,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.3822566376051742
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.43167543039099354,
+        "compute": 1946.0,
+        "condition": "peer-switch",
+        "correctness": 0.514470015547134,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.514470015547134,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.32144611254212696
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "water-cycle-01",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.43167543039099354,
+        "compute": 417.0,
+        "condition": "warm",
+        "correctness": 0.514470015547134,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.514470015547134,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.43167543039099354,
+        "compute": 1946.0,
+        "condition": "peer-switch",
+        "correctness": 0.514470015547134,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.514470015547134,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "water-cycle-01",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.43167543039099354,
+        "compute": 417.0,
+        "condition": "warm",
+        "correctness": 0.514470015547134,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.514470015547134,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.3822566376051742
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.43167543039099354,
+        "compute": 1946.0,
+        "condition": "peer-switch",
+        "correctness": 0.514470015547134,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.514470015547134,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.32144611254212696
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "water-cycle-02",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.43167543039099354,
+        "compute": 417.0,
+        "condition": "warm",
+        "correctness": 0.514470015547134,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.514470015547134,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.43167543039099354,
+        "compute": 1946.0,
+        "condition": "peer-switch",
+        "correctness": 0.514470015547134,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.514470015547134,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "water-cycle-02",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 7632.49659999565,
+        "calibrated": 0.4910694038797144,
+        "compute": 409.5,
+        "condition": "unknown",
+        "correctness": 0.6417742241321608,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 7301.026899993305,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.6417742241321608,
+        "reason_codes": [
+          "UNKNOWN_RESIDENCY"
+        ],
+        "switch_required": null,
+        "utility": 0.14426230686743044
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.4910694038797144,
+        "compute": 1911.0,
+        "condition": "unknown",
+        "correctness": 0.6417742241321608,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.6417742241321608,
+        "reason_codes": [
+          "UNKNOWN_RESIDENCY"
+        ],
+        "switch_required": null,
+        "utility": -0.19240672527500968
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": null,
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "water-cycle-03",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 7632.49659999565,
+        "calibrated": 0.4910694038797144,
+        "compute": 409.5,
+        "condition": "unknown",
+        "correctness": 0.6417742241321608,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 7301.026899993305,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.6417742241321608,
+        "reason_codes": [
+          "UNKNOWN_RESIDENCY",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": null,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.4910694038797144,
+        "compute": 1911.0,
+        "condition": "unknown",
+        "correctness": 0.6417742241321608,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.6417742241321608,
+        "reason_codes": [
+          "UNKNOWN_RESIDENCY",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": null,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": null,
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "water-cycle-03",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 7632.49659999565,
+        "calibrated": 0.4910694038797144,
+        "compute": 409.5,
+        "condition": "cold",
+        "correctness": 0.6417742241321608,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 5310.30310000642,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.6417742241321608,
+        "reason_codes": [],
+        "switch_required": false,
+        "utility": 0.27438016123813097
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.4910694038797144,
+        "compute": 1911.0,
+        "condition": "cold",
+        "correctness": 0.6417742241321608,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 9564.28629999573,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.6417742241321608,
+        "reason_codes": [],
+        "switch_required": false,
+        "utility": -0.07810820749085579
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "water-cycle-04",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 7632.49659999565,
+        "calibrated": 0.4910694038797144,
+        "compute": 409.5,
+        "condition": "cold",
+        "correctness": 0.6417742241321608,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 5310.30310000642,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.6417742241321608,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.4910694038797144,
+        "compute": 1911.0,
+        "condition": "cold",
+        "correctness": 0.6417742241321608,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 9564.28629999573,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.6417742241321608,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "water-cycle-04",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.43167543039099354,
+        "compute": 420.0,
+        "condition": "warm",
+        "correctness": 0.514470015547134,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.514470015547134,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.3821079080038522
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.43167543039099354,
+        "compute": 1960.0,
+        "condition": "peer-switch",
+        "correctness": 0.514470015547134,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.514470015547134,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.32214018401496314
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "water-cycle-05",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.43167543039099354,
+        "compute": 420.0,
+        "condition": "warm",
+        "correctness": 0.514470015547134,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.514470015547134,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.43167543039099354,
+        "compute": 1960.0,
+        "condition": "peer-switch",
+        "correctness": 0.514470015547134,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.514470015547134,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "water-cycle-05",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.4244882235030687,
+        "compute": 514.5,
+        "condition": "warm",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.4983667072774926,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.3613196172925665
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.4244882235030687,
+        "compute": 2401.0,
+        "condition": "peer-switch",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.4983667072774926,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.3601067436789446
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "studio-license-01",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.4244882235030687,
+        "compute": 514.5,
+        "condition": "warm",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.4983667072774926,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.4244882235030687,
+        "compute": 2401.0,
+        "condition": "peer-switch",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.4983667072774926,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "studio-license-01",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.4244882235030687,
+        "compute": 517.5,
+        "condition": "warm",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.4983667072774926,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.36117088769124445
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.4244882235030687,
+        "compute": 2415.0,
+        "condition": "peer-switch",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.4983667072774926,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.36080081515178075
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "studio-license-02",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.4244882235030687,
+        "compute": 517.5,
+        "condition": "warm",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.4983667072774926,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.4244882235030687,
+        "compute": 2415.0,
+        "condition": "peer-switch",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.4983667072774926,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "studio-license-02",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.4244882235030687,
+        "compute": 513.0,
+        "condition": "warm",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.4983667072774926,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.3613939820932275
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.4244882235030687,
+        "compute": 2394.0,
+        "condition": "peer-switch",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.4983667072774926,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.35975970794252643
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "studio-license-03",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.4244882235030687,
+        "compute": 513.0,
+        "condition": "warm",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.4983667072774926,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.4244882235030687,
+        "compute": 2394.0,
+        "condition": "peer-switch",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.4983667072774926,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "studio-license-03",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.4244882235030687,
+        "compute": 517.5,
+        "condition": "warm",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.4983667072774926,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.36117088769124445
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.4244882235030687,
+        "compute": 2415.0,
+        "condition": "peer-switch",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.4983667072774926,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.36080081515178075
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "studio-license-04",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.4244882235030687,
+        "compute": 517.5,
+        "condition": "warm",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.4983667072774926,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.4244882235030687,
+        "compute": 2415.0,
+        "condition": "peer-switch",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.4983667072774926,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "studio-license-04",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": true,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.4244882235030687,
+        "compute": 526.5,
+        "condition": "warm",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": true,
+        "raw": 0.4983667072774926,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE"
+        ],
+        "switch_required": false,
+        "utility": 0.3607246988872783
+      },
+      "qwen-strong": {
+        "budget_feasible": true,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.4244882235030687,
+        "compute": 2457.0,
+        "condition": "peer-switch",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.4983667072774926,
+        "reason_codes": [],
+        "switch_required": true,
+        "utility": -0.3628830295702893
+      },
+      "symbolic": {
+        "budget_feasible": true,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "Selected the highest-utility route on the predicted Pareto frontier.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [
+      "qwen-fast"
+    ],
+    "reason_codes": [
+      "MAXIMUM_PARETO_UTILITY"
+    ],
+    "scenario": "multi-objective",
+    "selected": "qwen-fast",
+    "selection_utility_margin": null,
+    "status": "selected",
+    "task_id": "studio-license-05",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  },
+  {
+    "candidates": {
+      "qwen-fast": {
+        "budget_feasible": false,
+        "budget_latency": 2699.06509999419,
+        "calibrated": 0.4244882235030687,
+        "compute": 526.5,
+        "condition": "warm",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 1706.49340000818,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.4983667072774926,
+        "reason_codes": [
+          "RESIDENT_MODEL_ADVANTAGE",
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": false,
+        "utility": null
+      },
+      "qwen-strong": {
+        "budget_feasible": false,
+        "budget_latency": 11338.2810000039,
+        "calibrated": 0.4244882235030687,
+        "compute": 2457.0,
+        "condition": "peer-switch",
+        "correctness": 0.4983667072774926,
+        "eligible": true,
+        "grammar_eligible": null,
+        "latency": 11312.983900003,
+        "latency_estimator": "empirical",
+        "method": "raw",
+        "model_version": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd/790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+        "operation_supported": true,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": 0.4983667072774926,
+        "reason_codes": [
+          "LATENCY_BUDGET_EXCEEDED"
+        ],
+        "switch_required": true,
+        "utility": null
+      },
+      "symbolic": {
+        "budget_feasible": false,
+        "budget_latency": null,
+        "calibrated": null,
+        "compute": null,
+        "condition": "unknown",
+        "correctness": null,
+        "eligible": false,
+        "grammar_eligible": false,
+        "latency": null,
+        "latency_estimator": "unavailable",
+        "method": "unavailable",
+        "model_version": "unavailable",
+        "operation_supported": false,
+        "output_cap": 256,
+        "pareto": false,
+        "raw": null,
+        "reason_codes": [
+          "CAPABILITY_MISMATCH",
+          "INSUFFICIENT_EVIDENCE",
+          "LATENCY_BUDGET_UNVERIFIABLE"
+        ],
+        "switch_required": null,
+        "utility": null
+      }
+    },
+    "explanation": "No route met the eligibility, budget and evidence requirements of this policy.",
+    "observed_residency": [
+      "qwen2.5:1.5b"
+    ],
+    "pareto": [],
+    "reason_codes": [
+      "NO_FEASIBLE_ROUTE"
+    ],
+    "scenario": "budget-2000",
+    "selected": null,
+    "selection_utility_margin": null,
+    "status": "abstained",
+    "task_id": "studio-license-05",
+    "version": "phase2c-policy-v1",
+    "weights": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    }
+  }
+]

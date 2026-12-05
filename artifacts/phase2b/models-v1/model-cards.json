@@ -1,0 +1,97 @@
+{
+  "correctness": {
+    "feature_schema": "phase2b-features-v1",
+    "limitations": [
+      "Frozen validation used for selection, six correlated families",
+      "Fixed Qwen model, prompt, configuration and workstation",
+      "No held-out evaluation",
+      "Uncalibrated probabilities"
+    ],
+    "primary_use": "offline frozen-development route comparison",
+    "selected_pipeline": {
+      "bytes": 9635,
+      "filename": "correctness.joblib",
+      "parameters": {
+        "model__max_depth": 1
+      },
+      "selected": "lexical/gradient_boosting",
+      "sha256": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd"
+    },
+    "target": "primary Qwen route success including execution failures",
+    "training_rows": 180,
+    "validation_metrics": {
+      "accuracy": 0.7333333333333333,
+      "balanced_accuracy": 0.6190476190476191,
+      "brier": 0.18173676200699082,
+      "confusion_tn_fp_fn_tp": [
+        38,
+        4,
+        12,
+        6
+      ],
+      "f1": 0.42857142857142855,
+      "log_loss": 0.5390106372953738,
+      "n": 60,
+      "negative": 42,
+      "positive": 18,
+      "pr_auc_average_precision": 0.48148148148148145,
+      "precision": 0.6,
+      "recall": 0.3333333333333333,
+      "roc_auc": 0.7354497354497355
+    },
+    "validation_rows": 60,
+    "version": "phase2b-models-v1"
+  },
+  "latency": {
+    "feature_schema": "phase2b-features-v1",
+    "limitations": [
+      "Frozen validation used for selection, six correlated families",
+      "Fixed Qwen model, prompt, configuration and workstation",
+      "No held-out evaluation",
+      "No failure-time or tail-latency prediction"
+    ],
+    "primary_use": "offline frozen-development route comparison",
+    "selected_pipeline": {
+      "bytes": 15532,
+      "filename": "latency.joblib",
+      "parameters": {
+        "model__max_depth": 2
+      },
+      "selected": "lexical/gradient_boosting",
+      "sha256": "790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362"
+    },
+    "target": "completed Qwen run wall time in milliseconds",
+    "training_rows": 191,
+    "validation_metrics": {
+      "budget_errors": {
+        "10000": {
+          "actual_over_budget": 1,
+          "false_feasible": 0,
+          "false_infeasible": 0
+        },
+        "2000": {
+          "actual_over_budget": 22,
+          "false_feasible": 8,
+          "false_infeasible": 1
+        },
+        "5000": {
+          "actual_over_budget": 3,
+          "false_feasible": 0,
+          "false_infeasible": 0
+        },
+        "90000": {
+          "actual_over_budget": 0,
+          "false_feasible": 0,
+          "false_infeasible": 0
+        }
+      },
+      "mae_ms": 225.99506287346125,
+      "median_absolute_error_ms": 149.62356256475164,
+      "n": 59,
+      "r2": 0.9096337513675783,
+      "rmse_ms": 431.6822565788663
+    },
+    "validation_rows": 59,
+    "version": "phase2b-models-v1"
+  }
+}

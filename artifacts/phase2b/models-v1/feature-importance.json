@@ -1,0 +1,110 @@
+{
+  "correctness": {
+    "feature_family_ablation": {
+      "combined": {
+        "key": "combined/random_forest",
+        "loss": 0.5357963705689427
+      },
+      "lexical": {
+        "key": "lexical/gradient_boosting",
+        "loss": 0.5390106372953738
+      },
+      "semantic": {
+        "key": "semantic/logistic",
+        "loss": 0.5291607406010289
+      }
+    },
+    "logistic_coefficients_by_variant": {
+      "combined/logistic": {
+        "categorical__route_qwen-fast": -0.31208670440086606,
+        "categorical__route_qwen-strong": -0.16678011013140528,
+        "numeric__characters": 0.03064533035990417,
+        "numeric__context_limit": 0.0,
+        "numeric__digit_ratio": -0.5868809531172713,
+        "numeric__equations": -0.07764862791450443,
+        "numeric__estimated_tokens": 0.02099157074828355,
+        "numeric__evidence_chars": 0.1962085740142242,
+        "numeric__instruction_terms": 0.06361504184523233,
+        "numeric__operators": -0.24942277535657614,
+        "numeric__output_limit": 0.0,
+        "numeric__parameter_billions": 0.14530659426946052,
+        "numeric__requires_citation": 0.16515530955393468,
+        "numeric__requires_exact_format": 0.0,
+        "numeric__sentences": 0.25552105603252717,
+        "numeric__structured_indicators": -0.29316894558954426,
+        "numeric__words": -0.07055870534059065,
+        "semantic__pca0": 0.1523642703268283,
+        "semantic__pca1": 0.40880604888781313,
+        "semantic__pca2": 0.32560366958004866,
+        "semantic__pca3": -0.42017559715623226
+      },
+      "lexical/logistic": {
+        "categorical__route_qwen-fast": -0.31082234508264284,
+        "categorical__route_qwen-strong": -0.1667441043768269,
+        "numeric__characters": 0.05159995319686682,
+        "numeric__context_limit": 0.0,
+        "numeric__digit_ratio": -0.6452799504406046,
+        "numeric__equations": -0.06312210859440817,
+        "numeric__estimated_tokens": 0.03770099289709057,
+        "numeric__evidence_chars": 0.2182274747397425,
+        "numeric__instruction_terms": 0.07012547133639635,
+        "numeric__operators": -0.22026707467447093,
+        "numeric__output_limit": 0.0,
+        "numeric__parameter_billions": 0.14407824070581593,
+        "numeric__requires_citation": 0.18427727911491598,
+        "numeric__requires_exact_format": 0.0,
+        "numeric__sentences": 0.22023663575957259,
+        "numeric__structured_indicators": -0.2945282094361062,
+        "numeric__words": -0.0983126759390703
+      },
+      "semantic/logistic": {
+        "categorical__route_qwen-fast": -0.34049055714132437,
+        "categorical__route_qwen-strong": -0.17093807136009925,
+        "numeric__context_limit": 0.0,
+        "numeric__output_limit": 0.0,
+        "numeric__parameter_billions": 0.16955248578122456,
+        "semantic__pca0": 2.329175042160627,
+        "semantic__pca1": 1.6188936174103776
+      }
+    },
+    "selected": {
+      "coefficients": null,
+      "paired_tasks": 30,
+      "permutation_loss_increase": {
+        "lexical": {
+          "mean": 0.1184783400957728,
+          "sd": 0.04223542915829846
+        },
+        "route": {
+          "mean": 0.0,
+          "sd": 0.0
+        }
+      }
+    }
+  },
+  "latency": {
+    "feature_family_ablation": {
+      "combined": null,
+      "lexical": {
+        "key": "lexical/gradient_boosting",
+        "loss": 225.99506287346125
+      },
+      "semantic": null
+    },
+    "logistic_coefficients_by_variant": {},
+    "selected": {
+      "coefficients": null,
+      "paired_tasks": 29,
+      "permutation_loss_increase": {
+        "lexical": {
+          "mean": 7.0212626742931175,
+          "sd": 4.22045518578607
+        },
+        "route_and_state": {
+          "mean": 178.06661524937257,
+          "sd": 98.64908743782424
+        }
+      }
+    }
+  }
+}

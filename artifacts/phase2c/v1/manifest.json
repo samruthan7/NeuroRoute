@@ -1,0 +1,41 @@
+{
+  "development_manifest_sha256": "35e5762c6aeb55c11f630624dd1a50786e4b8d64611e4e6431ee5669aa0ed39e",
+  "evidence_sha256": {
+    "artifacts\\phase2a\\neuroroute-150-v1-outcomes.jsonl": "4141c719739a8154e1359e2848b6d6140b9280e457a16d0779b795b4d884e9a9",
+    "artifacts\\phase2a\\residency-v1.jsonl": "048edf8ccd36548ed7ee273674ac74cd3f0e236d20a15e79863f1517a1607f52",
+    "artifacts\\phase2b\\development-outcomes-v1.jsonl": "a50f1f6d08c013d5f5596a9e45679d019021676122b777bd55b44540a81e7566",
+    "artifacts\\phase2b\\feature-probes-v1.jsonl": "87dc89d78824d80fee4b252238c5c87fe985bc7b796081dd4d3c4f0b2145c15b",
+    "artifacts\\phase2b\\models-v1\\model-cards.json": "0bd7fcd27fc9797b166744db59a633e9d68204ab91d390bee2519ba16e31d8d3"
+  },
+  "held_out_outcomes": 0,
+  "panel_outcomes": 360,
+  "training_groups": [
+    "batch-count",
+    "ferry-policy",
+    "filter",
+    "garden-rules",
+    "grant-eligibility",
+    "graph",
+    "implication",
+    "inventory",
+    "linear",
+    "order",
+    "polynomial-value",
+    "powers",
+    "product",
+    "reorder",
+    "sequence",
+    "solar-order",
+    "support-intent",
+    "weather-tags"
+  ],
+  "validation_groups": [
+    "fraction-equation",
+    "studio-license",
+    "timeseries",
+    "truth-table",
+    "unit-price",
+    "water-cycle"
+  ],
+  "version": "phase2c-v1"
+}

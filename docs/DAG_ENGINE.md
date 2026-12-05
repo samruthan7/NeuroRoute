@@ -1,0 +1,7 @@
+# DAG engine
+
+Graph schema v1 describes owner, task digest, revision, node definitions, typed field bindings, budget and declared outputs. Graph IDs also identify graph executions. The runtime uses Python's topological sorter and a closed registry. Validation checks cycles, dependency references, field compatibility, bounded depth and fan-out, output reachability, and reserved generation tokens.
+
+The graph event journal records scheduler and adapter outcomes. It retains adapter measurement fields and provenance and stores final outputs in the terminal event. Successful node outputs are checkpointed with the outcome event. Revision validation checks the parent and retains completed outputs only when the node and its ancestors are unchanged. Revisions use an immutable append-only journal entry and an atomic cursor check. Phase 3 permits one manual revision under the original deadline and budgets. It can replace a symbolic calculation or add a second calculation to a symbolic graph and validate the new inputs to the two-branch reducer.
+
+Recovery is lazy and owner-scoped. It runs on an authenticated read for an active graph without a local job. It uses the original expiry and persisted checkpoints. A recorded start without a recorded trustworthy outcome blocks redispatch of that node and skips its dependents. Explicit cancellation closes the journal transactionally before signalling local tasks. Confirmed backend cancellation does not establish that external inference terminated.

@@ -1,0 +1,258 @@
+{
+  "scenarios": [
+    {
+      "case": "A",
+      "terminal": "graph.abstained",
+      "final_cursor": 16,
+      "attempts": 4,
+      "after_restart_new_nodes": 0,
+      "verification_events": [
+        {
+          "findings": [
+            {
+              "model": null,
+              "claims": [],
+              "reason": "interrupted_after_restart",
+              "status": "execution_failure",
+              "version": 1,
+              "wall_ms": 0.0,
+              "evidence": [],
+              "verifier": "graph-verification",
+              "model_revision": null,
+              "schema_version": "verification-finding-v1"
+            }
+          ],
+          "revision": 0,
+          "route_id": null,
+          "truncated": null,
+          "answer_length": 16,
+          "schema_version": "post-execution-v1",
+          "route_success_estimate": null
+        }
+      ],
+      "revisions": 0,
+      "external_termination_confirmed": false
+    },
+    {
+      "case": "B",
+      "terminal": "graph.abstained",
+      "final_cursor": 17,
+      "attempts": 5,
+      "after_restart_new_nodes": 0,
+      "verification_events": [
+        {
+          "findings": [
+            {
+              "model": null,
+              "claims": [],
+              "reason": "invalid_json_object",
+              "status": "invalid",
+              "version": 1,
+              "wall_ms": 0.0,
+              "evidence": [],
+              "verifier": "required-json-fields",
+              "model_revision": null,
+              "schema_version": "verification-finding-v1"
+            }
+          ],
+          "revision": 0,
+          "route_id": "qwen-fast",
+          "truncated": null,
+          "answer_length": null,
+          "schema_version": "post-execution-v1",
+          "route_success_estimate": null
+        }
+      ],
+      "revisions": 0,
+      "external_termination_confirmed": false
+    },
+    {
+      "case": "C",
+      "terminal": "graph.abstained",
+      "final_cursor": 25,
+      "attempts": 8,
+      "after_restart_new_nodes": 1,
+      "verification_events": [
+        {
+          "findings": [
+            {
+              "model": null,
+              "claims": [],
+              "reason": "invalid_json_object",
+              "status": "invalid",
+              "version": 1,
+              "wall_ms": 0.0,
+              "evidence": [],
+              "verifier": "required-json-fields",
+              "model_revision": null,
+              "schema_version": "verification-finding-v1"
+            }
+          ],
+          "revision": 0,
+          "route_id": null,
+          "truncated": null,
+          "answer_length": null,
+          "schema_version": "post-execution-v1",
+          "route_success_estimate": null
+        },
+        {
+          "findings": [
+            {
+              "model": null,
+              "claims": [],
+              "reason": "structure_valid_semantics_unverified",
+              "status": "inconclusive",
+              "version": 1,
+              "wall_ms": 0.06479996955022216,
+              "evidence": [],
+              "verifier": "required-json-fields",
+              "model_revision": null,
+              "schema_version": "verification-finding-v1"
+            }
+          ],
+          "revision": 1,
+          "route_id": "qwen-strong",
+          "truncated": false,
+          "answer_length": 20,
+          "schema_version": "post-execution-v1",
+          "route_success_estimate": null
+        }
+      ],
+      "revisions": 1,
+      "external_termination_confirmed": false
+    },
+    {
+      "case": "D",
+      "terminal": "graph.failed",
+      "final_cursor": 21,
+      "attempts": 6,
+      "after_restart_new_nodes": 0,
+      "verification_events": [
+        {
+          "findings": [
+            {
+              "model": null,
+              "claims": [],
+              "reason": "invalid_json_object",
+              "status": "invalid",
+              "version": 1,
+              "wall_ms": 0.0,
+              "evidence": [],
+              "verifier": "required-json-fields",
+              "model_revision": null,
+              "schema_version": "verification-finding-v1"
+            }
+          ],
+          "revision": 0,
+          "route_id": null,
+          "truncated": null,
+          "answer_length": null,
+          "schema_version": "post-execution-v1",
+          "route_success_estimate": null
+        }
+      ],
+      "revisions": 1,
+      "external_termination_confirmed": false
+    },
+    {
+      "case": "E",
+      "terminal": "graph.failed",
+      "final_cursor": 27,
+      "attempts": 8,
+      "after_restart_new_nodes": 0,
+      "verification_events": [
+        {
+          "findings": [
+            {
+              "model": null,
+              "claims": [],
+              "reason": "invalid_json_object",
+              "status": "invalid",
+              "version": 1,
+              "wall_ms": 0.0,
+              "evidence": [],
+              "verifier": "required-json-fields",
+              "model_revision": null,
+              "schema_version": "verification-finding-v1"
+            }
+          ],
+          "revision": 0,
+          "route_id": null,
+          "truncated": null,
+          "answer_length": null,
+          "schema_version": "post-execution-v1",
+          "route_success_estimate": null
+        }
+      ],
+      "revisions": 1,
+      "external_termination_confirmed": false
+    },
+    {
+      "case": "F",
+      "terminal": "graph.completed",
+      "final_cursor": 14,
+      "attempts": 4,
+      "after_restart_new_nodes": 0,
+      "verification_events": [
+        {
+          "findings": [
+            {
+              "model": null,
+              "claims": [],
+              "reason": "zero_residual",
+              "status": "verified",
+              "version": 1,
+              "wall_ms": 0.0,
+              "evidence": [],
+              "verifier": "arithmetic-residual",
+              "model_revision": null,
+              "schema_version": "verification-finding-v1"
+            }
+          ],
+          "revision": 0,
+          "route_id": null,
+          "truncated": null,
+          "answer_length": null,
+          "schema_version": "post-execution-v1",
+          "route_success_estimate": null
+        }
+      ],
+      "revisions": 0,
+      "external_termination_confirmed": false
+    },
+    {
+      "case": "F-committed",
+      "terminal": "graph.completed",
+      "final_cursor": 12,
+      "attempts": 4,
+      "after_restart_new_nodes": 0,
+      "verification_events": [
+        {
+          "findings": [
+            {
+              "model": null,
+              "claims": [],
+              "reason": "zero_residual",
+              "status": "verified",
+              "version": 1,
+              "wall_ms": 0.0,
+              "evidence": [],
+              "verifier": "arithmetic-residual",
+              "model_revision": null,
+              "schema_version": "verification-finding-v1"
+            }
+          ],
+          "revision": 0,
+          "route_id": null,
+          "truncated": null,
+          "answer_length": null,
+          "schema_version": "post-execution-v1",
+          "route_success_estimate": null
+        }
+      ],
+      "revisions": 0,
+      "external_termination_confirmed": false
+    }
+  ],
+  "scope": "Real backend process termination in A. Deterministic PostgreSQL crash prefixes in B\u2013F."
+}

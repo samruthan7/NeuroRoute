@@ -1,0 +1,124 @@
+{
+  "default_candidate": "capability",
+  "experimental_challenger": "multi-objective",
+  "latency_default": "empirical",
+  "latency_overrides": {
+    "qwen-strong/warm": "hybrid"
+  },
+  "latency_training_cells": {
+    "qwen-fast/cold": {
+      "count": 3,
+      "historical_max_ms": 7632.49659999565,
+      "load_ms": 3580.9685,
+      "queue_ms": 0.0816000101622194,
+      "wall_ms": 5310.30310000642
+    },
+    "qwen-fast/other-switch": {
+      "count": 0,
+      "historical_max_ms": 7632.49659999565,
+      "load_ms": 5587.2861,
+      "queue_ms": 0.0754999928176403,
+      "wall_ms": 7301.026899993305
+    },
+    "qwen-fast/peer-switch": {
+      "count": 2,
+      "historical_max_ms": 7632.49659999565,
+      "load_ms": 5587.2861,
+      "queue_ms": 0.0686999992467463,
+      "wall_ms": 7301.026899993305
+    },
+    "qwen-fast/unknown": {
+      "count": 0,
+      "historical_max_ms": 7632.49659999565,
+      "load_ms": 5587.2861,
+      "queue_ms": 0.0754999928176403,
+      "wall_ms": 7301.026899993305
+    },
+    "qwen-fast/warm": {
+      "count": 91,
+      "historical_max_ms": 2699.06509999419,
+      "load_ms": 8.8069,
+      "queue_ms": 0.07520000508520752,
+      "wall_ms": 1706.49340000818
+    },
+    "qwen-strong/cold": {
+      "count": 3,
+      "historical_max_ms": 11338.2810000039,
+      "load_ms": 7357.0326,
+      "queue_ms": 0.08749999688006938,
+      "wall_ms": 9564.28629999573
+    },
+    "qwen-strong/other-switch": {
+      "count": 0,
+      "historical_max_ms": 11338.2810000039,
+      "load_ms": 9154.3904,
+      "queue_ms": 0.07850000110920519,
+      "wall_ms": 11312.983900003
+    },
+    "qwen-strong/peer-switch": {
+      "count": 3,
+      "historical_max_ms": 11338.2810000039,
+      "load_ms": 9154.3904,
+      "queue_ms": 0.09339999814983457,
+      "wall_ms": 11312.983900003
+    },
+    "qwen-strong/unknown": {
+      "count": 0,
+      "historical_max_ms": 11338.2810000039,
+      "load_ms": 9154.3904,
+      "queue_ms": 0.07850000110920519,
+      "wall_ms": 11312.983900003
+    },
+    "qwen-strong/warm": {
+      "count": 89,
+      "historical_max_ms": 3434.36590000056,
+      "load_ms": 9.1999,
+      "queue_ms": 0.07769999501761049,
+      "wall_ms": 1947.72609999927
+    }
+  },
+  "normalization": {
+    "latency_ms": 1835.92680000584,
+    "parameter_billion_tokens": 1210.25,
+    "source": "median completed primary training wall time and median training candidate CPU lexical parameter-token proxy"
+  },
+  "profiles": {
+    "accuracy-first": {
+      "alpha": 1.0,
+      "beta": 0.0,
+      "gamma": 0.0
+    },
+    "balanced": {
+      "alpha": 1.0,
+      "beta": 0.12,
+      "gamma": 0.06
+    },
+    "latency-first": {
+      "alpha": 1.0,
+      "beta": 0.45,
+      "gamma": 0.03
+    },
+    "resource-efficient": {
+      "alpha": 1.0,
+      "beta": 0.08,
+      "gamma": 0.3
+    }
+  },
+  "selected_probability": "raw",
+  "source_models": {
+    "correctness": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd",
+    "latency": "790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362"
+  },
+  "symbolic": {
+    "budget_latency_ms": 2601.47400001006,
+    "iid_beta_95_interval": [
+      0.8389023847809204,
+      0.9987951165516364
+    ],
+    "latency_ms": 1872.52549999539,
+    "n": 20,
+    "posterior_mean": 0.9545454545454546,
+    "successes": 20
+  },
+  "version": "phase2c-v1"
+}

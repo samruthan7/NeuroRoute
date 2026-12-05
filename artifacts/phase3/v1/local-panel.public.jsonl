@@ -1,0 +1,15 @@
+{"case": "arithmetic", "compile_ms": 0.533799990080297, "correct": true, "status": "completed", "total_ms": 425.5610999825876, "wall_ms": 424.9790000030771}
+{"case": "fraction", "compile_ms": 0.21210001432336867, "correct": true, "status": "completed", "total_ms": 424.61590000311844, "wall_ms": 424.34629998751916}
+{"case": "algebra", "compile_ms": 0.295600009849295, "correct": true, "status": "completed", "total_ms": 454.2483999975957, "wall_ms": 453.8724000158254}
+{"case": "negative", "compile_ms": 0.2395000192336738, "correct": true, "status": "completed", "total_ms": 385.901500005275, "wall_ms": 385.5922000075225}
+{"case": "power", "compile_ms": 0.2938999969046563, "correct": true, "status": "completed", "total_ms": 372.3464999930002, "wall_ms": 371.9759000232443}
+{"case": "unsafe-input", "compile_ms": 0.24269998539239168, "correct": null, "status": "failed", "total_ms": 361.2944000051357, "wall_ms": 360.98590001347475}
+{"case": "parallel-arithmetic", "compile_ms": 0.2725000085774809, "correct": true, "status": "completed", "total_ms": 407.69070002716035, "wall_ms": 407.3350999969989}
+{"case": "parallel-algebra", "compile_ms": 0.2578000130597502, "correct": true, "status": "completed", "total_ms": 435.74489999446087, "wall_ms": 435.4149000137113}
+{"case": "short-attempt-budget", "compile_ms": null, "correct": null, "status": "rejected", "total_ms": null, "wall_ms": null}
+{"case": "deadline", "compile_ms": 0.2587999915704131, "correct": null, "status": "timed_out", "total_ms": 113.0482999724336, "wall_ms": 112.71640000632033}
+{"case": "language-capital", "compile_ms": 196.7257999931462, "correct": false, "status": "failed", "total_ms": 5263.911999994889, "wall_ms": 5067.106500006048}
+{"case": "language-reasoning", "compile_ms": null, "correct": null, "status": "rejected", "total_ms": null, "wall_ms": null}
+{"case": "assisted", "compile_ms": null, "correct": null, "status": "rejected", "total_ms": null, "wall_ms": null}
+{"case": "limited-language", "compile_ms": null, "correct": null, "status": "rejected", "total_ms": null, "wall_ms": null}
+{"case": "evidence", "compile_ms": null, "correct": null, "status": "blocked", "total_ms": null, "wall_ms": null}

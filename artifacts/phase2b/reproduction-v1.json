@@ -1,0 +1,26 @@
+{
+  "byte_identical_exports": {
+    "cross-validation.json": true,
+    "feature-importance.json": true,
+    "feature-schema.json": true,
+    "offline-routing.json": true,
+    "validation-predictions.json": true
+  },
+  "metrics_and_predictions_reproduced": true,
+  "models": {
+    "correctness": {
+      "artifact_sha256_match": true,
+      "reloaded_inference": 0.26631646990615354,
+      "selected": "lexical/gradient_boosting"
+    },
+    "latency": {
+      "artifact_sha256_match": true,
+      "reloaded_inference": 1789.0079559333476,
+      "selected": "lexical/gradient_boosting"
+    }
+  },
+  "numeric_atol": 1e-08,
+  "numeric_rtol": 1e-10,
+  "task_id": "unit-price-01",
+  "version": "phase2b-reproduction-v1"
+}

@@ -1,0 +1,15 @@
+{
+  "dataset_manifest_sha256": "35e5762c6aeb55c11f630624dd1a50786e4b8d64611e4e6431ee5669aa0ed39e",
+  "held_out_benchmark_results": 0,
+  "held_out_reserved_keys_checked": 90,
+  "held_out_reserved_runs": 0,
+  "held_out_task_ids_checked": 30,
+  "owner_scoped_verified_runs": 310,
+  "protocol": "phase2b-persistence-v1",
+  "verified_components": {
+    "minilm": 19,
+    "qwen-fast": 134,
+    "qwen-strong": 132,
+    "symbolic": 25
+  }
+}

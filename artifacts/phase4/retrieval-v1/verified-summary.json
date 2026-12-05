@@ -1,0 +1,346 @@
+{
+  "panel_sha256": "0ba5a299853cd6ebe8e8fc5bbe5595d5a643b4be6006bf7dc80812111dd2c8b7",
+  "cases": [
+    {
+      "id": "additional-support",
+      "wall_ms": 54765.00000001397,
+      "attempts": 12,
+      "output_tokens": 13,
+      "verification_attempts": 2,
+      "final_commit_before_expiry": true,
+      "measurements": [
+        {
+          "node": "embed",
+          "status": "succeeded",
+          "wall_ms": 3644.080300000496,
+          "model": "all-minilm:l6-v2",
+          "input_tokens": 17,
+          "output_tokens": null,
+          "resident_before": [],
+          "resident_after": [],
+          "load_ms": 2672.9802,
+          "answer": null,
+          "chunks": []
+        },
+        {
+          "node": "retrieve",
+          "status": "succeeded",
+          "wall_ms": 1394.7601000545546,
+          "model": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "resident_before": null,
+          "resident_after": null,
+          "load_ms": null,
+          "answer": null,
+          "chunks": [
+            {
+              "chunk_id": "redacted-id",
+              "ordinal": 0,
+              "content_hash": "78b557723786c3127b0f36c9eaff745501c232194aae9c7fc6c251818235c3d7"
+            },
+            {
+              "chunk_id": "redacted-id",
+              "ordinal": 1,
+              "content_hash": "4e5a6515899e45ff371ec7e1c19e1ef686dd09c9447b5f1043a9c70b1661cd83"
+            }
+          ]
+        },
+        {
+          "node": "generate",
+          "status": "succeeded",
+          "wall_ms": 4153.438999957871,
+          "model": "qwen2.5:1.5b",
+          "input_tokens": 121,
+          "output_tokens": 7,
+          "resident_before": [],
+          "resident_after": [
+            "qwen2.5:1.5b"
+          ],
+          "load_ms": 3189.1957,
+          "answer": "INSUFFICIENT EVIDENCE",
+          "chunks": []
+        },
+        {
+          "node": "retry-embed",
+          "status": "succeeded",
+          "wall_ms": 8653.431600017939,
+          "model": "all-minilm:l6-v2",
+          "input_tokens": 23,
+          "output_tokens": null,
+          "resident_before": [
+            "qwen2.5:1.5b"
+          ],
+          "resident_after": [],
+          "load_ms": 7606.6615,
+          "answer": null,
+          "chunks": []
+        },
+        {
+          "node": "retry-retrieve",
+          "status": "succeeded",
+          "wall_ms": 2062.3155999928713,
+          "model": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "resident_before": null,
+          "resident_after": null,
+          "load_ms": null,
+          "answer": null,
+          "chunks": [
+            {
+              "chunk_id": "redacted-id",
+              "ordinal": 1,
+              "content_hash": "4e5a6515899e45ff371ec7e1c19e1ef686dd09c9447b5f1043a9c70b1661cd83"
+            }
+          ]
+        },
+        {
+          "node": "generate",
+          "status": "succeeded",
+          "wall_ms": 3836.290300008841,
+          "model": "qwen2.5:1.5b",
+          "input_tokens": 108,
+          "output_tokens": 6,
+          "resident_before": [],
+          "resident_after": [
+            "qwen2.5:1.5b"
+          ],
+          "load_ms": 2925.2563,
+          "answer": "COBALT FINCH",
+          "chunks": []
+        }
+      ],
+      "verification": [
+        {
+          "model": null,
+          "claims": [],
+          "reason": "missing_answer_evidence",
+          "status": "inconclusive",
+          "version": 1,
+          "wall_ms": 0.12390001211315393,
+          "evidence": [
+            "redacted-id"
+          ],
+          "verifier": "evidence-nli",
+          "model_revision": null,
+          "schema_version": "verification-finding-v1"
+        },
+        {
+          "model": "cross-encoder/nli-deberta-v3-xsmall",
+          "claims": [
+            {
+              "end": 12,
+              "label": "entailment",
+              "score": 0.5414484739303589,
+              "start": 0,
+              "chunk_id": "redacted-id"
+            }
+          ],
+          "reason": "nli_entailment_signals",
+          "status": "inconclusive",
+          "version": 1,
+          "wall_ms": 1766.7256999993697,
+          "evidence": [
+            "redacted-id"
+          ],
+          "verifier": "evidence-nli",
+          "model_revision": "a150876",
+          "schema_version": "verification-finding-v1"
+        }
+      ],
+      "revisions": 1,
+      "rejections": []
+    },
+    {
+      "id": "only-duplicate-evidence",
+      "wall_ms": 43594.00000004098,
+      "attempts": 9,
+      "output_tokens": 7,
+      "verification_attempts": 1,
+      "final_commit_before_expiry": true,
+      "measurements": [
+        {
+          "node": "embed",
+          "status": "succeeded",
+          "wall_ms": 3923.88730001403,
+          "model": "all-minilm:l6-v2",
+          "input_tokens": 17,
+          "output_tokens": null,
+          "resident_before": [],
+          "resident_after": [],
+          "load_ms": 2948.2575,
+          "answer": null,
+          "chunks": []
+        },
+        {
+          "node": "retrieve",
+          "status": "succeeded",
+          "wall_ms": 1526.181599998381,
+          "model": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "resident_before": null,
+          "resident_after": null,
+          "load_ms": null,
+          "answer": null,
+          "chunks": [
+            {
+              "chunk_id": "redacted-id",
+              "ordinal": 0,
+              "content_hash": "78b557723786c3127b0f36c9eaff745501c232194aae9c7fc6c251818235c3d7"
+            },
+            {
+              "chunk_id": "redacted-id",
+              "ordinal": 1,
+              "content_hash": "78b557723786c3127b0f36c9eaff745501c232194aae9c7fc6c251818235c3d7"
+            }
+          ]
+        },
+        {
+          "node": "generate",
+          "status": "succeeded",
+          "wall_ms": 5213.577600021381,
+          "model": "qwen2.5:1.5b",
+          "input_tokens": 121,
+          "output_tokens": 7,
+          "resident_before": [],
+          "resident_after": [
+            "qwen2.5:1.5b"
+          ],
+          "load_ms": 4123.2695,
+          "answer": "INSUFFICIENT EVIDENCE",
+          "chunks": []
+        },
+        {
+          "node": "retry-embed",
+          "status": "succeeded",
+          "wall_ms": 5824.231300037354,
+          "model": "all-minilm:l6-v2",
+          "input_tokens": 23,
+          "output_tokens": null,
+          "resident_before": [
+            "qwen2.5:1.5b"
+          ],
+          "resident_after": [],
+          "load_ms": 4927.1326,
+          "answer": null,
+          "chunks": []
+        },
+        {
+          "node": "retry-retrieve",
+          "status": "no_additional_evidence",
+          "wall_ms": 1437.7685000072233,
+          "model": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "resident_before": null,
+          "resident_after": null,
+          "load_ms": null,
+          "answer": null,
+          "chunks": []
+        }
+      ],
+      "verification": [
+        {
+          "model": null,
+          "claims": [],
+          "reason": "missing_answer_evidence",
+          "status": "inconclusive",
+          "version": 1,
+          "wall_ms": 0.14940003165975213,
+          "evidence": [
+            "redacted-id"
+          ],
+          "verifier": "evidence-nli",
+          "model_revision": null,
+          "schema_version": "verification-finding-v1"
+        }
+      ],
+      "revisions": 1,
+      "rejections": []
+    },
+    {
+      "id": "attempt-budget-denial",
+      "wall_ms": 33202.99999997951,
+      "attempts": 7,
+      "output_tokens": 7,
+      "verification_attempts": 1,
+      "final_commit_before_expiry": true,
+      "measurements": [
+        {
+          "node": "embed",
+          "status": "succeeded",
+          "wall_ms": 3384.89440002013,
+          "model": "all-minilm:l6-v2",
+          "input_tokens": 17,
+          "output_tokens": null,
+          "resident_before": [],
+          "resident_after": [],
+          "load_ms": 2465.2149,
+          "answer": null,
+          "chunks": []
+        },
+        {
+          "node": "retrieve",
+          "status": "succeeded",
+          "wall_ms": 1401.4028999954462,
+          "model": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "resident_before": null,
+          "resident_after": null,
+          "load_ms": null,
+          "answer": null,
+          "chunks": [
+            {
+              "chunk_id": "redacted-id",
+              "ordinal": 0,
+              "content_hash": "78b557723786c3127b0f36c9eaff745501c232194aae9c7fc6c251818235c3d7"
+            },
+            {
+              "chunk_id": "redacted-id",
+              "ordinal": 1,
+              "content_hash": "4e5a6515899e45ff371ec7e1c19e1ef686dd09c9447b5f1043a9c70b1661cd83"
+            }
+          ]
+        },
+        {
+          "node": "generate",
+          "status": "succeeded",
+          "wall_ms": 3978.137099999003,
+          "model": "qwen2.5:1.5b",
+          "input_tokens": 121,
+          "output_tokens": 7,
+          "resident_before": [],
+          "resident_after": [
+            "qwen2.5:1.5b"
+          ],
+          "load_ms": 2982.772,
+          "answer": "INSUFFICIENT EVIDENCE",
+          "chunks": []
+        }
+      ],
+      "verification": [
+        {
+          "model": null,
+          "claims": [],
+          "reason": "missing_answer_evidence",
+          "status": "inconclusive",
+          "version": 1,
+          "wall_ms": 0.18100003944709897,
+          "evidence": [
+            "redacted-id"
+          ],
+          "verifier": "evidence-nli",
+          "model_revision": null,
+          "schema_version": "verification-finding-v1"
+        }
+      ],
+      "revisions": 0,
+      "rejections": [
+        "remaining_budget"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "version": "phase4-recovery-v1",
+  "cases": {
+    "A": "real backend termination during a gated arithmetic verifier",
+    "B": "uncommitted automatic revision followed by journal recovery",
+    "C": "committed automatic revision with completed generation checkpoint",
+    "D": "uncertain Qwen 7B dispatch crash prefix",
+    "E": "uncertain retrieval embedding crash prefix",
+    "F": "uncommitted final acceptance and committed terminal control"
+  },
+  "deadline_seconds": 120
+}

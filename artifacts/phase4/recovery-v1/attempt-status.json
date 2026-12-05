@@ -1,0 +1,14 @@
+{
+  "version": "phase4-recovery-attempt-status-v1",
+  "status": "blocked_live_recovery_confirmation",
+  "completed_end_to_end_recovery_scenarios": [],
+  "observations": [
+    "Isolated restricted TLS and owner authentication probes succeeded.",
+    "Repeated live runs encountered restricted connection failures during authentication, fixture seeding or journal reads.",
+    "A paused-backend HTTP lookup failed on one run.",
+    "A later run reached a persisted computational checkpoint but timed out before verification.started was observed.",
+    "The recorded interrupted prefix contains completed analysis, calculation and result nodes, and no verification event."
+  ],
+  "tested_offline": "An interrupted arithmetic finding cannot trigger automatic escalation on first recovery or when its committed finding is replayed.",
+  "sequencing": "The paired live policy comparison and consolidated final live regression were not started."
+}

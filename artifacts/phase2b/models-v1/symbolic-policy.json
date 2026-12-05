@@ -1,0 +1,12 @@
+{
+  "correct": 25,
+  "correctness_probability": null,
+  "eligible": 25,
+  "execution_failed": 0,
+  "incorrect": 0,
+  "ineligible": 95,
+  "policy": "deterministic bounded capability eligibility",
+  "training_correct": 20,
+  "training_eligible": 20,
+  "training_incorrect": 0
+}

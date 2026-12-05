@@ -1,0 +1,99 @@
+{
+  "artifacts": {
+    "learned_available": true,
+    "reason": null,
+    "artifacts": {
+      "correctness": "81da35e433c4a60b23fc563dabb279cbb342e4f0751934b185fd0fbf26be29bd",
+      "latency": "790f2ec6a3fb17efc6ecec7c36e9f4a9e2a517e507f46cee04b6e98b5a32f362",
+      "warm-execution": "6493b8411fd8e1566e8d52a4a73b26b6b0d5d7751df3d50d798f0ed4176f842e"
+    },
+    "feature_schema": "phase2b-features-v1"
+  },
+  "previews": {
+    "64": {
+      "status": 200,
+      "mode": "learned",
+      "selected": null,
+      "reason_codes": [
+        "NO_FEASIBLE_ROUTE"
+      ],
+      "candidate_methods": {
+        "symbolic": "unavailable",
+        "qwen-fast": "unavailable",
+        "qwen-strong": "unavailable"
+      }
+    },
+    "256": {
+      "status": 200,
+      "mode": "learned",
+      "selected": "qwen-fast",
+      "reason_codes": [
+        "MAXIMUM_PARETO_UTILITY"
+      ],
+      "candidate_methods": {
+        "symbolic": "unavailable",
+        "qwen-fast": "raw",
+        "qwen-strong": "raw"
+      }
+    }
+  },
+  "compile": {
+    "implication-01": {
+      "status": 422,
+      "graph_route_infeasible": true
+    },
+    "filter-01": {
+      "status": 422,
+      "graph_route_infeasible": true
+    },
+    "solar-order-01": {
+      "status": 422,
+      "graph_route_infeasible": true
+    },
+    "ferry-policy-01": {
+      "status": 422,
+      "graph_route_infeasible": true
+    },
+    "reorder-01": {
+      "status": 422,
+      "graph_route_infeasible": true
+    },
+    "batch-count-01": {
+      "status": 422,
+      "graph_route_infeasible": true
+    },
+    "powers-02": {
+      "status": 422,
+      "graph_route_infeasible": true
+    },
+    "ferry-policy-02": {
+      "status": 422,
+      "graph_route_infeasible": true
+    },
+    "json-structure-fixture": {
+      "status": 422,
+      "graph_route_infeasible": true
+    },
+    "retrieval-call-sign-fixture": {
+      "status": 422,
+      "graph_route_infeasible": true
+    }
+  },
+  "after_diagnostics": {
+    "isolation-a": {
+      "authenticated": 200,
+      "learned_preview": 403,
+      "default_preview": 200
+    },
+    "isolation-b": {
+      "authenticated": 200,
+      "learned_preview": 403,
+      "default_preview": 200
+    },
+    "pilot": {
+      "authenticated": 200,
+      "learned_preview": 403,
+      "default_preview": 200
+    }
+  }
+}
