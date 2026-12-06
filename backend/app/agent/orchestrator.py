@@ -24,6 +24,11 @@ from backend.app.agent.contracts import (
 )
 from backend.app.agent.router import AgentRouter, BudgetAllocator
 from backend.app.agent.verifier import VerificationEngine
+from backend.app.auth.quota import (
+    DailyQuotaTracker,
+    NeuronReservation,
+    estimate_actual_neurons,
+)
 from backend.app.persistence.graphs import GraphStore, embedding_space_id
 from backend.app.providers.contracts import (
     InferenceMessage,
@@ -69,13 +74,20 @@ class NeuroRouteAgent:
         )
 
     async def _embed_query(
-        self, query: str
-    ) -> tuple[list[float] | None, str | None, float]:
+        self, query: str, quota_tracker: DailyQuotaTracker | None = None
+    ) -> tuple[list[float] | None, str | None, float, int]:
         started = perf_counter()
         embed_models = self.provider_registry.candidates_for(modality="embedding")
         # Prefer local MiniLM if Ollama available, otherwise cloud 384-dim embedder
         embed_models.sort(key=lambda m: 0 if m.provider != "ollama" else 1)
         for model in embed_models:
+            res_q: NeuronReservation | None = None
+            if quota_tracker is not None:
+                res_q = await quota_tracker.reserve_neurons(
+                    model.provider, model.id, "embedding"
+                )
+                if res_q is None:
+                    continue
             try:
                 provider = self.provider_registry.get_provider(model.provider)
                 res = await provider.embed(
@@ -84,16 +96,22 @@ class NeuroRouteAgent:
                 self.provider_registry.health.record_success(
                     model.provider, model.id, res.wall_ms
                 )
+                used = res_q.reserved if res_q is not None else 0
+                if res_q is not None:
+                    await res_q.reconcile(res_q.reserved)
                 return (
                     res.vectors[0],
                     embedding_space_id(model.provider, model.model_name, 384),
                     (perf_counter() - started) * 1000,
+                    used,
                 )
             except ProviderError as exc:
+                if res_q is not None:
+                    await res_q.release()
                 self.provider_registry.health.record_failure(
                     model.provider, model.id, exc.code
                 )
-        return None, None, (perf_counter() - started) * 1000
+        return None, None, (perf_counter() - started) * 1000, 0
 
     async def _retrieve_evidence(
         self,
@@ -101,9 +119,12 @@ class NeuroRouteAgent:
         document_ids: tuple[UUID, ...],
         query: str,
         excluded_hashes: tuple[str, ...] = (),
-    ) -> tuple[list[RetrievedCitation], float]:
+        quota_tracker: DailyQuotaTracker | None = None,
+    ) -> tuple[list[RetrievedCitation], float, int]:
         started = perf_counter()
-        vector, embed_space, _ = await self._embed_query(query)
+        vector, embed_space, _, embed_neurons = await self._embed_query(
+            query, quota_tracker=quota_tracker
+        )
         citations: list[RetrievedCitation] = []
         missing_vector_docs: list[UUID] = []
         if vector is not None and embed_space is not None:
@@ -153,7 +174,7 @@ class NeuroRouteAgent:
             key=lambda c: c.similarity if c.similarity is not None else 0.0,
             reverse=True,
         )
-        return citations[:5], (perf_counter() - started) * 1000
+        return citations[:5], (perf_counter() - started) * 1000, embed_neurons
 
     async def _transcribe_audio(
         self, request: AgentTurnRequest, deadline: float
@@ -362,6 +383,7 @@ class NeuroRouteAgent:
         *,
         execution_id: UUID | None = None,
         cancel_event: asyncio.Event | None = None,
+        quota_tracker: DailyQuotaTracker | None = None,
     ) -> AsyncIterator[AgentEvent]:
         exec_id = execution_id or uuid4()
         seq = 0
@@ -505,6 +527,29 @@ class NeuroRouteAgent:
         load_ms: float | None = None
         gen_ms: float | None = None
         strong_calls = 0
+        neurons_reserved_total = 0
+        neurons_estimated_total = 0
+        neurons_actual_total = 0
+        neurons_actual_observed = False
+
+        async def _reserve_call(
+            provider_name: str, component_id: str, modality: str = "text"
+        ) -> NeuronReservation | None:
+            nonlocal neurons_reserved_total, neurons_estimated_total
+            if quota_tracker is None:
+                return None
+            res_q = await quota_tracker.reserve_neurons(
+                provider_name, component_id, modality
+            )
+            if res_q is None:
+                raise ProviderError(
+                    "rate_limit",
+                    "Global daily Neuron quota exceeded",
+                    retryable=False,
+                )
+            neurons_reserved_total += res_q.reserved
+            neurons_estimated_total += res_q.reserved
+            return res_q
 
         def _check_cancel() -> None:
             if cancel_event is not None and cancel_event.is_set():
@@ -573,7 +618,10 @@ class NeuroRouteAgent:
                     (
                         "retrieve",
                         self._retrieve_evidence(
-                            owner, request.document_ids, request.prompt
+                            owner,
+                            request.document_ids,
+                            request.prompt,
+                            quota_tracker=quota_tracker,
                         ),
                     )
                 )
@@ -600,9 +648,11 @@ class NeuroRouteAgent:
                         yield emit("node.failed", nid, {"error": str(res)})
                         continue
                     if nid == "retrieve":
-                        cites, r_ms = res
+                        cites, r_ms, embed_n = res
                         citations = cites
                         retrieval_ms = r_ms
+                        neurons_reserved_total += embed_n
+                        neurons_estimated_total += embed_n
                         budget.consumed_retrievals += 1
                         nodes_map[nid] = nodes_map[nid].model_copy(
                             update={
@@ -776,7 +826,13 @@ class NeuroRouteAgent:
                 budget.consumed_model_calls += 1
                 if model_spec.tier == "tier2_strong":
                     strong_calls += 1
+                res_q: NeuronReservation | None = None
                 try:
+                    res_q = await _reserve_call(
+                        model_spec.provider,
+                        model_spec.id,
+                        "vision" if request.images else "text",
+                    )
                     streamed_chunks: list[str] = []
                     final_res: InferenceResult | None = None
                     if model_spec.supports_streaming:
@@ -803,6 +859,17 @@ class NeuroRouteAgent:
                         raise ProviderError(
                             "provider_error", "Missing final inference result"
                         )
+                    if res_q is not None:
+                        actual_n = estimate_actual_neurons(
+                            model_spec.provider,
+                            model_spec.id,
+                            final_res.input_tokens,
+                            final_res.output_tokens,
+                        )
+                        await res_q.reconcile(actual_n)
+                        if actual_n is not None:
+                            neurons_actual_total += actual_n
+                            neurons_actual_observed = True
                     self.provider_registry.health.record_success(
                         model_spec.provider, model_spec.id, final_res.wall_ms
                     )
@@ -845,6 +912,8 @@ class NeuroRouteAgent:
                     )
                     break
                 except ProviderError as exc:
+                    if res_q is not None:
+                        await res_q.release()
                     last_error = exc.code
                     self.provider_registry.health.record_failure(
                         model_spec.provider, model_spec.id, exc.code
@@ -858,6 +927,10 @@ class NeuroRouteAgent:
                             "retryable": exc.retryable,
                         },
                     )
+                except BaseException:
+                    if res_q is not None:
+                        await res_q.release()
+                    raise
             else:
                 nodes_map["generate"] = nodes_map["generate"].model_copy(
                     update={
@@ -1160,6 +1233,11 @@ class NeuroRouteAgent:
                 input_tokens=total_in_tok if usage_observed else None,
                 output_tokens=total_out_tok if usage_observed else None,
                 strong_model_calls=strong_calls,
+                neurons_reserved=neurons_reserved_total,
+                neurons_actual=neurons_actual_total
+                if neurons_actual_observed
+                else None,
+                neurons_estimated=neurons_estimated_total,
                 cost_usd=None,
                 cost_estimated=False,
                 termination_reason=termination,

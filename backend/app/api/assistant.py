@@ -210,12 +210,12 @@ async def chat_stream(
     state = request.app.state
     store = state.assistant_store
     daily_quota = getattr(state, "daily_quota", None)
-    if not payload.preview_only and daily_quota is not None:
-        est_neurons = 220 if (payload.images or payload.audio) else 120
-        if (
-            quota_err := await daily_quota.reserve(owner, estimated_neurons=est_neurons)
-        ) is not None:
-            raise HTTPException(429, quota_err)
+    if (
+        not payload.preview_only
+        and daily_quota is not None
+        and (quota_err := await daily_quota.reserve_guest_request(owner)) is not None
+    ):
+        raise HTTPException(429, quota_err)
     for doc_id in payload.document_ids:
         if not await state.graph_store.has_document(owner, doc_id):
             raise HTTPException(404, "document_not_found")
@@ -306,6 +306,7 @@ async def chat_stream(
                     agent_req,
                     execution_id=exec_id,
                     cancel_event=cancel_event,
+                    quota_tracker=daily_quota,
                 ):
                     if await request.is_disconnected():
                         cancel_event.set()

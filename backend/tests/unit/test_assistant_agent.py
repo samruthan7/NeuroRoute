@@ -666,3 +666,64 @@ def test_missing_experimental_data_abstains_without_fabricating_numbers() -> Non
             assert "User-provided data" in events[-1].payload["answer"]
 
     asyncio.run(_run_abstain())
+
+
+def test_quota_reconciliation_prevents_double_refunds_and_charges_zero_for_abstention() -> (
+    None
+):
+    from backend.app.auth.quota import DailyQuotaTracker
+
+    tracker = DailyQuotaTracker(per_owner_daily_requests=5, global_daily_neurons=500)
+    owner = uuid4()
+
+    async def _run() -> None:
+        assert await tracker.reserve_guest_request(owner) is None
+        assert tracker.neurons_used == 0
+
+        res = await tracker.reserve_neurons("cloudflare", "cloud-fast-cf", "text")
+        assert res is not None and res.reserved == 90
+        assert tracker.neurons_used == 90
+
+        # Release once -> back to 0; second release is a strict no-op (no double refund!)
+        await res.release()
+        assert tracker.neurons_used == 0
+        await res.release()
+        assert tracker.neurons_used == 0
+
+        # Reconcile actual usage -> adjusts from 240 reserved down to 85 actual
+        res2 = await tracker.reserve_neurons("cloudflare", "cloud-strong-cf", "text")
+        assert res2 is not None and res2.reserved == 240
+        assert tracker.neurons_used == 240
+        await res2.reconcile(85)
+        assert tracker.neurons_used == 85
+        await res2.release()  # already settled -> no-op
+        assert tracker.neurons_used == 85
+
+        # Missing-data abstention and preview_only consume 0 Neurons
+        settings = _test_settings()
+        async with httpx.AsyncClient() as client:
+            reg = ModelProviderRegistry(settings, None, client)
+            tools = ToolRegistry(settings, client)
+            routing_svc = Routing(_FakeRuns(settings), None, frozenset())  # type: ignore[arg-type]
+            agent = NeuroRouteAgent(
+                provider_registry=reg,
+                tool_registry=tools,
+                router=AgentRouter(routing_svc, reg),
+                graph_store=GraphStore(None),  # type: ignore[arg-type]
+            )
+            abstain_events = [
+                ev
+                async for ev in agent.run_stream(
+                    owner,
+                    AgentTurnRequest(
+                        prompt="Calculate Planck's constant using available test data."
+                    ),
+                    quota_tracker=tracker,
+                )
+            ]
+            assert abstain_events[-1].kind == "execution.abstained"
+            assert tracker.neurons_used == 85
+            assert abstain_events[-1].payload["telemetry"]["neurons_reserved"] == 0
+            assert abstain_events[-1].payload["telemetry"]["neurons_actual"] is None
+
+    asyncio.run(_run())

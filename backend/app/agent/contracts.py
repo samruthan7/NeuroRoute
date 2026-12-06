@@ -244,6 +244,9 @@ class ExecutionTelemetry(Contract):
     input_tokens: int | None = None
     output_tokens: int | None = None
     strong_model_calls: int = 0
+    neurons_reserved: int = 0
+    neurons_actual: int | None = None
+    neurons_estimated: int = 0
     cost_usd: float | None = None
     cost_estimated: bool = False
     termination_reason: TerminationReason
