@@ -112,6 +112,9 @@ textarea {resize:vertical}
 .evaluation-figures figcaption {margin-bottom:1rem}
 .evaluation-public .panel {border-radius:.36rem}
 .evaluation-public .table-scroll table {min-width:34rem}
+#pipeline-arena .table-scroll table {min-width:0;table-layout:fixed}
+#pipeline-arena .table-scroll th:first-child {width:50%}
+#pipeline-arena .table-scroll td {white-space:normal;overflow-wrap:anywhere}
 .mobile-scroll-note {display:none}
 .evaluation-public .panel>h2 {font-size:clamp(1.35rem,2.6vw,2.12rem)}
 .evaluation-public>div>section:last-child {border-left:3px solid var(--accent)}
@@ -261,6 +264,7 @@ textarea {resize:vertical}
   .evaluation-figures {grid-template-columns:1fr}
   .mobile-scroll-note {display:block;font-size:.75rem;margin:0;font-family:var(--mono)}
   .evaluation-public .table-scroll {border-right:1px solid var(--line)}
+  #pipeline-arena th,#pipeline-arena td {padding-inline:.4rem}
   .analytics-grid,.overview-links {grid-template-columns:1fr}
   .readiness-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
   .readiness-grid .panel:nth-child(-n+2) {border-bottom:1px solid var(--line)}

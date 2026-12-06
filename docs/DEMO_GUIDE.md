@@ -38,6 +38,8 @@ Prepare the same judge inputs in an authorized isolated local workspace. Use the
 
 ## Public video walkthrough
 
+Begin at [the production landing page](https://neuro-route-orpin.vercel.app) in a fresh browser. Public replay uses genuine recorded development traces and needs no credentials or running inference server.
+
 | Time | Show |
 | --- | --- |
 | 0:00–0:20 | Click Launch Studio in a fresh browser. Point to the Recorded mode label and the service availability indicator. |
