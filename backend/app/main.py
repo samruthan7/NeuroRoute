@@ -11,6 +11,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from psycopg import Error as DatabaseError
+from pydantic import ValidationError
 
 from backend.app.adapters.ollama import Ollama
 from backend.app.adapters.registry import create_registry
@@ -145,12 +146,29 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     return app
 
 
+def _safe_config_diagnostics(exc: Exception) -> str:
+    """Return credential-free field/validation diagnostics for startup failures."""
+    if isinstance(exc, ValidationError):
+        parts = [
+            f"{'.'.join(str(loc) for loc in err['loc']) or 'config'}: {err['msg']}"
+            for err in exc.errors(include_url=False, include_input=False)
+        ]
+        return "; ".join(parts) or "ValidationError"
+    msg = str(exc)
+    if "://" in msg:
+        return type(exc).__name__
+    return f"{type(exc).__name__}: {msg}" if msg else type(exc).__name__
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
     try:
         settings = load_runtime()
-    except (ValueError, OSError):
+    except (ValueError, OSError) as exc:
+        logging.getLogger(__name__).error(
+            "Invalid runtime configuration (%s)", _safe_config_diagnostics(exc)
+        )
         raise SystemExit(
             "Invalid runtime configuration. Check the deployment guide."
         ) from None

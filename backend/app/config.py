@@ -4,7 +4,7 @@ from typing import Literal
 from urllib.parse import parse_qs, urlsplit, urlunsplit
 from uuid import UUID
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import Field, SecretStr, ValidationInfo, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -61,6 +61,28 @@ class LocalSettings(BaseSettings):
     guest_provision_secret: SecretStr | None = None
     guest_session_ttl_hours: int = Field(24, ge=1, le=168)
 
+    @field_validator(
+        "cloudflare_account_id",
+        "cloudflare_api_token",
+        "gemini_api_key",
+        "groq_api_key",
+        "openrouter_api_key",
+        "openai_compat_api_key",
+        "openai_compat_fast_model",
+        "openai_compat_strong_model",
+        "openai_compat_vision_model",
+        "openai_compat_audio_model",
+        "openai_compat_embedding_model",
+        "tavily_api_key",
+        "guest_provision_secret",
+        mode="before",
+    )
+    @classmethod
+    def empty_to_none(cls, value: object) -> object:
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
+
     @field_validator("openai_compat_base_url")
     @classmethod
     def validate_openai_compat_url(cls, value: str | None) -> str | None:
@@ -80,11 +102,19 @@ class LocalSettings(BaseSettings):
 
     @field_validator("ollama_base_url")
     @classmethod
-    def local_only(cls, value: str) -> str:
+    def local_only(cls, value: str, info: ValidationInfo) -> str:
         url = urlsplit(value)
         hosts = {"127.0.0.1", "localhost", "::1"}
+        cloud_only = (
+            info.data.get("neuroroute_cloud_mode") == "cloud_only"
+            or os.environ.get("NEUROROUTE_CLOUD_MODE") == "cloud_only"
+        )
         if os.environ.get("NEUROROUTE_MODE") == "container" and cls is Settings:
-            hosts = {"host.docker.internal"}
+            hosts = (
+                {"127.0.0.1", "localhost", "::1", "host.docker.internal"}
+                if cloud_only
+                else {"host.docker.internal"}
+            )
         if (
             url.scheme != "http"
             or url.hostname not in hosts
@@ -102,7 +132,8 @@ class LocalSettings(BaseSettings):
 
 
 def validate_db_url(value: SecretStr, *, runtime: bool) -> SecretStr:
-    url = urlsplit(value.get_secret_value())
+    cleaned = value.get_secret_value().strip()
+    url = urlsplit(cleaned)
     modes = parse_qs(url.query).get("sslmode", [])
     role, _, project = (url.username or "").partition(".")
     runtime_login = role == "neuroroute_app"
