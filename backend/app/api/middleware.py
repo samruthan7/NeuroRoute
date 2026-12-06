@@ -8,6 +8,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 logger = logging.getLogger("neuroroute")
 MAX_BODY = 16 * 1024
+MAX_ASSISTANT_BODY = 8 * 1024 * 1024
 
 
 class RequestBoundary:
@@ -56,15 +57,20 @@ class RequestBoundary:
         if scope["method"] != "POST":
             await forward(receive)
             return
+        path = scope.get("path", "")
+        max_bytes = (
+            MAX_ASSISTANT_BODY if path.startswith("/api/v1/assistant/") else MAX_BODY
+        )
+        read_timeout = 15 if path.startswith("/api/v1/assistant/") else 5
         body = bytearray()
         try:
-            async with asyncio.timeout(5):
+            async with asyncio.timeout(read_timeout):
                 while True:
                     message = await receive()
                     if message["type"] == "http.disconnect":
                         return
                     chunk = message.get("body", b"")
-                    if len(body) + len(chunk) > MAX_BODY:
+                    if len(body) + len(chunk) > max_bytes:
                         await JSONResponse(
                             {"error": "body_too_large", "request_id": request_id}, 413
                         )(scope, receive, outbound)

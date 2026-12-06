@@ -44,10 +44,22 @@ class CloudflareWorkersAIProvider:
     ) -> InferenceResult:
         return await self._openai.generate(model_name, request)
 
-    def stream_generate(
+    async def stream_generate(
         self, model_name: str, request: InferenceRequest
     ) -> AsyncIterator[InferenceDelta]:
-        return self._openai.stream_generate(model_name, request)
+        emitted = False
+        try:
+            async for delta in self._openai.stream_generate(model_name, request):
+                if delta.text:
+                    emitted = True
+                yield delta
+            return
+        except ProviderError as exc:
+            if emitted or exc.code not in {"invalid_request", "provider_error"}:
+                raise
+        res = await self.generate(model_name, request)
+        yield InferenceDelta(text=res.text, done=False)
+        yield InferenceDelta(text="", done=True, result=res)
 
     async def embed(
         self, model_name: str, texts: list[str], *, dimensions: int = 384

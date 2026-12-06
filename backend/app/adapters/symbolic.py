@@ -31,7 +31,7 @@ class Symbolic:
             async with asyncio.timeout_at(context.deadline):
                 async with self.permit:
                     queue_ms = (perf_counter() - clock) * 1000
-                    async with asyncio.timeout(5):
+                    async with asyncio.timeout(15):
                         returncode, stdout = await run_worker(
                             "backend.app.adapters.symbolic_worker",
                             value.model_dump_json().encode(),

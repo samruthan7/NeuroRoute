@@ -479,3 +479,46 @@ def test_cloudflare_provider_registered_when_credentials_present() -> None:
             assert verifier.nli_enabled is False
 
     asyncio.run(_check())
+
+
+def test_openai_compat_stream_preserves_numeric_tokens() -> None:
+    import json
+
+    from backend.app.providers.contracts import InferenceMessage, InferenceRequest
+    from backend.app.providers.openai_compat import OpenAICompatibleProvider
+
+    sse_lines = [
+        'data: {"choices":[{"delta":{"content":"x="}}]}\n',
+        'data: {"choices":[{"delta":{"content":0}}]}\n',
+        'data: {"choices":[{"delta":{"content":", "}}]}\n',
+        'data: {"choices":[{"delta":{"content":221},"finish_reason":"stop"}]}\n',
+        "data: [DONE]\n",
+    ]
+    transport = httpx.MockTransport(
+        lambda request: httpx.Response(
+            200,
+            content="".join(sse_lines).encode("utf-8"),
+            headers={"content-type": "text/event-stream"},
+        )
+    )
+
+    async def _run() -> str:
+        async with httpx.AsyncClient(transport=transport) as client:
+            prov = OpenAICompatibleProvider(
+                name="cloudflare",
+                base_url="https://api.cloudflare.com/client/v4/accounts/a/ai/v1",
+                api_key="fixture",
+                client=client,
+            )
+            req = InferenceRequest(
+                messages=(InferenceMessage(role="user", content="test"),),
+                max_output_tokens=32,
+            )
+            chunks: list[str] = []
+            async for delta in prov.stream_generate("m", req):
+                if delta.text:
+                    chunks.append(delta.text)
+            assert json.loads(json.dumps("".join(chunks))) == "x=0, 221"
+            return "".join(chunks)
+
+    assert asyncio.run(_run()) == "x=0, 221"

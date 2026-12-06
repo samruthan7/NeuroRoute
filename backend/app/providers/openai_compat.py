@@ -133,8 +133,16 @@ class OpenAICompatibleProvider:
         if not choices:
             raise ProviderError("provider_error", f"{self.name} returned empty choices")
         choice = choices[0]
-        content = (choice.get("message") or {}).get("content") or ""
-        if not isinstance(content, str) or not content.strip():
+        raw_content = (choice.get("message") or {}).get("content")
+        content = (
+            raw_content
+            if isinstance(raw_content, str)
+            else str(raw_content)
+            if isinstance(raw_content, (int, float))
+            and not isinstance(raw_content, bool)
+            else ""
+        )
+        if not content.strip():
             raise ProviderError("provider_error", f"{self.name} returned empty content")
         usage = data.get("usage") or {}
         in_tok = usage.get("prompt_tokens")
@@ -207,8 +215,16 @@ class OpenAICompatibleProvider:
                         choices = payload.get("choices") or []
                         if choices:
                             delta_obj = choices[0].get("delta") or {}
-                            text_piece = delta_obj.get("content") or ""
-                            if isinstance(text_piece, str) and text_piece:
+                            raw_piece = delta_obj.get("content")
+                            text_piece = (
+                                raw_piece
+                                if isinstance(raw_piece, str)
+                                else str(raw_piece)
+                                if isinstance(raw_piece, (int, float))
+                                and not isinstance(raw_piece, bool)
+                                else ""
+                            )
+                            if text_piece:
                                 if ttft_ms is None:
                                     ttft_ms = (perf_counter() - started) * 1000
                                 chunks.append(text_piece)
