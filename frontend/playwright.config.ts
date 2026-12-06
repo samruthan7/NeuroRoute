@@ -13,7 +13,7 @@ export default defineConfig({
   outputDir:'../.runtime/studio-playwright',
   use:{baseURL:origin, trace:'off', screenshot:'off', video:'off'},
   webServer:live ? studioServer : [
-    {command:'node e2e/fixture-session-upstream.cjs',url:'http://127.0.0.1:3101/healthz'},
+    {command:'node e2e/fixture-session-upstream.mjs',url:'http://127.0.0.1:3101/healthz'},
     studioServer,
   ],
 })

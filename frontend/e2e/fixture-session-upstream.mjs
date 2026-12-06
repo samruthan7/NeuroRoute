@@ -1,4 +1,4 @@
-const {createServer} = require('node:http')
+import {createServer} from 'node:http'
 
 // Only the offline Playwright suite uses this loopback fixture. Browser API
 // responses are mocked separately in that suite.
