@@ -13,7 +13,7 @@
 | **R3 · Confidence & verification** | `backend/app/agent/verifier.py`, `execution/verification.py` | Exact math equivalence, JSON validation, citation grounding, CPU NLI, abstention | `calibrated_answer_confidence` remains `null` (`Unavailable`); no fabricated percentages |
 | **R4 · Cost & latency tracking** | `backend/app/agent/orchestrator.py`, `telemetry` | Tracks wall time, TTFT, generation time, input/output tokens, strong calls | Remote APIs omit model load duration (`Unavailable`); cost stays `null` unless configured |
 | **R5 · Automatic escalation** | `backend/app/agent/orchestrator.py`, `api/graphs.py` | Symbolic correction, larger-model retry, additional retrieval, provider circuit fallback | Bounded by `BudgetAllocation`; visible in Graph revisions & Escalation Timeline |
-| **R6 · Measurable improvement** | `benchmarks/datasets/`, `benchmarks/runner/prod_eval.py` | Preserves frozen Phase 5A (150 primary outcomes) + `neuroroute-prod-v1` hosted eval (`6/8` `75.0%` adaptive `7.37s` vs `6/8` `75.0%` fixed_fast `7.55s`) | **R6 remains open**: Phase 5A capability scored 19/30 (11.18s) vs 7B 18/30 (12.88s); hosted eval sample size `n=8` is inconclusive |
+| **R6 · Measurable improvement** | `benchmarks/datasets/`, `benchmarks/runner/prod_eval.py` | Preserves frozen Phase 5A (150 primary outcomes) + `neuroroute-prod-v2` hosted eval (`adaptive` 10/12 `3.91s` vs `fixed_fast` 11/12 `4.07s` vs `fixed_strong` 9/12 `7.74s`) | **R6 remains open**: Phase 5A bounds inconclusive; `neuroroute-prod-v2` (`n=12`) Wilson 95% CIs overlap |
 
 ## Video Walkthrough Script (2–3 Minutes)
 
