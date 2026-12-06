@@ -1,4 +1,8 @@
-# Studio demo guide
+# Studio & Live Assistant Demo Guide
+
+## Live Public Assistant (`https://neuro-route-orpin.vercel.app`)
+
+The production assistant runs independently of any local laptop via Vercel (`https://neuro-route-orpin.vercel.app`), Render (`https://neuroroute-api-o2yd.onrender.com`), Cloudflare Workers AI, and Supabase PostgreSQL + `pgvector`. Note that Render Free spins down after 15 minutes of inactivity (~40–60s cold start, handled automatically by the status banner's bounded retries).
 
 ## Public video walkthrough
 

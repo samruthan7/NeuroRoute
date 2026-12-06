@@ -11,6 +11,13 @@
 | R5 · Automatic escalation | `Execution Inspector → Timeline & Graph`, `backend/app/agent/orchestrator.py` | Bounded symbolic correction, larger-model retry, additional retrieval, and provider fallback with persisted graph revisions |
 | R6 · Measurable improvement | `/evaluation`, `benchmarks/runner/prod_eval.py` | Preserves frozen Phase 5A held-out results (R6 remains open) and adds separately versioned `neuroroute-prod-v1` runner |
 
+### Hosted Production Acceptance & Evaluation (December 6, 2026)
+
+- **Production URLs:** Frontend `https://neuro-route-orpin.vercel.app` (Vercel) · Backend `https://neuroroute-api-o2yd.onrender.com` (Render Free Docker) · Inference Cloudflare Workers AI · Database Supabase PostgreSQL + `pgvector` (forced RLS, `sslmode=verify-full` via `Supabase Root 2021 CA`).
+- **Live Hosted Verification:** Anonymous guest sessions (`guest_a` / `guest_b` with `404` cross-owner isolation), streaming text (`@cf/meta/llama-3.1-8b-instruct-fast`), multi-turn memory, `unit_converter`, BGE-small-en-v1.5 384-dim document upload & `pgvector_cosine` retrieval (`similarity=0.887`, versioned embedding space `cloudflare:cf-baai-bge-small-en-v1-5:d384`), `@cf/openai/whisper` audio transcription, `preview_only` graph compilation, and automatic `provider_fallback` escalation (`cloud-strong-cf` -> `cloud-fast-cf`) all succeeded without any laptop dependency.
+- **Hosted `neuroroute-prod-v1` (8 tasks):** `adaptive` scored **6/8 (75.0%, mean 7369.4 ms, 1 escalation)** vs. `fixed_fast` **6/8 (75.0%, mean 7551.8 ms, 0 escalations)**. **R6 remains open**; historical Qwen-trained estimator predictions do not automatically transfer to hosted Cloudflare models.
+- **Hosted Free-Tier Limitations:** Local DeBERTa NLI is disabled (`NEUROROUTE_ENABLE_NLI=false`) to fit Render Free's 512 MB RAM cap; `sympy` subprocess cold import exceeded 15s on Render's ~0.1 CPU; `@cf/meta/llama-3.2-11b-vision-instruct` requires one-time `"prompt": "agree"` license acceptance on the operator's Cloudflare account.
+
 ## Final demo entry points
 
 | Requirement | Live Studio view | Recorded evidence and acceptance scope |
