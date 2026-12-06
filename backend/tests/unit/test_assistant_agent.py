@@ -600,3 +600,69 @@ def test_verification_citation_lexical_overlap_when_nli_disabled() -> None:
             )
 
     asyncio.run(_run())
+
+
+def test_missing_experimental_data_abstains_without_fabricating_numbers() -> None:
+    from backend.app.agent.analyzer import InputAnalyzer
+
+    analyzer = InputAnalyzer()
+    a1 = analyzer.analyze(
+        AgentTurnRequest(
+            prompt="Calculate the value of Planck's constant using available test data."
+        )
+    )
+    assert a1.missing_data_detected is True
+    a2 = analyzer.analyze(
+        AgentTurnRequest(
+            prompt="Compute the specific heat capacity from the lab measurements."
+        )
+    )
+    assert a2.missing_data_detected is True
+    # Providing numeric measurements or attaching a document must NOT falsely abstain
+    a3 = analyzer.analyze(
+        AgentTurnRequest(
+            prompt="Compute resistance from the measurements: V = 12.0 V, I = 2.5 A."
+        )
+    )
+    assert a3.missing_data_detected is False
+    a4 = analyzer.analyze(
+        AgentTurnRequest(
+            prompt="Calculate Planck's constant using available test data.",
+            document_ids=(uuid4(),),
+        )
+    )
+    assert a4.missing_data_detected is False
+
+    settings = _test_settings()
+
+    async def _run_abstain() -> None:
+        async with httpx.AsyncClient() as client:
+            reg = ModelProviderRegistry(settings, None, client)
+            tools = ToolRegistry(settings, client)
+            routing_svc = Routing(_FakeRuns(settings), None, frozenset())  # type: ignore[arg-type]
+            agent = NeuroRouteAgent(
+                provider_registry=reg,
+                tool_registry=tools,
+                router=AgentRouter(routing_svc, reg),
+                graph_store=GraphStore(None),  # type: ignore[arg-type]
+            )
+            events = [
+                ev
+                async for ev in agent.run_stream(
+                    uuid4(),
+                    AgentTurnRequest(
+                        prompt="Compute the specific heat capacity from the lab measurements."
+                    ),
+                )
+            ]
+            assert events[-1].kind == "execution.abstained"
+            assert (
+                events[-1].payload["telemetry"]["termination_reason"]
+                == "insufficient_evidence_abstained"
+            )
+            assert (
+                events[-1].payload["verification"]["status"] == "insufficient_evidence"
+            )
+            assert "User-provided data" in events[-1].payload["answer"]
+
+    asyncio.run(_run_abstain())

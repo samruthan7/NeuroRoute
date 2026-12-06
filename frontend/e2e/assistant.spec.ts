@@ -117,10 +117,21 @@ test('homepage opens directly into assistant and streams execution transparency 
   await page.getByRole('button', { name: 'Send' }).click()
   await expect(page.getByText('Exact answer: 221', { exact: true })).toBeVisible()
 
-  await page.getByRole('button', { name: 'Inspector', exact: true }).click()
+  // Expand inline execution panel and verify 6 stages, inline DAG, 7 decisions, and routing
+  await page.locator('.nr-inline-exec-bar .nr-exec-pill').first().click()
+  await expect(page.getByText('1. Input Analysis')).toBeVisible()
+  await page.getByRole('tab', { name: 'Graph DAG' }).click()
+  await expect(page.locator('.react-flow')).toBeVisible()
+  await page.screenshot({ path: '../.runtime/studio-playwright/inline-dag-desktop.png', fullPage: false })
+  await page.getByRole('tab', { name: '7 Decisions' }).click()
+  await expect(page.getByText('1. Which model should run?')).toBeVisible()
+  await page.getByRole('tab', { name: 'Routing & Models' }).click()
+  await expect(page.getByText('Calibrated Answer Confidence')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Inspector', exact: true }).first().click()
   await expect(page.getByText('Execution Inspector')).toBeVisible()
-  await page.getByRole('tab', { name: 'Routing' }).click()
-  await expect(page.getByText('phase2b-models-v1')).toBeVisible()
+  await page.getByRole('tab', { name: 'Routing', exact: true }).click()
+  await expect(page.getByText('phase2b-models-v1', { exact: true })).toBeVisible()
 
   // Check responsive viewports with zero horizontal overflow
   for (const [width, height] of [

@@ -3,9 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import {
-  Activity,
   Check,
-  ChevronRight,
   Copy,
   Edit3,
   FileText,
@@ -47,6 +45,7 @@ import type {
   VerificationSummary,
 } from '@/lib/assistant-types'
 import { ExecutionInspector } from './ExecutionInspector'
+import { InlineExecutionPanel } from './InlineExecutionPanel'
 import { MarkdownRenderer } from './MarkdownRenderer'
 
 const STARTERS = [
@@ -220,9 +219,7 @@ export function AssistantWorkspace({
     }
   }
 
-  const inspectExecution = async (execId: string) => {
-    setInspectedExecId(execId)
-    setInspectorOpen(true)
+  const ensureTrace = async (execId: string) => {
     if (traces[execId]) return
     const res = await fetch(`/api/assistant/executions/${execId}`, { cache: 'no-store' })
     if (res.ok) {
@@ -232,6 +229,8 @@ export function AssistantWorkspace({
         [execId]: {
           executionId: execId,
           status: row.status,
+          assessment: row.events?.find((e: { kind: string }) => e.kind === 'input.analyzed')?.payload,
+          budget: row.events?.find((e: { kind: string }) => e.kind === 'budget.allocated')?.payload,
           routing: row.routing,
           graph: row.graph,
           events: row.events ?? [],
@@ -243,6 +242,12 @@ export function AssistantWorkspace({
         },
       }))
     }
+  }
+
+  const inspectExecution = async (execId: string) => {
+    setInspectedExecId(execId)
+    setInspectorOpen(true)
+    await ensureTrace(execId)
   }
 
   const handleThreadScroll = () => {
@@ -946,31 +951,15 @@ export function AssistantWorkspace({
                         ) : (
                           <div className="nr-assistant-card">
                             {msg.execution_id && (
-                              <button
-                                type="button"
-                                className="nr-exec-pill"
-                                onClick={() => void inspectExecution(msg.execution_id!)}
-                              >
-                                <Activity size={13} />
-                                <span>
-                                  {tel?.models_used?.join(', ') || tel?.tools_used?.join(', ') || 'Execution'}
-                                </span>
-                                <span>·</span>
-                                <span>{ver?.status?.replaceAll('_', ' ') ?? 'unverified'}</span>
-                                {typeof tel?.total_wall_ms === 'number' && (
-                                  <>
-                                    <span>·</span>
-                                    <span>{(tel.total_wall_ms / 1000).toFixed(2)}s</span>
-                                  </>
-                                )}
-                                {typeof tel?.output_tokens === 'number' && (
-                                  <>
-                                    <span>·</span>
-                                    <span>{tel.output_tokens} tok</span>
-                                  </>
-                                )}
-                                <ChevronRight size={13} />
-                              </button>
+                              <InlineExecutionPanel
+                                executionId={msg.execution_id}
+                                trace={trace}
+                                telemetry={tel}
+                                verification={ver}
+                                isStreaming={false}
+                                onEnsureTrace={ensureTrace}
+                                onOpenInspector={(id) => void inspectExecution(id)}
+                              />
                             )}
 
                             <MarkdownRenderer content={msg.content} />
@@ -1047,21 +1036,17 @@ export function AssistantWorkspace({
                     <div className="nr-msg" data-role="assistant">
                       <div className="nr-assistant-card">
                         {activeExecId && (
-                          <button
-                            type="button"
-                            className="nr-exec-pill"
-                            onClick={() => {
-                              setInspectedExecId(activeExecId)
+                          <InlineExecutionPanel
+                            executionId={activeExecId}
+                            trace={traces[activeExecId]}
+                            telemetry={traces[activeExecId]?.telemetry}
+                            verification={traces[activeExecId]?.verification}
+                            isStreaming={true}
+                            onOpenInspector={(id) => {
+                              setInspectedExecId(id)
                               setInspectorOpen(true)
                             }}
-                          >
-                            <Activity size={13} />
-                            <span>
-                              {traces[activeExecId]?.events.at(-1)?.kind ?? 'Executing'} ·{' '}
-                              {traces[activeExecId]?.routing?.selected_model ?? 'Routing…'}
-                            </span>
-                            <ChevronRight size={13} />
-                          </button>
+                          />
                         )}
                         {streamingText ? (
                           <MarkdownRenderer content={streamingText} />

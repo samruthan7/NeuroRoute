@@ -82,6 +82,8 @@ class ComplexityAssessment(Contract):
     code_indicators: int
     reasoning_indicators: int
     ambiguity_detected: bool
+    missing_data_detected: bool = False
+    missing_data_reason: str | None = None
     lexical_features: dict[str, str | int | float | None] = Field(default_factory=dict)
     recommended_tier: ModelTier
     recommended_strategy: str

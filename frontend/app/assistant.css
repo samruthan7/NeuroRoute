@@ -712,3 +712,114 @@
     grid-template-columns: 1fr;
   }
 }
+
+.nr-inline-exec {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.nr-inline-exec-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.nr-inline-exec-body {
+  border: 1px solid var(--nr-border);
+  border-radius: 0.6rem;
+  background: var(--nr-surface);
+  padding: 0.65rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.nr-inline-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  border-bottom: 1px solid var(--nr-border);
+  padding-bottom: 0.45rem;
+}
+
+.nr-inline-tabs button {
+  min-height: 1.7rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.74rem;
+  border-radius: 0.4rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--nr-muted);
+}
+
+.nr-inline-tabs button[data-active="true"] {
+  background: var(--nr-bg);
+  border-color: var(--nr-border);
+  color: var(--nr-text);
+  font-weight: 600;
+}
+
+.nr-stage-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.45rem;
+}
+
+.nr-stage-item {
+  border: 1px solid var(--nr-border);
+  border-radius: 0.45rem;
+  background: var(--nr-bg);
+  padding: 0.45rem 0.55rem;
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.74rem;
+}
+
+.nr-stage-item[data-state="running"] {
+  border-color: var(--nr-accent);
+}
+
+.nr-stage-item[data-state="failed"] {
+  border-color: var(--nr-danger);
+}
+
+.nr-stage-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nr-stage-badge {
+  font-family: var(--nr-mono);
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  color: var(--nr-muted);
+}
+
+.nr-stage-badge[data-state="completed"] {
+  color: var(--nr-success);
+}
+
+.nr-stage-badge[data-state="running"] {
+  color: var(--nr-accent);
+}
+
+.nr-stage-badge[data-state="failed"] {
+  color: var(--nr-danger);
+}
+
+.nr-stage-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.35rem;
+  color: var(--nr-muted);
+  font-size: 0.7rem;
+}
+
+.nr-decisions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.45rem;
+}

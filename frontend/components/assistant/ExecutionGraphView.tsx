@@ -12,6 +12,7 @@ import {
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import type { AgentExecutionGraph, AgentNodeSpec } from '@/lib/assistant-types'
+import { formatModelLabel } from '@/lib/model-labels'
 
 function computeDepths(nodes: AgentNodeSpec[]): Map<string, number> {
   const byId = new Map(nodes.map((n) => [n.id, n]))
@@ -72,7 +73,7 @@ export function ExecutionGraphView({ graph }: { graph: AgentExecutionGraph }) {
                   <span style={{ color: statusColor, fontWeight: 650 }}>{n.status}</span>
                 </div>
                 <div style={{ color: 'var(--nr-muted)', fontSize: '0.68rem', marginTop: '0.15rem' }}>
-                  {n.component}
+                  {formatModelLabel(n.component)}
                   {typeof n.wall_ms === 'number' ? ` · ${n.wall_ms.toFixed(0)}ms` : ''}
                 </div>
               </div>
@@ -80,10 +81,11 @@ export function ExecutionGraphView({ graph }: { graph: AgentExecutionGraph }) {
           },
           style: {
             background: 'var(--nr-surface)',
-            border: `1.5px solid ${n.id === selectedId ? 'var(--nr-accent)' : statusColor}`,
+            border: `1.5px ${n.status === 'skipped' ? 'dashed' : 'solid'} ${n.id === selectedId ? 'var(--nr-accent)' : statusColor}`,
             borderRadius: '0.5rem',
             padding: '0.45rem 0.6rem',
             width: 170,
+            opacity: n.status === 'skipped' ? 0.68 : 1,
           },
         })
       })

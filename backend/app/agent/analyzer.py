@@ -44,6 +44,11 @@ UNIT_PATTERN = re.compile(
     re.IGNORECASE,
 )
 CSV_HINT_PATTERN = re.compile(r"^[^\n,]+,[^\n,]+\n[^\n,]+,[^\n,]+", re.MULTILINE)
+MISSING_DATA_PATTERN = re.compile(
+    r"\b(?:using|from)\s+(?:the\s+|available\s+|provided\s+|given\s+|these\s+)?(?:(?:test|experimental|lab|observed|measured|empirical|sample)\s+)?(?:data|measurements|readings|observations|dataset)\b",
+    re.IGNORECASE,
+)
+NUMERIC_VALUE_PATTERN = re.compile(r"\b\d+(?:\.\d+)?\b")
 
 
 def _normalize_math(expr: str) -> str:
@@ -263,6 +268,23 @@ class InputAnalyzer:
             + f"Target tier: {recommended_tier}."
         )
 
+        history_numbers = sum(
+            len(NUMERIC_VALUE_PATTERN.findall(turn.content)) for turn in request.history
+        )
+        prompt_numbers = len(NUMERIC_VALUE_PATTERN.findall(prompt))
+        missing_data = (
+            bool(MISSING_DATA_PATTERN.search(prompt))
+            and not request.document_ids
+            and not CSV_HINT_PATTERN.search(prompt)
+            and (prompt_numbers + history_numbers) < 2
+        )
+        missing_reason = (
+            "The request asks to calculate or derive a result from experimental or test data, "
+            "but no measurements, dataset, or document were provided."
+            if missing_data
+            else None
+        )
+
         return ComplexityAssessment(
             task_category=category,
             complexity_level=complexity,
@@ -279,6 +301,8 @@ class InputAnalyzer:
             and not request.images
             and not request.audio
             and not request.document_ids,
+            missing_data_detected=missing_data,
+            missing_data_reason=missing_reason,
             lexical_features=lexical,
             recommended_tier=recommended_tier,
             recommended_strategy=strategy,
