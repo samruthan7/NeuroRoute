@@ -84,7 +84,7 @@ test('production Studio visual review with synthetic workspace data',async ({pag
 
   const capture = (name:string)=>page.screenshot({path:captures+'/'+name+'.png',fullPage:true})
   await page.goto('/')
-  await expect(page.getByRole('heading',{name:'Adaptive inference. Visible decisions.'})).toBeVisible()
+  await expect(page.getByRole('heading',{name:/Ask anything\. Inspect every model/i})).toBeVisible()
   await capture('landing')
   await page.goto('/studio/overview')
   await expect(page.getByText('Registered · Initialized in a prior worker')).toBeVisible()

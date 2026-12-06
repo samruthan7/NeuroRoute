@@ -53,8 +53,7 @@ class Database:
             cursor = await connection.execute("""
                 SELECT current_user = 'neuroroute_app'
                   AND EXISTS (SELECT 1 FROM pg_catalog.pg_extension WHERE extname = 'vector')
-                  AND (SELECT count(*) FROM neuroroute.components) = 4
-                  AND NOT EXISTS (SELECT 1 FROM neuroroute.runs) AS ready
+                  AND (SELECT count(*) FROM neuroroute.components) >= 4 AS ready
             """)
             row = await cursor.fetchone()
         return bool(row and row["ready"])

@@ -10,7 +10,7 @@ The existing loopback backend now accepts routed requests. The capability policy
 
 Startup loaded the reviewed Phase 2B correctness and latency pipelines and the Phase 2C warm execution pipeline. Loading checks source-pinned hashes, the training manifest and feature schema, the Phase 2C policy configuration, compatible versions and expected pipeline steps. The classifier uses raw correctness estimates. A missing or incompatible bundle exposes a degraded status and leaves the capability path available when the request constraints can be verified.
 
-The migration command applied both additive revisions through 0003_dispatch_revision. The existing private runs table stores decision history under forced owner RLS. The runtime has column updates for routing and the four component metadata fields used for a dispatch revision. It cannot change owner or request identity and cannot delete or truncate run rows. A read-only session confirmed TLS for the restricted runtime identity. It reconciled 310 earlier development executions and found zero reserved run keys and zero benchmark results for the 30 held-out task IDs. [Database verification (source reference)](PUBLIC_RELEASE.md#omitted-material)
+The migration command applied both additive revisions through 0003_dispatch_revision. The existing private runs table stores decision history under forced owner RLS. The runtime has column updates for routing and the four component metadata fields used for a dispatch revision. It cannot change owner or request identity and cannot delete or truncate run rows. A read-only session confirmed TLS for the restricted runtime identity. It reconciled 310 earlier development executions and found zero reserved run keys and zero benchmark results for the 30 held-out task IDs. [Database verification](../artifacts/phase2d/v1/database-verification.json)
 
 ## Observed API behavior
 
@@ -27,7 +27,7 @@ The migration command applied both additive revisions through 0003_dispatch_revi
 | Learned preview from the second owner | 403. Direct learned mode was outside that owner's allow-list. |
 | Run, routing and telemetry queried from the second owner | 404 on all three. |
 
-[Redacted live requests and responses (source reference)](PUBLIC_RELEASE.md#omitted-material)
+[Redacted live requests and responses](../artifacts/phase2d/v1/api-verification.json)
 
 ## Live development protocol
 
@@ -69,7 +69,7 @@ The panel started with an observed empty resident set. The dispatcher persisted 
 
 The first smoke replay encountered HTTP 500 during response serialization after an accepted run had been written. The response now maps the stored ID to run_id, and live idempotency coverage passed. The final panel used the corrected backend and recorded zero HTTP 500 responses.
 
-[Raw development runs and request order (source reference)](PUBLIC_RELEASE.md#omitted-material) · [Versioned statistics and exact task IDs](../artifacts/phase2d/v1/summary.json)
+[Raw development runs and request order](../artifacts/phase2d/v1/development.jsonl) · [Versioned statistics and exact task IDs](../artifacts/phase2d/v1/summary.json)
 
 ## Acceptance gates
 

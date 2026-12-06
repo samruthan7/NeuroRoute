@@ -3,7 +3,9 @@
 import argparse
 import getpass
 import re
+import sys
 import time
+import warnings
 from urllib.parse import urlsplit
 from uuid import uuid4
 
@@ -359,6 +361,7 @@ def main():
     parser.add_argument("--studio", required=True)
     parser.add_argument("--gateway")
     parser.add_argument("--local", action="store_true")
+    parser.add_argument("--gateway-only", action="store_true")
     parser.add_argument(
         "--check-waf",
         action="store_true",
@@ -369,10 +372,20 @@ def main():
         parser.error("Use --gateway after approved activation, or --local on loopback.")
     if args.local and args.check_waf:
         parser.error("--check-waf requires the approved hosted firewall.")
+    if args.gateway_only and (args.local or args.check_waf):
+        parser.error(
+            "--gateway-only requires --gateway and runs without the Studio smoke."
+        )
     studio_origin = origin(args.studio, local=args.local)
     gateway = origin(args.gateway) if args.gateway else None
-    token_a = getpass.getpass("Authorized test owner A token: ")
-    token_b = getpass.getpass("Authorized test owner B token: ")
+    if not sys.stdin.isatty():
+        parser.error("Use an interactive terminal for hidden credential prompts.")
+    warnings.simplefilter("error", getpass.GetPassWarning)
+    token_a = getpass.getpass("Dedicated smoke-a token: ")
+    if args.gateway_only:
+        check_gateway(gateway, getpass.getpass("Gateway password: "), token_a)
+        return
+    token_b = getpass.getpass("Dedicated smoke-b token: ")
     require(
         token_a != token_b and all(len(token) == 43 for token in (token_a, token_b)),
         "Distinct test tokens supplied",

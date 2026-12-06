@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: neuroroute-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NEUROROUTE_MODE
+        value: container
+      - key: NEUROROUTE_CLOUD_MODE
+        value: cloud_only
+      - key: NEUROROUTE_ENABLE_NLI
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: CLOUDFLARE_ACCOUNT_ID
+        sync: false
+      - key: CLOUDFLARE_API_TOKEN
+        sync: false
+      - key: GUEST_PROVISION_SECRET
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false

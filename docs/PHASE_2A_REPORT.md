@@ -39,7 +39,7 @@ The 50-task gate covers seven of nine categories and all six split strata. It in
 | Logic | 5/10 | 6/10 | Ineligible |
 | Multi-step | 0/5 | 0/5 | Ineligible |
 
-Both LLMs were correct on 9 tasks, only 1.5B was correct on 2, only 7B was correct on 6, and both were incorrect on 33. SymPy solved every eligible task. It received authored structured inputs for eligible math. This input is available before execution and requires no text-to-symbolic parser. Eligibility, output correctness and execution state remain distinct in the [raw checkpoint (public projection)](../artifacts/phase2a/neuroroute-150-v1-outcomes.public.jsonl). All 100 LLM requests ended with provider stop reason `stop`. Short-answer, citation and formatting requirements can all affect the correctness label. The results are imbalanced toward incorrect Qwen answers and entirely toward correct SymPy outputs within the eligible development slice.
+Both LLMs were correct on 9 tasks, only 1.5B was correct on 2, only 7B was correct on 6, and both were incorrect on 33. SymPy solved every eligible task. It received authored structured inputs for eligible math. This input is available before execution and requires no text-to-symbolic parser. Eligibility, output correctness and execution state remain distinct in the [raw checkpoint](../artifacts/phase2a/neuroroute-150-v1-outcomes.jsonl). All 100 LLM requests ended with provider stop reason `stop`. Short-answer, citation and formatting requirements can all affect the correctness label. The results are imbalanced toward incorrect Qwen answers and entirely toward correct SymPy outputs within the eligible development slice.
 
 ## Latency and collection throughput
 
@@ -76,7 +76,7 @@ The separate run reused `fraction-equation-01` from the 50-task development gate
 | 1.5B → 7B | 13.534, 13.349 | 8.741, 8.560 | 3.052, 3.046 |
 | 7B → 1.5B | 7.351, 6.690 | 5.860, 5.036 | 0.089, 0.090 |
 
-Cold run wall time includes the explicit unload request. The component records provider load and generation separately. The [probe checkpoint (source reference)](PUBLIC_RELEASE.md#omitted-material) contains observed models, stop reasons, tokens, unload acknowledgements, input and model identities by reference, and all attempts. Two repeats on one task provide evidence of both switch directions and limited evidence for latency prediction across workloads. These observations should remain distinct from the warm-heavy grouped collection when characterizing latency. Phase 1 also measured switching, with preliminary run wall ranges of 10.67–10.99 s from small to strong and 6.61–7.00 s from strong to small.
+Cold run wall time includes the explicit unload request. The component records provider load and generation separately. The [probe checkpoint](../artifacts/phase2a/residency-v1.jsonl) contains observed models, stop reasons, tokens, unload acknowledgements, input and model identities by reference, and all attempts. Two repeats on one task provide evidence of both switch directions and limited evidence for latency prediction across workloads. These observations should remain distinct from the warm-heavy grouped collection when characterizing latency. Phase 1 also measured switching, with preliminary run wall ranges of 10.67–10.99 s from small to strong and 6.61–7.00 s from strong to small.
 
 ## Evidence files
 

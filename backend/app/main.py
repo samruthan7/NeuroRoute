@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import os
 import sys
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -13,19 +14,24 @@ from psycopg import Error as DatabaseError
 
 from backend.app.adapters.ollama import Ollama
 from backend.app.adapters.registry import create_registry
+from backend.app.agent import AgentRouter, NeuroRouteAgent
+from backend.app.api.assistant import router as assistant_router
 from backend.app.api.benchmarks import router as benchmark_router
 from backend.app.api.graphs import router as graph_router
 from backend.app.api.host_resources import HostResourceCache
 from backend.app.api.middleware import RequestBoundary
 from backend.app.api.routes import health, router
-from backend.app.auth.quota import WriteLimit
+from backend.app.auth.quota import DailyQuotaTracker, GuestProvisionLimit, WriteLimit
 from backend.app.config import Settings, load_runtime
 from backend.app.execution.graph_executor import GraphExecutor
 from backend.app.execution.guard import ProcessGuard
 from backend.app.execution.runs import Runs
+from backend.app.persistence.assistant import AssistantStore
 from backend.app.persistence.database import Database
 from backend.app.persistence.graphs import GraphStore
+from backend.app.providers import ModelProviderRegistry
 from backend.app.routing.service import Routing
+from backend.app.tools import ToolRegistry
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -38,11 +44,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 "Invalid runtime configuration. Check the documented settings."
             ) from None
         with ProcessGuard() as guard:
-            async with httpx.AsyncClient(
-                base_url=config.ollama_base_url,
-                timeout=httpx.Timeout(130, connect=3),
-                trust_env=False,
-            ) as client:
+            async with (
+                httpx.AsyncClient(
+                    base_url=config.ollama_base_url,
+                    timeout=httpx.Timeout(130, connect=3),
+                    trust_env=False,
+                ) as client,
+                httpx.AsyncClient(
+                    timeout=httpx.Timeout(90, connect=5),
+                    trust_env=False,
+                ) as cloud_client,
+            ):
                 ollama = Ollama(config, client, guard.marker)
                 database = Database(config)
                 if config.neuroroute_mode == "production":
@@ -51,9 +63,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         "Production database TLS verified. PostgreSQL protocol %s.",
                         tls_version,
                     )
+                app.state.settings = config
                 app.state.database = database
                 if config.neuroroute_mode != "development":
                     app.state.write_limit = WriteLimit()
+                app.state.guest_limit = GuestProvisionLimit()
+                app.state.daily_quota = DailyQuotaTracker(
+                    per_owner_daily_requests=config.neuroroute_per_guest_daily_requests,
+                    global_daily_neurons=config.neuroroute_global_daily_neurons,
+                )
+                app.state.inference_semaphore = asyncio.Semaphore(
+                    config.neuroroute_max_concurrent_executions
+                )
                 app.state.host_resources = HostResourceCache()
                 app.state.registry = create_registry(ollama)
                 app.state.runs = Runs(database, ollama)
@@ -63,6 +84,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     config.routing_experimental_owners,
                 )
                 app.state.graph_store = GraphStore(database)
+                app.state.assistant_store = AssistantStore(database)
+                app.state.provider_registry = ModelProviderRegistry(
+                    config, ollama, cloud_client
+                )
+                app.state.tool_registry = ToolRegistry(config, cloud_client)
+                app.state.agent = NeuroRouteAgent(
+                    provider_registry=app.state.provider_registry,
+                    tool_registry=app.state.tool_registry,
+                    router=AgentRouter(app.state.routing, app.state.provider_registry),
+                    graph_store=app.state.graph_store,
+                )
+                app.state.assistant_cancellations = {}
                 app.state.graph_executor = GraphExecutor(
                     app.state.registry, app.state.runs.dispatch_lock
                 )
@@ -104,6 +137,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         )
 
     app.include_router(health)
+    app.include_router(assistant_router, prefix="/api/v1")
     app.include_router(graph_router, prefix="/api/v1")
     app.include_router(benchmark_router, prefix="/api/v1")
     app.include_router(router, prefix="/api/v1")
@@ -124,7 +158,7 @@ def main() -> None:
         uvicorn.Config(
             create_app(settings),
             host="0.0.0.0" if settings.neuroroute_mode == "container" else "127.0.0.1",
-            port=8000,
+            port=int(os.environ.get("PORT", "8000")),
             access_log=False,
             workers=1,
             timeout_graceful_shutdown=15,

@@ -1,5 +1,27 @@
 # NeuroRoute requirements traceability
 
+## Production AI Assistant Mapping (December 2026)
+
+| Requirement | Assistant Surface & API | Execution & Verification Evidence |
+| --- | --- | --- |
+| R1 · Multiple components | `/`, `/api/v1/assistant/status`, `backend/app/providers/`, `backend/app/tools/` | Tier 0 tools (SymPy, calculator, unit converter, datetime, structured data, document extract) + provider-neutral LLM/Vision/Audio/Embedding adapters + CPU NLI |
+| R2 · Dynamic routing | `Execution Inspector → Routing`, `backend/app/agent/analyzer.py`, `router.py` | Integrates Phase 2B/2C estimators (`correctness.joblib`, `latency.joblib`) alongside capability routing, operating modes (`fast`/`adaptive`/`thorough`), and circuit-breaker health |
+| R3 · Confidence & verification | `Execution Inspector → Verification`, `backend/app/agent/verifier.py` | Exact math residual, JSON schema, citation provenance, CPU DeBERTa NLI, and abstention; `calibrated_answer_confidence` stays `null` (`Unavailable`) |
+| R4 · Cost & latency tracking | `Execution Inspector → Telemetry`, `/analytics` | Measures wall time, TTFT, load/generation/retrieval/verification durations and tokens where exposed by the provider |
+| R5 · Automatic escalation | `Execution Inspector → Timeline & Graph`, `backend/app/agent/orchestrator.py` | Bounded symbolic correction, larger-model retry, additional retrieval, and provider fallback with persisted graph revisions |
+| R6 · Measurable improvement | `/evaluation`, `benchmarks/runner/prod_eval.py` | Preserves frozen Phase 5A held-out results (R6 remains open) and adds separately versioned `neuroroute-prod-v1` runner |
+
+## Final demo entry points
+
+| Requirement | Live Studio view | Recorded evidence and acceptance scope |
+| --- | --- | --- |
+| R1 | Overview registry, Playground direct model runs, exact graph, evidence inspector and NLI readiness | Real Qwen 1.5B/7B, SymPy, MiniLM and CPU NLI live checks. |
+| R2 | Routing Intelligence and Graph Studio expose candidates, resource feasibility, selection and the DAG | Capability stays the default. The trained challenger executed in the Phase 4 development panel and the Phase 5A policy comparison. Fresh learned-policy execution depends on the owner allowlist. |
+| R3 | Verification Inspector shows findings and the final action | Route predictions estimate candidate correctness. The answer reliability field remains unset and semantic acceptance stays disabled. |
+| R4 | Resource Analytics separates graph lifetime, provider load, generation, verification, tokens, compute proxies and host observations | Energy and monetary cost remain unavailable. |
+| R5 | Escalation Timeline and graph revision selector | Recorded Phase 4 cases show actual symbolic correction, a Qwen size retry and an evidence retry. Stochastic reruns may follow a different branch. |
+| R6 | Public `/evaluation` and authenticated Benchmark Laboratory | All five frozen policies and paired uncertainty. Statistical superiority was not established and R6 performance acceptance remains open. |
+
 Phase 6 preserves the approved R1–R5 computation, policy, telemetry and recovery behavior. Release gates track configuration, authorization, bounded resource use and operational reproducibility separately from performance acceptance. The original joint hypothesis was unmet and R6 stays open. [Release gates](PHASE_6_REPORT.md)
 
 ## Phase 5B Studio evidence

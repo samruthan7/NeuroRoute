@@ -1,6 +1,6 @@
 # Phase 1 pilot correctness audit
 
-All 20 original exported outcomes matched their benchmark, run and attempt records in an owner-scoped read-only PostgreSQL transaction. Each request fingerprint matched the exact recorded user input, natural condition, generation budget and component configuration. The original export SHA-256 is `6799851d202a20cee2d7bb80ad2260e39a70f108b4f254a2da915e97de2dc814`. The [separate audit export (source reference)](PUBLIC_RELEASE.md#omitted-material) retains inputs, normalized keys, responses, both scores, complete attempt telemetry and run identifiers.
+All 20 original exported outcomes matched their benchmark, run and attempt records in an owner-scoped read-only PostgreSQL transaction. Each request fingerprint matched the exact recorded user input, natural condition, generation budget and component configuration. The original export SHA-256 is `6799851d202a20cee2d7bb80ad2260e39a70f108b4f254a2da915e97de2dc814`. The [separate audit export](../artifacts/phase2a/pilot-rescored-v2.jsonl) retains inputs, normalized keys, responses, both scores, complete attempt telemetry and run identifiers.
 
 ## Scores and rubric corrections
 

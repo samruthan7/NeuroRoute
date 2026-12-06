@@ -21,6 +21,62 @@ class LocalSettings(BaseSettings):
     ollama_temperature: float = Field(0, ge=0, le=1)
     ollama_seed: int = Field(42, ge=0, le=2**31 - 1)
     ollama_concurrency: int = Field(1, ge=1, le=1)
+    neuroroute_cloud_mode: Literal["auto", "cloud_only", "local_only", "hybrid"] = (
+        "auto"
+    )
+    neuroroute_enable_nli: bool = True
+    neuroroute_max_concurrent_executions: int = Field(4, ge=1, le=32)
+    neuroroute_per_guest_daily_requests: int = Field(40, ge=1, le=1000)
+    neuroroute_global_daily_neurons: int = Field(9000, ge=100, le=1_000_000)
+    cloudflare_account_id: str | None = None
+    cloudflare_api_token: SecretStr | None = None
+    cloudflare_fast_model: str = "@cf/meta/llama-3.1-8b-instruct-fast"
+    cloudflare_strong_model: str = "@cf/qwen/qwen3-30b-a3b-fp8"
+    cloudflare_vision_model: str = "@cf/meta/llama-3.2-11b-vision-instruct"
+    cloudflare_audio_model: str = "@cf/openai/whisper"
+    cloudflare_embedding_model: str = "@cf/baai/bge-small-en-v1.5"
+    gemini_api_key: SecretStr | None = None
+    gemini_fast_model: str = "gemini-2.5-flash-lite"
+    gemini_strong_model: str = "gemini-2.5-flash"
+    gemini_vision_model: str = "gemini-2.5-flash"
+    gemini_embedding_model: str = "text-embedding-004"
+    groq_api_key: SecretStr | None = None
+    groq_fast_model: str = "llama-3.1-8b-instant"
+    groq_strong_model: str = "llama-3.3-70b-versatile"
+    groq_vision_model: str = "meta-llama/llama-4-scout-17b-16e-instruct"
+    groq_audio_model: str = "whisper-large-v3-turbo"
+    openrouter_api_key: SecretStr | None = None
+    openrouter_fast_model: str = "qwen/qwen-2.5-7b-instruct"
+    openrouter_strong_model: str = "qwen/qwen-2.5-72b-instruct"
+    openrouter_vision_model: str = "qwen/qwen2.5-vl-72b-instruct"
+    openai_compat_base_url: str | None = None
+    openai_compat_api_key: SecretStr | None = None
+    openai_compat_provider_name: str = "openai-compat"
+    openai_compat_fast_model: str | None = None
+    openai_compat_strong_model: str | None = None
+    openai_compat_vision_model: str | None = None
+    openai_compat_audio_model: str | None = None
+    openai_compat_embedding_model: str | None = None
+    tavily_api_key: SecretStr | None = None
+    guest_provision_secret: SecretStr | None = None
+    guest_session_ttl_hours: int = Field(24, ge=1, le=168)
+
+    @field_validator("openai_compat_base_url")
+    @classmethod
+    def validate_openai_compat_url(cls, value: str | None) -> str | None:
+        if value is None or not value.strip():
+            return None
+        url = urlsplit(value.strip())
+        if (
+            url.scheme != "https"
+            or not url.hostname
+            or url.username
+            or url.password
+            or url.query
+            or url.fragment
+        ):
+            raise ValueError("expected an HTTPS OpenAI-compatible base URL")
+        return value.strip().rstrip("/")
 
     @field_validator("ollama_base_url")
     @classmethod

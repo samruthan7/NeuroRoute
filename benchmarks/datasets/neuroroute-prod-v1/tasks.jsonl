@@ -1,0 +1,8 @@
+{"id":"prod-01","category":"general_qa","difficulty":"easy","prompt":"What is the primary purpose of PostgreSQL row-level security?","expected_keywords":["row","policy","isolation","access"]}
+{"id":"prod-02","category":"math_symbolic","difficulty":"easy","prompt":"Calculate 17 * 13 exactly.","expected_exact":"221"}
+{"id":"prod-03","category":"math_symbolic","difficulty":"medium","prompt":"Solve x^2 - 7x + 12 = 0","expected_keywords":["3","4"]}
+{"id":"prod-04","category":"conversion","difficulty":"easy","prompt":"Convert 100 C to F","expected_keywords":["212"]}
+{"id":"prod-05","category":"data_analysis","difficulty":"medium","prompt":"Analyze this CSV:\nmonth,sales\nJan,100\nFeb,200\nMar,300","expected_keywords":["200","3"]}
+{"id":"prod-06","category":"coding","difficulty":"high","prompt":"Write a Python function to check if a directed graph has a cycle using Kahn's algorithm.","expected_keywords":["deque","indegree"]}
+{"id":"prod-07","category":"multi_step_reasoning","difficulty":"high","prompt":"Compare a single-dispatcher GPU queue versus multi-worker CPU tool execution for latency predictability.","expected_keywords":["queue","latency","parallel"]}
+{"id":"prod-08","category":"structured_output","difficulty":"medium","prompt":"Return a JSON object with keys 'status' and 'summary' describing HTTP 429.","required_fields":["status","summary"]}

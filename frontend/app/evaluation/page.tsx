@@ -27,7 +27,7 @@ export default function Evaluation() {
     ['E vs D', summary.comparisons.E_vs_D],
   ] as const
   return <main className="landing evaluation-public">
-    <header className="public-nav"><Brand/><nav aria-label="Public navigation"><Link href="/#architecture">Architecture</Link><Link className="button primary" href="/studio">Launch Studio <ArrowUpRight size={16}/></Link></nav></header>
+    <header className="public-nav"><Brand/><nav aria-label="Public navigation"><Link href="/">Assistant</Link><Link href="/history">History</Link><Link href="/analytics">Analytics</Link><Link href="/archive">Archive</Link><Link className="button primary" href="/">Open Assistant <ArrowUpRight size={16}/></Link></nav></header>
     <div className="wrap evaluation-page stack">
       <div className="stack evaluation-header">
         <div className="eyebrow">Recorded evidence · Frozen Phase 5A evaluation</div>

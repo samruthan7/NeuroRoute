@@ -6,7 +6,7 @@ There are 238 completed Qwen answers across 120 tasks and 24 families. Two Qwen 
 
 The real arithmetic verifier produced 9 verified, 20 contradicted and 1 unsupported finding. The remaining 208 answers had no arithmetic contract. Coverage is limited to exact arithmetic. Evidence support, contradictions, malformed structured answers and verifier failures lack a development training panel.
 
-The grouped comparison uses five family-disjoint folds with seed 42. Preprocessing is fit within each training fold. Pooled development estimates reuse both original development portions and support research only. The [dataset (source reference)](PUBLIC_RELEASE.md#omitted-material) and [comparison manifest](../artifacts/phase4/v1/reliability-comparison.json) record the reproducibility inputs, software, model parameters and metrics.
+The grouped comparison uses five family-disjoint folds with seed 42. Preprocessing is fit within each training fold. Pooled development estimates reuse both original development portions and support research only. The [dataset](../artifacts/phase4/v1/verification-development.jsonl) and [comparison manifest](../artifacts/phase4/v1/reliability-comparison.json) record the reproducibility inputs, software, model parameters and metrics.
 
 ## Rejection audit
 

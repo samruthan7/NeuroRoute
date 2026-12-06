@@ -1,6 +1,6 @@
 # Phase 0 architecture review
 
-Phase 0 was explicitly approved in the Phase 1 authorization. The source design is the [architecture](ARCHITECTURE.md), [implementation plan](IMPLEMENTATION_PLAN.md), [traceability matrix](REQUIREMENTS_TRACEABILITY.md), and [master build guide (source reference)](PUBLIC_RELEASE.md#omitted-material). The authoritative checkout was `C:/dev/NeuroRoute`. At Phase 1 intake it had no commits, implementation files, test suite, or standalone earlier report. All 25 PDF pages were extractable. The repository copy's SHA-256 was `D449DD05BBA0853ED1BAAE1A73E41A77DAF21FC0D0DDEB3EF511C97505DAD9E3`.
+Phase 0 was explicitly approved in the Phase 1 authorization. The source design is the [architecture](ARCHITECTURE.md), [implementation plan](IMPLEMENTATION_PLAN.md), [traceability matrix](REQUIREMENTS_TRACEABILITY.md), and [master build guide](NeuroRoute_Master_Build_Guide.pdf). The authoritative checkout was `C:/dev/NeuroRoute`. At Phase 1 intake it had no commits, implementation files, test suite, or standalone earlier report. All 25 PDF pages were extractable. The repository copy's SHA-256 was `D449DD05BBA0853ED1BAAE1A73E41A77DAF21FC0D0DDEB3EF511C97505DAD9E3`.
 
 ## Verified evidence available at intake
 

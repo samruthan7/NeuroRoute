@@ -4,7 +4,7 @@
 
 ## Development dataset
 
-The frozen manifest has 90 training tasks across 18 families and 30 validation tasks across six families. The complete development panel contains 360 candidate records, including 240 primary Qwen outcomes, 25 executed symbolic outcomes and 95 symbolic ineligibility records. All 150 Phase 2A candidate rows were preserved in the expanded panel. The original checkpoint and frozen manifest retained their recorded SHA-256 digests. [Development outcomes (public projection)](../artifacts/phase2b/development-outcomes-v1.public.jsonl) · [Frozen manifest](../benchmarks/datasets/neuroroute-150-v1/manifest.json)
+The frozen manifest has 90 training tasks across 18 families and 30 validation tasks across six families. The complete development panel contains 360 candidate records, including 240 primary Qwen outcomes, 25 executed symbolic outcomes and 95 symbolic ineligibility records. All 150 Phase 2A candidate rows were preserved in the expanded panel. The original checkpoint and frozen manifest retained their recorded SHA-256 digests. [Development outcomes](../artifacts/phase2b/development-outcomes-v1.jsonl) · [Frozen manifest](../benchmarks/datasets/neuroroute-150-v1/manifest.json)
 
 | Split | Qwen 1.5B correct / incorrect / failed | Qwen 7B correct / incorrect / failed | SymPy correct / ineligible |
 | --- | --- | --- | --- |

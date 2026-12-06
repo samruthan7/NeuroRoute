@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs'
 
 test('landing, mobile layout and anonymous rejection',async ({page,request})=>{
   await page.goto('/')
-  await expect(page.getByRole('heading',{name:'Adaptive inference. Visible decisions.'})).toBeVisible()
-  await expect(page.getByText('Statistical superiority was not established.',{exact:false})).toBeVisible()
+  await expect(page.getByRole('heading',{name:/Ask anything\. Inspect every model/i})).toBeVisible()
+  await expect(page.getByText('R6 statistical superiority remains open.', {exact:false})).toBeVisible()
   const timing = await page.evaluate(()=>{
     const entry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming
     return {responseStart:Math.round(entry.responseStart),domContentLoaded:Math.round(entry.domContentLoadedEventEnd)}
@@ -13,8 +13,8 @@ test('landing, mobile layout and anonymous rejection',async ({page,request})=>{
   await page.screenshot({path:'../.runtime/studio-playwright/landing.png',fullPage:true})
   await page.setViewportSize({width:390,height:844})
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
-  await page.getByRole('link',{name:'Launch Studio'}).first().click()
-  await expect(page).toHaveURL(/replay$/)
+  await page.getByRole('link',{name:'Archive'}).first().click()
+  await expect(page).toHaveURL(/archive$/)
   expect((await request.get('/api/studio/graphs')).status()).toBe(401)
   expect((await request.get('/api/studio-benchmark')).status()).toBe(401)
   expect((await request.post('/api/session',{headers:{Origin:'http://example.invalid'},data:{}})).status()).toBe(403)

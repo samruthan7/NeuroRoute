@@ -24,5 +24,5 @@ COPY artifacts/phase2c/v1/policy-config.json artifacts/phase2c/v1/manifest.json 
 RUN python -c "from backend.app.routing.artifacts import load; load()"
 USER 10001:10001
 EXPOSE 8000
-HEALTHCHECK --interval=20s --timeout=7s --start-period=20s CMD ["python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/readyz', timeout=6).close()"]
+HEALTHCHECK --interval=20s --timeout=7s --start-period=20s CMD ["python", "-c", "import os; from urllib.request import urlopen; urlopen(f'http://127.0.0.1:{os.environ.get(\"PORT\", \"8000\")}/readyz', timeout=6).close()"]
 CMD ["python", "-m", "backend.app.main"]

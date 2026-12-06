@@ -38,7 +38,7 @@ The runtime login authenticated separately as `neuroroute_app`. Live checks conf
 
 ## Live adapters and telemetry
 
-Both Qwen tags returned real generation results and persisted measured attempts for every final pilot execution. MiniLM run `redacted-id` returned two finite, distinct 384-dimensional vectors with norms 1.0000002 and 0.9999999. The restricted PostgreSQL session accepted a returned vector as `vector(384)` and reported TLS 1.3. The live SymPy adapter returned `["7"]` for `3*x+5=26` and `"24"` for `4*6`. The API persisted the attempt and returned it in the authenticated telemetry response.
+Both Qwen tags returned real generation results and persisted measured attempts for every final pilot execution. MiniLM run `d5bc3f99-2113-4c55-b609-19caf93343b3` returned two finite, distinct 384-dimensional vectors with norms 1.0000002 and 0.9999999. The restricted PostgreSQL session accepted a returned vector as `vector(384)` and reported TLS 1.3. The live SymPy adapter returned `["7"]` for `3*x+5=26` and `"24"` for `4*6`. The API persisted the attempt and returned it in the authenticated telemetry response.
 
 Two simultaneous live requests verified non-overlapping Qwen and MiniLM execution intervals. A second Windows backend process was rejected at startup by the checkout lock with a nonzero exit. Offline timeout and cancellation tests confirmed that pending provider work retains the inference gate.
 
@@ -57,14 +57,14 @@ Example telemetry for the question whose answer was `Mars`. Times are seconds ex
 
 | Model | Run ID | Run wall | Attempt wall | Queue ms | Ollama total | Load | Prefill | Generation | Input/output tokens | Generation tokens/s |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: |
-| 1.5B | `redacted-id` | 6.186 | 4.795 | 0.082 | 4.718 | 4.552 | 0.116 | 0.046 | 63/3 | 65.89 |
-| 7B | `redacted-id` | 11.875 | 10.415 | 0.077 | 10.336 | 9.858 | 0.321 | 0.146 | 63/3 | 20.48 |
+| 1.5B | `f0a1d8a4-d964-4216-a9b5-2d3db498ff5f` | 6.186 | 4.795 | 0.082 | 4.718 | 4.552 | 0.116 | 0.046 | 63/3 | 65.89 |
+| 7B | `bb3148ca-8338-42d7-aed9-e647b342ecc9` | 11.875 | 10.415 | 0.077 | 10.336 | 9.858 | 0.321 | 0.146 | 63/3 | 20.48 |
 
-The initial engineering collection required a correction to its missing-measurement annotation. Its measurements and output are retained separately in the database and in `artifacts/pilot/pilot-initial-v1.jsonl`. The final export is [pilot-v1.jsonl (source reference)](PUBLIC_RELEASE.md#omitted-material).
+The initial engineering collection required a correction to its missing-measurement annotation. Its measurements and output are retained separately in the database and in `artifacts/pilot/pilot-initial-v1.jsonl`. The final export is [pilot-v1.jsonl](../artifacts/pilot/pilot-v1.jsonl).
 
 ## Residency and switching
 
-The [residency checkpoint (source reference)](PUBLIC_RELEASE.md#omitted-material) contains 12 unique completed runs. The collector resumed after a local HTTP timeout while retrieving telemetry and reused the original idempotency key. An observation after the interruption had no resident source model. The table retains that observation as a target load. A separate [confirmation pair (source reference)](PUBLIC_RELEASE.md#omitted-material) added a second confirmed 1.5B to 7B switch. Each confirmed switch below had the named source observed immediately before dispatch and the target observed afterward. Residency observations describe snapshots around requests.
+The [residency checkpoint](../artifacts/benchmarks/residency-v1.jsonl) contains 12 unique completed runs. The collector resumed after a local HTTP timeout while retrieving telemetry and reused the original idempotency key. An observation after the interruption had no resident source model. The table retains that observation as a target load. A separate [confirmation pair](../artifacts/benchmarks/switch-confirmation-v1.jsonl) added a second confirmed 1.5B to 7B switch. Each confirmed switch below had the named source observed immediately before dispatch and the target observed afterward. Residency observations describe snapshots around requests.
 
 | Condition | Run wall s | Ollama load s |
 | --- | --- | --- |

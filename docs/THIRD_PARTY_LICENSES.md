@@ -30,5 +30,3 @@ Native provisioning uses separately obtained Ollama and NLI artifacts. License t
 ## Datasets and evidence
 
 The NeuroRoute-150 dataset card documents project-authored synthetic prompts, policies and documents, and records the frozen split and ground-truth sources. Keep held-out inputs, keys, private scoring records and task-level research journals in the private research checkout. Review any upstream factual sources, reproduced materials, benchmark summaries, screenshots and submission assets individually before export. SNLI and MultiNLI are upstream training provenance. Any future distribution of their records requires a separate review of their source-level terms and attribution. [NeuroRoute dataset card](DATASET_CARD_PHASE_2A.md)
-
-The public source snapshot includes the locally trained Phase 2B and Phase 2C estimators and their original checksum manifests. Its training inputs are project-authored. It includes no installed wheels, node_modules, upstream model weights or container images. Retain the [scikit-learn 1.6.1 BSD notice](licenses/scikit-learn-1.6.1.txt) with the serialized estimator distribution.

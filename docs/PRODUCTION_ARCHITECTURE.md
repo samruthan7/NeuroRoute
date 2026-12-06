@@ -109,7 +109,6 @@ flowchart LR
   E --> H[Owner-approved aggregate publication]
   G --> H
 ```
-
 ## Public recorded Studio
 
 Anonymous Studio launches redirect to a static recorded workspace. Replay position, scenario selection and budget controls exist only in browser memory. The workspace issues no owner credentials and submits no execution requests. Visitors share immutable public evidence and maintain independent playback state. The existing owner-authenticated Studio remains the live path.

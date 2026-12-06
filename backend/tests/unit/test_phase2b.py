@@ -13,8 +13,24 @@ from sklearn.pipeline import Pipeline
 from threadpoolctl import threadpool_limits
 
 from backend.app.schemas import SymbolicInput
-from ml.collect.phase2a import OUTPUT
-from ml.prepare.phase2a import DATA, HELD_OUT, checksum, load_development
+from ml.collect.pilot import write_jsonl
+from ml.prepare.phase2a import (
+    DEVELOPMENT,
+    HELD_OUT,
+    MANIFEST,
+    RUBRIC,
+    SEED,
+    SPLITS,
+    STRATA,
+    VERSION,
+    Task,
+    assign_groups,
+    assignment_rows,
+    checksum,
+    json_file,
+    load_development,
+    select_development,
+)
 from ml.train import phase2b
 from ml.train.phase2b_features import (
     EMBEDDING,
@@ -115,11 +131,50 @@ def test_symbolic_grammar(operation: str, expression: str, eligible: bool) -> No
     assert not symbolic_eligible(None)
 
 
-def test_development_loader_never_reads_held_out_labels(tmp_path: Path) -> None:
-    original = checksum(OUTPUT)
-    for file in DATA.iterdir():
-        if file.name != HELD_OUT:
-            (tmp_path / file.name).write_bytes(file.read_bytes())
+@pytest.fixture
+def synthetic_development_data(tmp_path: Path) -> Path:
+    splits = assign_groups()
+    tasks = [
+        Task(
+            id=f"{group}-{index + 1:02d}",
+            group=group,
+            stratum=stratum,
+            split=splits[group],
+            category="arithmetic",
+            difficulty="easy",
+            prompt=f"Fixture {group}: calculate {index} + 101.",
+            expected=str(index + 101),
+            scorer="number",
+            symbolic=SymbolicInput(operation="arithmetic", expression=f"{index} + 101"),
+            provenance={"method": group, "seed": f"{SEED}/{group}/{index}"},
+        )
+        for stratum, groups in STRATA.items()
+        for group in groups
+        if splits[group] != "test"
+        for index in range(5)
+    ]
+    write_jsonl(tmp_path / DEVELOPMENT, [t.model_dump(mode="json") for t in tasks])
+    write_jsonl(tmp_path / SPLITS, assignment_rows(tasks))
+    json_file(
+        tmp_path / MANIFEST,
+        {
+            "dataset": VERSION,
+            "rubric": RUBRIC,
+            "seed": SEED,
+            "development_ids": select_development(tasks),
+            "files_sha256": {
+                name: checksum(tmp_path / name) for name in (DEVELOPMENT, SPLITS)
+            },
+        },
+    )
+    return tmp_path
+
+
+def test_development_loader_never_reads_held_out_labels(
+    synthetic_development_data: Path,
+) -> None:
+    tmp_path = synthetic_development_data
+    assert not (tmp_path / HELD_OUT).exists()
     manifest, tasks = load_development(tmp_path, full=True)
     assert len(manifest) == 64 and len(tasks) == 120
     train = {t.group for t in tasks if t.split == "train"}
@@ -129,8 +184,7 @@ def test_development_loader_never_reads_held_out_labels(tmp_path: Path) -> None:
         "train",
         "validation",
     }
-    assert checksum(OUTPUT) == original
-    path = tmp_path / "development-tasks.jsonl"
+    path = tmp_path / DEVELOPMENT
     path.write_bytes(path.read_bytes() + b"\n")
     with pytest.raises(ValueError, match="Checksum mismatch"):
         load_development(tmp_path, full=True)

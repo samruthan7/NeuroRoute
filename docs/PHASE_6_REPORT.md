@@ -69,5 +69,3 @@ A separate live demo smoke observed HTTP 200 liveness and readiness, 12 admitted
 2. Request the trusted provider CA and verify hostname validation. Obtain separate approval for any provider-side TLS enforcement change and verify the database leg independently.
 3. If containers are needed, have the operator enable an approved Docker engine and verify private host Ollama access. Build and run both images and repeat the documented smoke.
 4. Before public hosting or publication, approve the release export, third-party redistribution review, target account, gateway configuration and a restricted demo owner. Validate the hosted runtime through that gateway.
-
-This report records validation of the private Phase 6 checkpoint. See the [public export notes](PUBLIC_RELEASE.md) for the evidence and checksums included in this snapshot.

@@ -12,12 +12,51 @@ function key() {
   if (!value || !/^[a-f\d]{64}$/i.test(value)) throw new Error('Configure STUDIO_SESSION_KEY')
   return Buffer.from(value, 'hex')
 }
-export async function openSession(token: string) {
+export async function openSession(token: string, ttlSeconds = lifetime) {
   const nonce = randomBytes(12)
   const cipher = createCipheriv('aes-256-gcm', key(), nonce)
-  const ciphertext = Buffer.concat([cipher.update(JSON.stringify({ token, expires: Date.now() + lifetime * 1000 })), cipher.final()])
+  const ciphertext = Buffer.concat([cipher.update(JSON.stringify({ token, expires: Date.now() + ttlSeconds * 1000 })), cipher.final()])
   const value = Buffer.concat([nonce, cipher.getAuthTag(), ciphertext]).toString('base64url')
-  ;(await cookies()).set(cookie, value, { httpOnly: true, sameSite: 'strict', secure: appOrigin().startsWith('https:'), path: '/', maxAge: lifetime })
+  ;(await cookies()).set(cookie, value, { httpOnly: true, sameSite: 'lax', secure: appOrigin().startsWith('https:'), path: '/', maxAge: ttlSeconds })
+}
+export async function backendPublic(path: string, init: RequestInit = {}) {
+  validateRuntime()
+  const upstream = configuredOrigin('NEUROROUTE_API_ORIGIN', 'http://127.0.0.1:8000')
+  const headers = new Headers(init.headers)
+  const password = process.env.STUDIO_NGROK_PASSWORD
+  if (password) {
+    headers.set('Authorization', 'Basic ' + Buffer.from('neuroroute-studio:' + password).toString('base64'))
+    headers.set('ngrok-skip-browser-warning', '1')
+  }
+  if (process.env.STUDIO_ACCESS_CLIENT_ID && process.env.STUDIO_ACCESS_CLIENT_SECRET) {
+    headers.set('CF-Access-Client-Id', process.env.STUDIO_ACCESS_CLIENT_ID)
+    headers.set('CF-Access-Client-Secret', process.env.STUDIO_ACCESS_CLIENT_SECRET)
+  }
+  const target = new URL(upstream.origin + path)
+  if (!path.startsWith('/') || target.origin !== upstream.origin) throw new Error('Invalid backend path')
+  return fetch(target, { ...init, headers, cache: 'no-store', redirect: 'error' })
+}
+export async function ensureGuestToken(): Promise<{ token: string; workspaceId?: string; created: boolean } | null> {
+  const existing = await sessionToken()
+  if (existing) return { token: existing, created: false }
+  const headers = new Headers({ 'Content-Type': 'application/json' })
+  if (process.env.GUEST_PROVISION_SECRET) {
+    headers.set('X-NeuroRoute-Guest-Secret', process.env.GUEST_PROVISION_SECRET)
+  }
+  try {
+    const res = await backendPublic('/api/v1/guest/session', {
+      method: 'POST',
+      headers,
+      signal: AbortSignal.timeout(8000),
+    })
+    if (!res.ok) return null
+    const data = (await res.json()) as { token?: string; workspace_id?: string }
+    if (!data?.token || !tokenFormat.test(data.token)) return null
+    await openSession(data.token, 24 * 3600)
+    return { token: data.token, workspaceId: data.workspace_id, created: true }
+  } catch {
+    return null
+  }
 }
 export async function closeSession() {
   ;(await cookies()).delete(cookie)

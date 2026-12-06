@@ -24,7 +24,7 @@ Phase 5B was approved after all 21 engineering gates passed. Phase 6 awaits sepa
 
 The checkpoint includes two sanitized demonstration captures. [Public landing](images/phase5b/landing.png) · [Mobile Resource Analytics with synthetic data](images/phase5b/resources-mobile-fixture.png)
 
-[Live graph capture (source reference)](PUBLIC_RELEASE.md#omitted-material) · [Live escalation capture (source reference)](PUBLIC_RELEASE.md#omitted-material) · [Authenticated benchmark capture (source reference)](PUBLIC_RELEASE.md#omitted-material)
+[Live graph capture](../.runtime/studio-playwright/live-symbolic.png) · [Live escalation capture](../.runtime/studio-playwright/live-escalation.png) · [Authenticated benchmark capture](../.runtime/studio-playwright/benchmark.png)
 
 ## Earlier finalization pass
 
@@ -59,14 +59,14 @@ The final production browser reviewed the landing page, desktop shell, dark and 
 
 | Surface | Capture under `.runtime/studio-final/` |
 | --- | --- |
-| Public landing | [landing.png (source reference)](PUBLIC_RELEASE.md#omitted-material) |
-| Desktop shell | [Dark (source reference)](PUBLIC_RELEASE.md#omitted-material) · [Light (source reference)](PUBLIC_RELEASE.md#omitted-material) |
-| Graph Studio | [Graph (source reference)](PUBLIC_RELEASE.md#omitted-material) |
-| Benchmark Laboratory | [Benchmark (source reference)](PUBLIC_RELEASE.md#omitted-material) |
-| Verification and escalation | [Verification (source reference)](PUBLIC_RELEASE.md#omitted-material) · [Escalation (source reference)](PUBLIC_RELEASE.md#omitted-material) |
-| Evidence | [Retrieved evidence (source reference)](PUBLIC_RELEASE.md#omitted-material) |
-| Resource Analytics | [Desktop (source reference)](PUBLIC_RELEASE.md#omitted-material) · [Mobile (source reference)](PUBLIC_RELEASE.md#omitted-material) |
-| Execution History | [Results (source reference)](PUBLIC_RELEASE.md#omitted-material) · [Empty (source reference)](PUBLIC_RELEASE.md#omitted-material) · [Loading (source reference)](PUBLIC_RELEASE.md#omitted-material) · [Error (source reference)](PUBLIC_RELEASE.md#omitted-material) |
+| Public landing | [landing.png](../.runtime/studio-final/landing.png) |
+| Desktop shell | [Dark](../.runtime/studio-final/overview-dark-fixture.png) · [Light](../.runtime/studio-final/overview-light-fixture.png) |
+| Graph Studio | [Graph](../.runtime/studio-final/graph-fixture.png) |
+| Benchmark Laboratory | [Benchmark](../.runtime/studio-final/benchmark-fixture.png) |
+| Verification and escalation | [Verification](../.runtime/studio-final/verification-fixture.png) · [Escalation](../.runtime/studio-final/escalation-fixture.png) |
+| Evidence | [Retrieved evidence](../.runtime/studio-final/evidence-fixture.png) |
+| Resource Analytics | [Desktop](../.runtime/studio-final/resources-fixture.png) · [Mobile](../.runtime/studio-final/resources-mobile-fixture.png) |
+| Execution History | [Results](../.runtime/studio-final/history-fixture.png) · [Empty](../.runtime/studio-final/history-empty-fixture.png) · [Loading](../.runtime/studio-final/history-loading-fixture.png) · [Error](../.runtime/studio-final/history-error-fixture.png) |
 
 ### Routes and local startup
 
@@ -85,7 +85,7 @@ uv run --locked --extra nli python -m backend.app.main
 ```
 
 ```powershell
-Set-Location frontend
+Set-Location C:\dev\NeuroRoute\frontend
 npm.cmd ci
 $env:STUDIO_SESSION_KEY = node -e "process.stdout.write(require('node:crypto').randomBytes(32).toString('hex'))"
 npm.cmd run build

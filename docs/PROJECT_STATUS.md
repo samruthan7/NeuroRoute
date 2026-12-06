@@ -1,5 +1,29 @@
 # NeuroRoute project status
 
+## Final deployment readiness
+
+The Vercel landing is deployed. The local Windows-native production backend passed strict Supabase TLS validation and remains on loopback. The updated frontend and secure ngrok integration are prepared locally. The existing Vercel deployment still awaits the reviewed export and approved gateway activation. R6 performance acceptance remains open. [Operator checklist](DEPLOYMENT_GUIDE.md#final-operator-handoff) · [Hackathon submission](HACKATHON_SUBMISSION_GUIDE.md)
+
+The December 6 local run passed 16 frontend unit tests, 27 focused backend cases, seven Chromium cases, and the loopback portion of the release smoke from a clean export build. Three backend concurrency variants were outside the focused selection. The frozen dataset, trained models, benchmark artifacts and verification component checks matched the approved checkpoint. No checked development owner had learned-policy authorization. The live capability preview returned trained correctness estimates, and the recorded learned executions remain available for the demonstration.
+
+The fresh structured development fixture committed revision 1 with `larger_model` after `truncated_answer`. The 1.5B and 7B attempts emitted 16 and 42 tokens, respectively. The 7B attempt reported 7.86 s loading and 2.31 s generation. The executor recorded 13.27 s and abstained after the structural retry. The evidence development fixture committed revision 1 with `additional_retrieval` after `missing_answer_evidence`. Its extra MiniLM embedding took 2.46 s adapter wall time, and the revised check took 2.46 s. The executor recorded 12.83 s and abstained. These are development execution observations.
+
+The original deployment checklist names Stages 5 and 6. For the final handoff, Stages 7–15 below are reporting labels for the remaining acceptance work.
+
+| Stage | Acceptance work | Status |
+| --- | --- | --- |
+| 5 | Gateway authentication and Traffic Policy | Prepared locally. Adult account, policy enforcement and activation pending. |
+| 6 | Vercel upstream and secret configuration | Prepared locally. Production settings and redeploy pending. |
+| 7 | Hosted access control | Local owner isolation verified. Direct gateway and hosted checks pending. |
+| 8 | Hosted inference and persistence | Local real execution evidence available. Hosted checks pending. |
+| 9 | Hosted SSE, replay and cancellation | Local checks available. Hosted checks pending. |
+| 10 | Hosted quotas and logging | Limits and safe logging settings prepared. Dashboard application and checks pending. |
+| 11 | Component and routing demonstrations | Live local and recorded demonstrations. Learned execution requires an authorized owner. |
+| 12 | Verification, resources and escalation | Live local views and recorded development revisions. |
+| 13 | Frozen held-out evaluation | Readable public view prepared locally. Scientific R6 gate remains open. |
+| 14 | Reviewed frontend export and rollback | Local allowlisted export and runbook prepared. Upload pending approval. |
+| 15 | Hackathon handoff | Submission and demo scripts prepared. Hosted acceptance and submission pending. |
+
 ## Phase 6 release
 
 Phase 6 was authorized from the approved Phase 5B checkpoint. The release adds Windows-native operation, production configuration and quotas, private Compose definitions, validation workflows and release documentation. The native demo passed 181 consolidated backend tests and eight production-browser checks, including seven authenticated cases. Strict production database trust, Docker runtime validation and public publication clearance remain open. No hosted deployment has been made. [Phase 6 report](PHASE_6_REPORT.md)

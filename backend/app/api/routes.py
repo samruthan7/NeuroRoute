@@ -57,6 +57,7 @@ async def liveness() -> dict[str, str]:
 async def readiness(request: Request) -> JSONResponse:
     runs: Runs = request.app.state.runs
     ollama = runs.ollama
+    provider_registry = getattr(request.app.state, "provider_registry", None)
 
     async def database_ready() -> bool:
         try:
@@ -85,15 +86,21 @@ async def readiness(request: Request) -> JSONResponse:
             return False
 
     db, model = await asyncio.gather(database_ready(), models_ready())
+    cloud_ready = (
+        provider_registry.has_any_cloud_provider()
+        if provider_registry is not None
+        else False
+    )
     dispatcher = not ollama.marker.exists() or bool(
         ollama.inflight is not None and not ollama.inflight.done()
     )
-    ready = db and model and dispatcher and not runs.closing
+    ready = db and (cloud_ready or (model and dispatcher)) and not runs.closing
     return JSONResponse(
         {
             "status": "ready" if ready else "unready",
             "database": db,
             "ollama_models": model,
+            "cloud_providers": cloud_ready,
             "dispatcher": dispatcher,
         },
         status_code=200 if ready else 503,

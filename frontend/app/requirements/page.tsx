@@ -13,11 +13,11 @@ const requirements = [
 export const metadata = {title:'Technical evaluation | NeuroRoute'}
 export default function RequirementsPage() {
   return <main className="landing evaluation-public">
-    <header className="public-nav"><Brand/><Link className="button primary" href="/studio">Launch Studio</Link></header>
-    <div className="wrap evaluation-page stack"><div className="stack evaluation-header"><div className="eyebrow">SpectoV AI Track</div><h1>Technical evaluation</h1><p>Implementation and recorded evidence for the six compulsory requirements.</p></div>
+    <header className="public-nav"><Brand/><Link className="button primary" href="/">Open Assistant</Link></header>
+    <div className="wrap evaluation-page stack"><div className="stack evaluation-header"><div className="eyebrow">SpectoV AI Track · SNH-AI-02</div><h1>Technical evaluation</h1><p>Implementation, live assistant behavior, and preserved benchmark evidence for the six compulsory requirements.</p></div>
       <div className="requirement-grid">{requirements.map(([id,title,description,path,evidence])=><article key={id}>
-        <h2>{id} · {title}</h2><p>{description}</p><Link href={id==='R6'?'/evaluation':'/replay#guided-demo'}>{evidence}</Link>
-        <a href={'https://github.com/samruthan7/NeuroRoute/tree/1808184b9ff19d030cc61e3825c1abefdafaf41c/'+path}>Published implementation reference</a>
+        <h2>{id} · {title}</h2><p>{description}</p><Link href={id==='R6'?'/evaluation':'/archive#guided-demo'}>{evidence}</Link>
+        <a href={'https://github.com/samruthan7/NeuroRoute/tree/main/'+path}>Implementation reference ({path})</a>
       </article>)}</div>
     </div>
   </main>

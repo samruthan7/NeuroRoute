@@ -3,7 +3,7 @@
 Run the locked frontend and checks from PowerShell.
 
 ```powershell
-Set-Location frontend
+Set-Location C:\dev\NeuroRoute\frontend
 npm.cmd ci
 npm.cmd run lint
 npm.cmd run typecheck
