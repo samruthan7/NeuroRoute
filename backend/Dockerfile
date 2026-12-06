@@ -10,9 +10,11 @@ COPY artifacts/phase2b/models-v1 artifacts/phase2b/models-v1
 RUN cd artifacts/phase2b/models-v1 && sha256sum --check SHA256SUMS
 
 FROM python:3.12.14-slim
-ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 NEUROROUTE_MODE=container
+ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 NEUROROUTE_MODE=container PGSSLROOTCERT=/etc/ssl/certs/ca-certificates.crt
 WORKDIR /app
+COPY backend/certs/supabase-root-2021.crt /usr/local/share/ca-certificates/supabase-root-2021.crt
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/* \
+    && update-ca-certificates \
     && groupadd --gid 10001 neuroroute && useradd --uid 10001 --gid 10001 --no-create-home neuroroute && install -d -o 10001 -g 10001 /app/.runtime
 COPY --from=dependencies /app/.venv .venv
 COPY backend/__init__.py backend/__init__.py
