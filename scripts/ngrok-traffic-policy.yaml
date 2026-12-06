@@ -1,0 +1,52 @@
+on_http_request:
+  - expressions:
+      - "req.url.scheme != 'https'"
+    actions:
+      - type: custom-response
+        config:
+          status_code: 403
+          body: '{"detail":"https_required"}'
+  - actions:
+      - type: basic-auth
+        config:
+          enforce: true
+          credentials:
+            - "neuroroute-studio:${secrets.get('neuroroute', 'studio-gateway-password')}"
+  - expressions:
+      - >-
+        !((req.method == 'GET' && req.url.path.matches('^/(healthz|readyz|api/v1/(session|components|system/(resources|nli)|models/status|routing/policies|graphs|evidence|benchmarks/[a-f0-9-]{36}|graphs/[a-f0-9-]{36}(/(nodes|telemetry|verification|retrieval|events))?|runs/[a-f0-9-]{36}(/(routing|telemetry))?))$')) ||
+        (req.method == 'POST' && req.url.path.matches('^/api/v1/(graphs/(compile|execute|[a-f0-9-]{36}/cancel)|routing/preview|runs|evidence)$')))
+    actions:
+      - type: custom-response
+        config:
+          status_code: 404
+          body: '{"detail":"not_found"}'
+  - expressions:
+      - >-
+        !hasReqHeader('X-Neuroroute-Owner-Authorization') ||
+        size(getReqHeader('X-Neuroroute-Owner-Authorization')) != 1 ||
+        !getReqHeader('X-Neuroroute-Owner-Authorization')[0].matches('^Bearer [A-Za-z0-9_-]{43}$')
+    actions:
+      - type: custom-response
+        config:
+          status_code: 401
+          body: '{"detail":"owner_bearer_required"}'
+  - actions:
+      - type: rate-limit
+        config:
+          name: NeuroRoute gateway
+          algorithm: sliding_window
+          capacity: 120
+          rate: 60s
+          bucket_key:
+            - "req.url.path.endsWith('/cancel') ? 'cancel' : 'api'"
+      - type: remove-headers
+        config:
+          headers: [authorization]
+      - type: add-headers
+        config:
+          headers:
+            authorization: "${getReqHeader('X-Neuroroute-Owner-Authorization')[0]}"
+      - type: remove-headers
+        config:
+          headers: [x-neuroroute-owner-authorization, ngrok-skip-browser-warning]

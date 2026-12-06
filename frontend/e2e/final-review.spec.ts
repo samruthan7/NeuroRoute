@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { createCipheriv, randomBytes } from 'node:crypto'
 import { expect, test, type Page } from '@playwright/test'
 
@@ -6,11 +7,18 @@ const timestamp = '2026-12-05T10:00:00Z'
 const captures = '../.runtime/studio-final'
 
 async function fixtureSession(page:Page) {
+  const origin = 'http://localhost:3100'
+  if (process.env.STUDIO_FIXTURE_LIVE_AUTH === '1') {
+    const token = readFileSync('../.runtime/isolation-a.token','utf8').trim()
+    const response = await page.request.post('/api/session',{headers:{Origin:origin},data:{token}})
+    expect(response.status()).toBe(200)
+    return
+  }
   const key = Buffer.from(process.env.STUDIO_PLAYWRIGHT_SESSION_KEY!, 'hex')
   const nonce = randomBytes(12)
   const cipher = createCipheriv('aes-256-gcm', key, nonce)
   const ciphertext = Buffer.concat([cipher.update(JSON.stringify({token:'a'.repeat(43),expires:Date.now()+60000})),cipher.final()])
-  await page.context().addCookies([{name:'neuroroute_session',value:Buffer.concat([nonce,cipher.getAuthTag(),ciphertext]).toString('base64url'),url:'http://localhost:3100',httpOnly:true}])
+  await page.context().addCookies([{name:'neuroroute_session',value:Buffer.concat([nonce,cipher.getAuthTag(),ciphertext]).toString('base64url'),url:origin,httpOnly:true}])
 }
 
 test('production Studio visual review with synthetic workspace data',async ({page})=>{
@@ -33,6 +41,7 @@ test('production Studio visual review with synthetic workspace data',async ({pag
     const url = new URL(route.request().url())
     if (url.pathname.endsWith('/events')) return route.fulfill({contentType:'text/event-stream',
       body:events.map((event,index)=>'id: '+(index+1)+'\ndata: '+JSON.stringify({...event,sequence:index+1,graph_id:id,created_at:timestamp})+'\n\n').join('')})
+    if (url.pathname.endsWith('/telemetry')) return route.fulfill({json:{events:[{kind:'graph.abstained',payload:{wall_ms:42,verification:{decision:{action:'ABSTAIN'}}}}]}})
     if (url.pathname.endsWith('/resources')) return route.fulfill({json:{
       scope:'host',sampled_at:timestamp,cpu_percent:14.2,ram_percent:39,ram_available_bytes:8589934592,
       gpu_utilization_percent:0,gpu_memory_mib:384,gpu_memory_total_mib:8192,gpu_memory_percent:4.6875,gpu_temperature_c:null,

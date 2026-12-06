@@ -59,10 +59,27 @@ export async function backend(path: string, token: string, init: RequestInit = {
   validateRuntime()
   const upstream = configuredOrigin('NEUROROUTE_API_ORIGIN', 'http://127.0.0.1:8000')
   const headers = new Headers(init.headers)
-  headers.set('Authorization', 'Bearer ' + token)
-  if (upstream.protocol === 'https:' && process.env.STUDIO_ACCESS_CLIENT_ID && process.env.STUDIO_ACCESS_CLIENT_SECRET) {
+  for (const name of ['X-NeuroRoute-Owner-Authorization', 'ngrok-skip-browser-warning',
+    'CF-Access-Client-Id', 'CF-Access-Client-Secret']) headers.delete(name)
+  const owner = 'Bearer ' + token
+  const password = process.env.STUDIO_NGROK_PASSWORD
+  if (password) {
+    headers.set('Authorization', 'Basic ' + Buffer.from('neuroroute-studio:' + password).toString('base64'))
+    headers.set('X-NeuroRoute-Owner-Authorization', owner)
+    headers.set('ngrok-skip-browser-warning', '1')
+  } else {
+    headers.set('Authorization', owner)
+  }
+  if (process.env.STUDIO_ACCESS_CLIENT_ID && process.env.STUDIO_ACCESS_CLIENT_SECRET) {
     headers.set('CF-Access-Client-Id', process.env.STUDIO_ACCESS_CLIENT_ID)
     headers.set('CF-Access-Client-Secret', process.env.STUDIO_ACCESS_CLIENT_SECRET)
   }
-  return fetch(upstream.origin + path, { ...init, headers, cache: 'no-store', redirect: 'error' })
+  const target = new URL(upstream.origin + path)
+  if (!path.startsWith('/') || target.origin !== upstream.origin) throw new Error('Invalid backend path')
+  const response = await fetch(target, { ...init, headers, cache: 'no-store', redirect: 'error' })
+  if (password && /^basic\b/i.test(response.headers.get('WWW-Authenticate') ?? '')) {
+    await response.body?.cancel()
+    throw new Error('Studio gateway authentication failed')
+  }
+  return response
 }

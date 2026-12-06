@@ -45,6 +45,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             ) as client:
                 ollama = Ollama(config, client, guard.marker)
                 database = Database(config)
+                if config.neuroroute_mode == "production":
+                    tls_version = await database.production_tls_version()
+                    logging.getLogger(__name__).info(
+                        "Production database TLS verified. PostgreSQL protocol %s.",
+                        tls_version,
+                    )
                 app.state.database = database
                 if config.neuroroute_mode != "development":
                     app.state.write_limit = WriteLimit()

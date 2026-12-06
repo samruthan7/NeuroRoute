@@ -39,9 +39,22 @@ async function proxy(request: NextRequest, context: { params: Promise<{ path: st
       signal: streaming ? request.signal : AbortSignal.any([request.signal, AbortSignal.timeout(125000)]),
     })
     const contentType = upstream.headers.get('content-type') ?? 'application/json'
-    return new Response(upstream.body, { status: upstream.status, headers: {
+    const expectedType = streaming && upstream.ok ? 'text/event-stream' : 'application/json'
+    if (contentType.split(';', 1)[0].trim().toLowerCase() !== expectedType) {
+      await upstream.body?.cancel()
+      if (upstream.status === 429) {
+        return Response.json({ detail: 'rate_limited' }, { status: 429, headers: { 'Cache-Control': 'no-store' } })
+      }
+      throw new Error('Unexpected backend response')
+    }
+    const responseHeaders = new Headers({
       'Content-Type': contentType, 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff', 'X-Accel-Buffering': 'no',
-    } })
+    })
+    const retryAfter = upstream.headers.get('retry-after')
+    if (upstream.status === 429 && retryAfter && /^\d{1,5}$/.test(retryAfter)) {
+      responseHeaders.set('Retry-After', retryAfter)
+    }
+    return new Response(upstream.body, { status: upstream.status, headers: responseHeaders })
   } catch {
     return Response.json({ detail: 'backend_unavailable' }, { status: 503 })
   }

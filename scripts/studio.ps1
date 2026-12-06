@@ -1,5 +1,5 @@
 param(
-  [Parameter(Mandatory)][ValidateSet('preflight','backend','frontend','health')]
+  [Parameter(Mandatory)][ValidateSet('preflight','backend','backend-production','frontend','health')]
   [string]$Action
 )
 $ErrorActionPreference = 'Stop'
@@ -27,8 +27,27 @@ try {
       uv run --locked --extra nli python scripts/release_integrity.py --nli
     }
     'backend' {
+      if (Test-Path -LiteralPath .env.production) {
+        throw 'Use backend-production with the installed local production profile.'
+      }
       if (-not $env:NEUROROUTE_MODE) { $env:NEUROROUTE_MODE = 'demo' }
       uv run --locked --extra nli python -m backend.app.main
+    }
+    'backend-production' {
+      if (-not (Test-Path -LiteralPath .env.production -PathType Leaf)) {
+        throw 'Install the protected .env.production profile before starting.'
+      }
+      foreach ($name in 'DATABASE_URL','PGSSLROOTCERT','NEUROROUTE_MODE','MIGRATION_DATABASE_URL','PGHOSTADDR','PGSERVICE') {
+        if (Test-Path "Env:$name") {
+          throw "Start production in a fresh shell without an inherited $name."
+        }
+      }
+      $env:NEUROROUTE_MODE = 'production'
+      try {
+        uv run --locked --extra nli --env-file .env.production python -m backend.app.main
+      } finally {
+        Remove-Item Env:NEUROROUTE_MODE -ErrorAction SilentlyContinue
+      }
     }
     'frontend' {
       Set-Location frontend

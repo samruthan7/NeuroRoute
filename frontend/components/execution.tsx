@@ -4,6 +4,7 @@ import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { MotionConfig, motion } from 'motion/react'
+import { Activity, ArrowRight, GitBranch, Radio } from 'lucide-react'
 import { api, post, seconds } from '@/lib/client'
 import { accepted, record, terminal, type JournalEvent } from '@/lib/contracts'
 import { revisions } from '@/lib/journal'
@@ -17,7 +18,9 @@ const asRecord = (value:unknown) => record.safeParse(value).data ?? {}
 const numeric = (value:unknown) => typeof value === 'number' ? value : undefined
 function EventList({items}: {items:JournalEvent[]}) {
   if (!items.length) return <Empty>No matching journal events recorded.</Empty>
-  return <ol className="event-list">{items.map((event)=><li key={event.sequence}><div><strong>{event.kind}</strong><time>{new Date(event.created_at).toLocaleTimeString()}</time></div><Details title="Event details" value={event.payload}/></li>)}</ol>
+  return <ol className="event-list">{items.map((event)=><li key={event.sequence} data-kind={event.kind}><div><strong>{event.kind}</strong><time>{new Date(event.created_at).toLocaleTimeString()}</time></div>
+    {event.node_id && <code>{event.node_id}</code>}{typeof event.payload.reason==='string' && <p>{event.payload.reason.replaceAll('_',' ')}</p>}
+    <Details title="Event details" value={event.payload}/></li>)}</ol>
 }
 function Outcome({event, verified}: {event?:JournalEvent; verified:boolean}) {
   if (!event) return <p role="status">Awaiting the recorded outcome.</p>
@@ -65,20 +68,25 @@ export function Execution({id,section}: {id:string;section:string}) {
   const verification = journal.filter((event)=>event.kind.startsWith('verification.'))
   const escalation = journal.filter((event)=>event.kind.startsWith('escalation.') || ['graph.revised','graph.cancelled'].includes(event.kind))
   const state = cancel.data?.status ?? outcome?.kind.slice(6) ?? query.data.status
-  return <div className="stack"><section className="panel execution-strip"><div><span className="eyebrow">Execution</span><code>{id}</code></div><Label value={state}/><span role="status">{connection}</span>
+  return <div className="stack execution-workspace"><section className="panel execution-strip"><div><span className="eyebrow">Execution</span><code>{id}</code></div><Label value={state}/><span className="execution-connection" role="status"><Radio size={15}/>{connection}</span>
     {!terminal.has(state) && <button disabled={cancel.isPending} onClick={()=>cancel.mutate()}>Cancel execution</button>}
     {outcome && <button onClick={()=>exportSummary(id,current.graph.family,current.graph.revision,outcome)}>Export summary</button>}
     <Link className="button" href={studioUrl('history',id)}>History</Link>
   </section>{cancel.error && <Failure error={cancel.error}/>}
+  <nav className="execution-tabs" aria-label="Execution inspection">
+    {([['graph','Graph'],['routing','Routing'],['verification','Verification'],['escalation','Escalation'],['resources','Resources']] as const).map(([key,label])=><Link key={key} href={studioUrl(key,id)} aria-current={section===key?'page':undefined}>{label}</Link>)}
+    <Link href={studioUrl('playground',id)}>Open in Playground</Link>
+  </nav>
   {section === 'graph' && <><section className="panel stack"><div className="row"><div><h2>{selected.graph.family} graph</h2><p>Current revision {current.graph.revision} · {selected.states.size}/{selected.graph.nodes.length} nodes with journal activity</p></div>
     <label>Graph revision<select value={revision ?? 'latest'} onChange={(event)=>setRevision(event.target.value==='latest' ? undefined : Number(event.target.value))}><option value="latest">Current revision</option>{versions.map((item)=><option key={item.graph.revision} value={item.graph.revision}>Revision {item.graph.revision}</option>)}</select></label></div>
     <Diagram definition={selected.graph} states={selected.states}/></section>
-    <section className="panel"><h2>Final answer</h2><Outcome event={outcome} verified={current.graph.verify_answer}/></section></>}
+    <div className="split graph-results"><section className="panel stack"><h2>Final answer</h2><Outcome event={outcome} verified={current.graph.verify_answer}/></section>
+    <section className="panel stack"><h2 className="icon-heading"><Activity size={18}/> Execution timeline</h2><p>Latest recorded events from the execution journal.</p><EventList items={journal.slice(-8)}/></section></div></>}
   {section === 'routing' && <Routing value={query.data.routing}/>}
   {section === 'verification' && <><section className="panel stack"><h2>Verification findings</h2><p>Structural validity and factual correctness are separate checks. Numerical answer reliability is unset. Semantic acceptance is disabled. A withheld answer may still be correct.</p>
     <Outcome event={outcome} verified={current.graph.verify_answer}/><EventList items={verification}/></section>
     {current.graph.family === 'evidence' && <RetrievalInspector id={id} active={!terminal.has(state)}/>}</>}
-  {section === 'escalation' && <section className="panel stack"><h2>Escalation journal</h2><p>Initial route {versions[0].graph.family}. Current revision {current.graph.revision}. A structural improvement can remain unverified.</p><EventList items={escalation}/><Outcome event={outcome} verified={current.graph.verify_answer}/></section>}
+  {section === 'escalation' && <section className="panel stack"><h2>Escalation journal</h2><div className="revision-path">{versions.map(({graph},index)=><div key={graph.revision}>{index>0 && <ArrowRight size={16}/>}<Link href={studioUrl('graph',id)}><GitBranch size={16}/> Revision {graph.revision} · {graph.family}</Link></div>)}</div><p>A structural improvement can remain unverified.</p><EventList items={escalation}/><Outcome event={outcome} verified={current.graph.verify_answer}/></section>}
   {section === 'resources' && <ResourceEvents journal={journal} outcome={outcome}/>}
   </div>
 }
@@ -89,6 +97,10 @@ export function Routing({value}: {value:unknown}) {
   return <section className="panel stack"><h2>Routing decision</h2><p>Correctness estimates describe candidate routes. Calibrated answer confidence is unavailable.</p>
   <div className="fact-grid"><div><span>Selected component</span><strong>{String(decision.selected ?? routing.selected ?? 'Unavailable')}</strong></div><div><span>Policy</span><strong>{String(routing.policy ?? routing.mode ?? 'Unavailable')}</strong></div><div><span>Policy record version</span><strong>{String(routing.version ?? 'Unavailable')}</strong></div></div>
   {typeof decision.explanation === 'string' && <p>{decision.explanation}</p>}
+  {Object.values(candidates).some(item=>typeof asRecord(item).correctness==='number') && <ul className="distribution candidate-scores">{Object.entries(candidates).flatMap(([key,item])=>{
+    const score = numeric(asRecord(item).correctness)
+    return score===undefined || score<0 || score>1 ? [] : [<li key={key}><span>{key}</span><strong>{(score*100).toFixed(1)}%</strong><progress max={1} value={score} aria-label={key+' predicted route correctness'}/></li>]
+  })}</ul>}
   {Object.keys(candidates).length > 0 && <div className="table-scroll"><table><caption>Predicted candidate values</caption><thead><tr>{['Component','Eligible','Correctness estimate','Latency','Utility','Compute proxy','Budget feasible','Model switch','Reason codes'].map((heading)=><th key={heading}>{heading}</th>)}</tr></thead><tbody>{Object.entries(candidates).map(([key,item])=>{
     const candidate = asRecord(item)
     return <tr key={key}><th scope="row">{key}</th><td>{String(candidate.eligible ?? 'Unavailable')}</td><td>{String(candidate.correctness ?? 'Unavailable')}</td><td>{seconds(numeric(candidate.latency))}</td><td>{String(candidate.utility ?? 'Unavailable')}</td><td>{String(candidate.compute ?? 'Unavailable')}</td><td>{String(candidate.budget_feasible ?? 'Unavailable')}</td><td>{String(candidate.switch_required ?? 'Unavailable')}</td><td>{Array.isArray(candidate.reason_codes) ? candidate.reason_codes.join(', ') : 'Unavailable'}</td></tr>
@@ -104,19 +116,45 @@ function ResourceEvents({journal,outcome}: {journal:JournalEvent[];outcome?:Jour
     })) : []
   })
   const start = journal.find((event)=>event.kind==='graph.started')
+  const created = journal.find((event)=>event.kind==='graph.created')
   const interval = start && outcome ? Date.parse(outcome.created_at)-Date.parse(start.created_at) : undefined
+  const persistedWall = created && outcome ? Date.parse(outcome.created_at)-Date.parse(created.created_at) : undefined
   const strong = attempts.filter(({timing})=>timing.model==='qwen2.5:7b' && timing.provider_request_dispatched===true).length
   const observedTokens = (field:string) => {
     const values = attempts.flatMap(({timing})=>typeof timing[field] === 'number' ? [timing[field]] : [])
     return values.length ? values.reduce((sum,value)=>sum+value,0)+' ('+values.length+' observed attempts)' : 'Unavailable'
   }
+  const stages = [
+    ['Provider model load','load_ns'],
+    ['Provider prompt evaluation','prefill_ns'],
+    ['Provider generation','generation_ns'],
+  ].map(([label,field]) => {
+    const observed = attempts.flatMap(({timing}) => typeof timing[field] === 'number' ? [timing[field] / 1e6] : [])
+    return {label, count:observed.length, ms:observed.reduce((sum,value) => sum+value,0)}
+  })
+  const maxStage = Math.max(1,...stages.map(({ms})=>ms))
+  const checks = journal.filter((event)=>event.kind==='verification.completed').flatMap((event)=>{
+    const findings = event.payload.findings
+    return Array.isArray(findings) ? findings.flatMap((finding)=>{
+      const value = numeric(asRecord(finding).wall_ms)
+      return value === undefined ? [] : [value]
+    }) : []
+  })
   return <section className="panel stack"><h2>Execution resource measurements</h2>
   <div className="fact-grid">
+    <div><span>Persisted graph lifetime · creation to outcome</span><strong>{seconds(persistedWall)}</strong></div>
     <div><span>Journal interval · first start to outcome</span><strong>{seconds(interval)}</strong></div>
     <div><span>Final executor wall time</span><strong>{seconds(numeric(outcome?.payload.wall_ms))}</strong></div>
     <div><span>Observed input tokens</span><strong>{observedTokens('input_tokens')}</strong></div>
     <div><span>Observed output tokens</span><strong>{observedTokens('output_tokens')}</strong></div>
-    <div><span>Observed Qwen 7B dispatches</span><strong>{strong}</strong></div>
+    <div><span>Observed Qwen 7B dispatches</span><strong>{attempts.length ? strong : 'Unavailable'}</strong></div>
+    <div><span>Observed verification wall time</span><strong>{checks.length ? checks.reduce((sum,value)=>sum+value,0).toFixed(2)+' ms' : 'Unavailable'}</strong></div>
+  </div>
+  <div className="timing-chart" aria-label="Observed provider durations">
+    {stages.map(({label,count,ms})=><div key={label}>
+      <span>{label}</span><strong>{count ? seconds(ms) : 'Unavailable'}</strong>
+      {count > 0 && <progress aria-label={label} max={maxStage} value={ms}/>}
+    </div>)}
   </div>
   {attempts.length > 0 && <div className="table-scroll"><table><caption>Recorded provider and adapter attempts</caption>
     <thead><tr>{['Node','Model','Wall time','Provider load','Input tokens','Output tokens','Generation tokens/s'].map((field)=><th key={field}>{field}</th>)}</tr></thead>
@@ -124,7 +162,7 @@ function ResourceEvents({journal,outcome}: {journal:JournalEvent[];outcome?:Jour
       <td>{seconds(numeric(timing.wall_ms))}</td><td>{seconds(typeof timing.load_ns==='number'?timing.load_ns/1e6:undefined)}</td>
       <td>{String(timing.input_tokens ?? 'Unavailable')}</td><td>{String(timing.output_tokens ?? 'Unavailable')}</td>
       <td>{typeof timing.generation_tokens_per_second==='number' ? timing.generation_tokens_per_second.toFixed(1) : 'Unavailable'}</td></tr>)}</tbody></table></div>}
-  <p>Component timings can overlap. The journal interval includes revisions. Model observations and component timing records are available below.</p>
+  <p>Provider bars sum measured attempts. Timings can overlap and the journal interval includes revisions. Tokens and strong-model dispatches are compute proxies. Energy and monetary cost are unavailable.</p>
   <EventList items={measured}/>
   <Link href="/studio/benchmark">Explore historical measurements</Link></section>
 }

@@ -59,6 +59,18 @@ class Database:
             row = await cursor.fetchone()
         return bool(row and row["ready"])
 
+    async def production_tls_version(self) -> str:
+        async with self.transaction() as connection:
+            cursor = await connection.execute("""
+                SELECT version FROM pg_catalog.pg_stat_ssl
+                WHERE pid = pg_backend_pid() AND ssl
+            """)
+            row = await cursor.fetchone()
+            version = row["version"] if row else None
+            if connection.pgconn.ssl_in_use and version in ("TLSv1.2", "TLSv1.3"):
+                return str(version)
+        raise RuntimeError("Production requires TLS on both database connection legs")
+
     async def create_run(
         self,
         owner: UUID,

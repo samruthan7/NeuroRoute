@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useQuery } from '@tanstack/react-query'
 import dynamic from 'next/dynamic'
+import { Braces, GitBranch, Play, SlidersHorizontal } from 'lucide-react'
 import { api, post } from '@/lib/client'
 import { accepted, budget, evidence, graph, policies, runAccepted, type Graph } from '@/lib/contracts'
 import { examples, type Example } from '@/lib/examples'
@@ -24,7 +25,8 @@ export function Playground() {
   const documents = useQuery({queryKey:['evidence',0],queryFn:({signal})=>api('evidence',evidence,{signal})})
   const learned = policy.data?.some((item)=>item.mode === 'learned' && item.authorized && item.available)
   const explicit = mode.startsWith('fixed-')
-  return <div className="split"><section className="panel stack">
+  return <div className="playground-workbench"><section className="panel stack task-composer">
+    <div className="workbench-title"><Braces size={19}/><div><h2>Task composer</h2><p>Choose an example or define a task and its execution budget.</p></div></div>
     <label>Illustrative example<select defaultValue="" onChange={(event)=>{
       const next = examples[Number(event.target.value) - 1]
       setExample(next); setMode(next?.mode ?? 'capability'); setFormVersion((value)=>value+1); setPreview(undefined)
@@ -74,7 +76,9 @@ export function Playground() {
       } catch (failure) { setError(failure) }
       finally { lock.current = false; setPending('') }
     }}>
-      <label>Task<textarea name="task" rows={5} maxLength={768} required defaultValue={example?.text}/></label>
+      <label>Task<textarea name="task" rows={6} maxLength={768} required defaultValue={example?.text} placeholder="Describe the computation, question, or evidence request."/></label>
+      <div className="composer-settings stack">
+      <h3><SlidersHorizontal size={16}/> Execution settings</h3>
       <label>Execution policy<select value={mode} onChange={(event)=>setMode(event.target.value)}><option value="capability">Capability routing · graph</option><option value="fixed-fast">Fixed Qwen 1.5B · direct run</option><option value="fixed-strong">Fixed Qwen 7B · direct run</option>{learned && <option value="learned">Learned routing · authorized graph</option>}</select></label>
       <div className="form-grid"><label>Deadline (seconds)<input type="number" name="deadline" min="0.1" max="120" step="0.1" defaultValue={example?.deadline ?? 90} required/></label>
       <label>Output token cap<input type="number" name="tokens" min="1" max={explicit ? 256 : 512} defaultValue={example?.tokens ?? 256} required/></label>
@@ -92,8 +96,13 @@ export function Playground() {
         <label>Required JSON fields (comma-separated)<input name="fields"/></label>
         <div className="form-grid"><label>Retrieval retry tokens<input name="retrieval" type="number" min="0" max="255" defaultValue="0"/></label><label>Larger-model retry tokens<input name="reserve" type="number" min="0" max="255" defaultValue="0"/></label></div>
       </details></>}
+      </div>
       {error != null && <Failure error={error}/>}
-      <div className="actions">{!explicit && <button value="compile" disabled={Boolean(pending)}>Compile graph</button>}<button className="primary" value="execute" disabled={Boolean(pending)}>{pending ? 'Submitting…' : 'Execute'}</button></div>
+      <div className="actions composer-actions">{!explicit && <button value="compile" disabled={Boolean(pending)}><GitBranch size={16}/> Compile graph</button>}<button className="primary" value="execute" disabled={Boolean(pending)}><Play size={16}/>{pending ? 'Submitting…' : 'Execute'}</button></div>
     </form>
-  </section><section className="panel stack"><h2>Compilation preview</h2>{preview ? <Diagram definition={preview} states={new Map()}/> : <p>{explicit ? 'Direct runs use a fixed component and return run telemetry.' : 'Compile to inspect the graph selected by the backend before dispatch.'}</p>}</section></div>
+  </section><section className="panel stack preview-workbench"><div className="workbench-title"><GitBranch size={19}/><div><h2>Compilation preview</h2><p>Selected components and dependencies before execution.</p></div></div>
+    {preview ? <><div className="actions">{[...new Set(preview.nodes.flatMap(node=>node.component ? [node.component] : []))].map(component=><span className="badge" key={component}>{component}</span>)}</div><Diagram definition={preview} states={new Map()}/></>
+      : <div className="preview-empty"><GitBranch size={33}/><p>{explicit ? 'Direct runs use a fixed component and return run telemetry.' : 'Compile to inspect the graph selected by the backend before dispatch.'}</p></div>}
+    <ol className="workbench-steps"><li><strong>Compose</strong><span>Define task and constraints.</span></li><li><strong>Dispatch</strong><span>Watch node events in Graph Studio.</span></li><li><strong>Inspect</strong><span>Read the final output, verification and measured attempts.</span></li></ol>
+  </section></div>
 }

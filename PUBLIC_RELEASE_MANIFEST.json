@@ -57,9 +57,9 @@
     },
     {
       "path": "README.md",
-      "bytes": 6823,
-      "sha256": "0831dd957c74f2f3d091122153c672ccbc73319a38a0ef9b21e70c73bb447bca",
-      "provenance": "public adaptation"
+      "bytes": 4652,
+      "sha256": "b4a5be5924039b26d1ad3aebae4621869fe3317dd30dd4a63054538cf47b2db7",
+      "provenance": "reviewed release update"
     },
     {
       "path": "alembic.ini",
@@ -831,9 +831,9 @@
     },
     {
       "path": "backend/app/main.py",
-      "bytes": 5516,
-      "sha256": "86436dae5fd216ef31acfb3833539cd6bf95fcfa7765bf158d33869e6eab0279",
-      "provenance": "unchanged"
+      "bytes": 5710,
+      "sha256": "577fc763c48f331cbaef6184797e6ee33f541ff1792e1f60331ebd2c8c7a3eae",
+      "provenance": "reviewed release update"
     },
     {
       "path": "backend/app/persistence/admin.py",
@@ -849,9 +849,9 @@
     },
     {
       "path": "backend/app/persistence/database.py",
-      "bytes": 11057,
-      "sha256": "cf659e08ee0316a279bf8dda83fb21041d7dff690d6588335b4f29e0c8e92670",
-      "provenance": "unchanged"
+      "bytes": 11372,
+      "sha256": "34b4cb3bc06c1087a05f0ba9099b10d346f43bfc2e97f9cd9faee25274da4e63",
+      "provenance": "reviewed release update"
     },
     {
       "path": "backend/app/persistence/graphs.py",
@@ -1239,15 +1239,15 @@
     },
     {
       "path": "docs/DEMO_GUIDE.md",
-      "bytes": 4149,
-      "sha256": "fb26030aca30b408660eb56fd2e9c8d7c7c306cec371c275d7a3d249935e13f9",
-      "provenance": "unchanged"
+      "bytes": 8755,
+      "sha256": "3c28ae34dc569f76863fadfd82a61fbad004e8dce228d741fb636381f7e50ae5",
+      "provenance": "reviewed release update"
     },
     {
       "path": "docs/DEPLOYMENT_GUIDE.md",
-      "bytes": 6664,
-      "sha256": "2d46dddbe95d461253541caa456ef077e057a3e98fa348e37c57186ac829efa8",
-      "provenance": "public adaptation"
+      "bytes": 19375,
+      "sha256": "0e7c51441559508ca6685f19ace2d2b29cfaa06dcee7c3f9eb13323df2f60672",
+      "provenance": "reviewed release update"
     },
     {
       "path": "docs/ESCALATION_POLICY.md",
@@ -1305,9 +1305,9 @@
     },
     {
       "path": "docs/HACKATHON_SUBMISSION_GUIDE.md",
-      "bytes": 2100,
-      "sha256": "74a0e4b8c57f0aacfc380545294744eb0b92511913bc34c9e8ea922179bf1bcb",
-      "provenance": "unchanged"
+      "bytes": 5447,
+      "sha256": "99705545936b786c2e7e85f66b8a7d3f89982f3c5acaced5de3b8da4d44e8702",
+      "provenance": "reviewed release update"
     },
     {
       "path": "docs/IMPLEMENTATION_PLAN.md",
@@ -1490,6 +1490,18 @@
       "provenance": "public adaptation"
     },
     {
+      "path": "docs/images/evaluation-redesign.png",
+      "bytes": 181338,
+      "sha256": "94210ee2182b73719c1d8645ec0083e24b48e3bb7f47ea41f764c2df071098ad",
+      "provenance": "reviewed release update"
+    },
+    {
+      "path": "docs/images/landing-redesign.png",
+      "bytes": 203572,
+      "sha256": "45a6808b9030df2f88ddd8d812f6f49d636c9e1347d20b464fc50b4c75f5c180",
+      "provenance": "reviewed release update"
+    },
+    {
       "path": "docs/images/phase5b/landing.png",
       "bytes": 130655,
       "sha256": "fc6d17b9e2e3a1a1d7b74113da90a4f3998ebb6cc6fcc4e41c88928e2e17ba8d",
@@ -1509,9 +1521,9 @@
     },
     {
       "path": "frontend/.env.studio.example",
-      "bytes": 344,
-      "sha256": "8d2e7b0a1673ab7d3cfa213494fe726de7eafbfaa83bf98fd80a6c4d0a7c12af",
-      "provenance": "unchanged"
+      "bytes": 359,
+      "sha256": "cc7ce3dbb2d69d575d767e012e5b6dfd734c5e2a46a1bb5efd6b975c3c5ec270",
+      "provenance": "reviewed release update"
     },
     {
       "path": "frontend/Dockerfile",
@@ -1533,15 +1545,27 @@
     },
     {
       "path": "frontend/app/api/studio/[...path]/route.ts",
-      "bytes": 3017,
-      "sha256": "7e59dab5ed0bab2a95b047911fafcab4c9fc95a84030ef32accfa1aaf6f801d6",
-      "provenance": "unchanged"
+      "bytes": 3651,
+      "sha256": "bfd92df2af1f60c624518634e1693f2d9130ccbd799d932ca9b1042b7dbb4e0c",
+      "provenance": "reviewed release update"
+    },
+    {
+      "path": "frontend/app/evaluation/page.tsx",
+      "bytes": 6885,
+      "sha256": "b06221c092c34fdeb35cdd2a669c92626857f612d8e0dba5a6c668025e58c72a",
+      "provenance": "reviewed release update"
+    },
+    {
+      "path": "frontend/app/interface.css",
+      "bytes": 19476,
+      "sha256": "08afcbe0c44eb230402398f9103a169f76ebea25d7fe192485e218a6ddb89e73",
+      "provenance": "reviewed release update"
     },
     {
       "path": "frontend/app/layout.tsx",
-      "bytes": 401,
-      "sha256": "ce4cb94b7d26d548f026b96e5032aa1da81fb47098d5ec3e89e390bbcae320bc",
-      "provenance": "unchanged"
+      "bytes": 420,
+      "sha256": "6b2ae777b351a0010373feb640e08cac4c82bd4fffd0728208b968ee66e35fda",
+      "provenance": "reviewed release update"
     },
     {
       "path": "frontend/app/login/page.tsx",
@@ -1551,15 +1575,15 @@
     },
     {
       "path": "frontend/app/page.tsx",
-      "bytes": 3759,
-      "sha256": "30ae5eda796bbbed20684305bf608cf9d162fa1b6aee7f73f0aba8c7ddc75604",
-      "provenance": "unchanged"
+      "bytes": 6070,
+      "sha256": "1b64d69c486925ffbe28ead49a84a41a9ec55256e7cdf8b7e0d99579d8fc2ec5",
+      "provenance": "reviewed release update"
     },
     {
       "path": "frontend/app/studio.css",
-      "bytes": 10064,
-      "sha256": "2b7ed0edd528f5b2a9d4b1acece6deaec57af46f59d1bac0a94a183376a3a0fd",
-      "provenance": "unchanged"
+      "bytes": 10968,
+      "sha256": "ac875e6949a89453838a85ce84f551e2abaca154a1929333ba4cc89cdfd01ec1",
+      "provenance": "reviewed release update"
     },
     {
       "path": "frontend/app/studio/[section]/page.tsx",
@@ -1593,63 +1617,69 @@
     },
     {
       "path": "frontend/components/brand.tsx",
-      "bytes": 471,
-      "sha256": "2e064e46fd8c13db409419704ae51e97a6b928b7fd86c111bc2faf1afcb87421",
-      "provenance": "unchanged"
+      "bytes": 535,
+      "sha256": "cde613cb6c398298d60c042d6dbecb25480d6e682ebf21409f28a42d17571ccf",
+      "provenance": "reviewed release update"
     },
     {
       "path": "frontend/components/diagram.tsx",
-      "bytes": 2906,
-      "sha256": "4618b06eeadb3234c6af5f96449f0f39b1e079929e8ed6a019b05600f4ce5d68",
-      "provenance": "unchanged"
+      "bytes": 5044,
+      "sha256": "dac0235d8733e5858d0e81e32a2b4aa48dbdefa82555af1760a196c87a16df2c",
+      "provenance": "reviewed release update"
     },
     {
       "path": "frontend/components/execution.tsx",
-      "bytes": 12932,
-      "sha256": "1b24e61acf76b41865774879650ed9899354e25e2176154ec86688bfde86fbd3",
-      "provenance": "unchanged"
+      "bytes": 16075,
+      "sha256": "12d7d0ea1fd0cbdbde5ce40b138ca5a97d6be7e24620ac2cdfdde51d4c4a13da",
+      "provenance": "reviewed release update"
+    },
+    {
+      "path": "frontend/components/overview-activity.tsx",
+      "bytes": 4029,
+      "sha256": "b9b08f3792eb1b995c54fe5daf971768b01b41e71c7fb865ef2c8a482fe2dfed",
+      "provenance": "reviewed release update"
     },
     {
       "path": "frontend/components/playground.tsx",
-      "bytes": 8923,
-      "sha256": "ed85052e47ba32ec2f85a6a987552abf12478ce915f079f169fc3d9886aba220",
-      "provenance": "unchanged"
+      "bytes": 10063,
+      "sha256": "8fcc682e7b2b61a94e2bfd12dc016a86f5902025ee206534eb2d38659b032595",
+      "provenance": "reviewed release update"
     },
     {
       "path": "frontend/components/shell.tsx",
-      "bytes": 3646,
-      "sha256": "801f5b388c0f756a3cab318ee2da6f98f059a1038e71d008185946caccbdf191",
-      "provenance": "unchanged"
+      "bytes": 5113,
+      "sha256": "6345f3b04fd94d4131087abc6f47a7713aecbab24da7bc13b92805e6b70dbe79",
+      "provenance": "reviewed release update"
     },
     {
       "path": "frontend/components/studio-observations.tsx",
-      "bytes": 3218,
-      "sha256": "4e7e3d008781f0328f69ce86116380528e7a84666833f3c64b2d2abcf29e8e3f",
-      "provenance": "unchanged"
+      "bytes": 3246,
+      "sha256": "cb378b2552bbfe5b92578231c9768664cc0fa41b3fb1fe0578b2afe0d5cd9c3f",
+      "provenance": "reviewed release update"
     },
     {
       "path": "frontend/components/studio-section.tsx",
-      "bytes": 13024,
-      "sha256": "89502194d1faa01cb8696153bdb3d658ef5e4316fbb147c21fd55d71706c3576",
-      "provenance": "unchanged"
+      "bytes": 14680,
+      "sha256": "807890814b6812399f5e1daac0a77038d869449adeff4b2980c40bc7629ca195",
+      "provenance": "reviewed release update"
     },
     {
       "path": "frontend/components/ui.tsx",
-      "bytes": 910,
-      "sha256": "72a272d92b6b30c06d1e909c015cea43d6078aecd666053cb65694985cc51f83",
-      "provenance": "unchanged"
+      "bytes": 975,
+      "sha256": "b2f4fe3bb514297638dde3e4be5f74933ae4fffeef8070c39672f2d3415cc486",
+      "provenance": "reviewed release update"
     },
     {
       "path": "frontend/e2e/final-review.spec.ts",
-      "bytes": 9008,
-      "sha256": "4990fb0f30e7b933410256d16325f57fe09647eb239637a9d57878ce96c62971",
-      "provenance": "unchanged"
+      "bytes": 9393,
+      "sha256": "65d95e7937ca198cd6539956978c902f5bcf5387a6f5ae87b8fd4296f180fe73",
+      "provenance": "reviewed release update"
     },
     {
       "path": "frontend/e2e/studio.spec.ts",
-      "bytes": 13662,
-      "sha256": "ab9dbbcde83a8e3047962cb5836d5da74e846c7b967f22d7a28e8f1ea1e52fc6",
-      "provenance": "unchanged"
+      "bytes": 14740,
+      "sha256": "f6b2a5c017a460b88b0b5739d6fc2429a1f2fdfa8c677015fce8b41e9c4d57a0",
+      "provenance": "reviewed release update"
     },
     {
       "path": "frontend/eslint.config.mjs",
@@ -1695,15 +1725,15 @@
     },
     {
       "path": "frontend/lib/runtime-config.ts",
-      "bytes": 1432,
-      "sha256": "5055b64cc74851cab8e5dc60de18088a21e07fee1c74dec35926690fdb9b7749",
-      "provenance": "unchanged"
+      "bytes": 1847,
+      "sha256": "bc7fe54c87f93dc487e4551d5636f2e40d276124ec715f490167e72371124ff3",
+      "provenance": "reviewed release update"
     },
     {
       "path": "frontend/lib/server.ts",
-      "bytes": 3039,
-      "sha256": "931a699dab7f4fb605f74b5eb7955e9a36ecc9f4ae5c47fc6a5c0cc0af7148e9",
-      "provenance": "unchanged"
+      "bytes": 3787,
+      "sha256": "5693583167ba7c8edc33692fe9bf5743475d2062f93800c4095134d44434b948",
+      "provenance": "reviewed release update"
     },
     {
       "path": "frontend/lib/startup.ts",
@@ -1746,6 +1776,12 @@
       "bytes": 83,
       "sha256": "0626f9397a61cd5e1780a4512d5254e239bc4e05fe15cb34d4ab6e04f1231977",
       "provenance": "unchanged"
+    },
+    {
+      "path": "frontend/tests/gateway.test.ts",
+      "bytes": 3852,
+      "sha256": "34487ee97204a7b904801e06ac9fbae4fc1d8016685e19a58b404d5fa30b62c2",
+      "provenance": "reviewed release update"
     },
     {
       "path": "frontend/tests/journal.test.ts",
@@ -1994,6 +2030,18 @@
       "provenance": "unchanged"
     },
     {
+      "path": "scripts/hosted_smoke.py",
+      "bytes": 14530,
+      "sha256": "292530f4c64deb9727c4240a58dede10d1d22d1d415a56e00fdcca1e00472aaa",
+      "provenance": "reviewed release update"
+    },
+    {
+      "path": "scripts/ngrok-traffic-policy.yaml",
+      "bytes": 2023,
+      "sha256": "3458f619ee2e1ea993f5eb5933ad06322eaa1d606aaa6841b82bf19c13441aad",
+      "provenance": "reviewed release update"
+    },
+    {
       "path": "scripts/release_integrity.py",
       "bytes": 1867,
       "sha256": "2bc823871ea5ce983d45bd54e9ce810f06b8d74554eb41389d1ae0775585349d",
@@ -2007,9 +2055,9 @@
     },
     {
       "path": "scripts/studio.ps1",
-      "bytes": 2073,
-      "sha256": "68d03a013d2c57622c9a3a9c663b17aecfa95688bba153f0e2104bb062f5ac6c",
-      "provenance": "unchanged"
+      "bytes": 2885,
+      "sha256": "505fb3d0fd2bde0576b17882b7d14168182c2e586f099007d426537d652fa4fb",
+      "provenance": "reviewed release update"
     },
     {
       "path": "uv.lock",
@@ -2345,5 +2393,6 @@
     "artifacts/phase5a/preflight-v1/development-strong-retry.jsonl": "artifacts/phase5a/preflight-v1/development-strong-retry.public.jsonl"
   },
   "validation_scope": "Public CI deselects the historical Phase 2C replay that requires private outcome bytes.",
-  "manifest_note": "The manifest lists all other exported files and excludes its own digest."
+  "manifest_note": "The manifest lists all other exported files and excludes its own digest.",
+  "frontend_deployment_id": "2eAPPXreq91Yype2NeDFsXjsfNMk"
 }

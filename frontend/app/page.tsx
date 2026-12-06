@@ -1,32 +1,68 @@
 import Link from 'next/link'
-import { ArrowUpRight, Cpu, GitBranch, ShieldCheck, Sigma } from 'lucide-react'
+import { Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Braces, ChartNoAxesCombined, Cpu, GitBranch, Layers3, ShieldCheck, Workflow } from 'lucide-react'
 import { Brand } from '@/components/brand'
-export default function Landing() {
-  return <main className="landing">
-    <header className="public-nav"><Brand/><nav aria-label="Public navigation"><a href="#architecture">Architecture</a><a href="#evaluation">Evaluation</a><Link className="button primary" href="/studio">Launch Studio <ArrowUpRight size={16}/></Link></nav></header>
-    <section className="hero wrap"><div><div className="eyebrow"><span className="dot"/> SpectoV 2026 · AI Track</div>
-      <h1>Adaptive inference.<br/><em>Visible decisions.</em></h1>
-      <p>NeuroRoute chooses computational components under a task budget and builds an inspectable execution graph. When verification finds a problem, the engine can revise the graph or withhold the answer.</p>
-      <div className="actions"><Link className="button primary" href="/studio">Launch Studio <ArrowUpRight size={18}/></Link><a className="button" href="#evaluation">See evaluation</a></div>
-    </div><div className="hero-diagram" aria-label="Illustrative architecture diagram">
-      <div className="diagram-title"><GitBranch size={18}/> Adaptive execution <span>Architecture</span></div>
-      <div className="diagram-node">Task + budget</div><div className="diagram-line"/>
-      <div className="diagram-node selected">Capability router</div><div className="diagram-line"/>
-      <div className="diagram-branches"><div>SymPy</div><div>Qwen</div><div>MiniLM</div></div><div className="diagram-line"/>
-      <div className="diagram-node">Verification and bounded escalation</div>
-    </div></section>
-    <section id="architecture" className="wrap public-section"><div className="eyebrow">Architecture</div><h2>A computational path for each task</h2><p>A fixed pipeline assigns every task to the same model. NeuroRoute uses capabilities, resource observations and budget feasibility to select components and connect their typed inputs and outputs.</p>
-      <div className="component-grid">
-        <article className="panel"><Sigma/><h3>Symbolic computation</h3><p>SymPy performs bounded arithmetic and algebra operations.</p></article>
-        <article className="panel"><Cpu/><h3>Local inference</h3><p>Qwen 1.5B and 7B generate text. MiniLM embeds queries and workspace evidence for retrieval.</p></article>
-        <article className="panel"><ShieldCheck/><h3>Verification and escalation</h3><p>Exact checks, structure and citation evidence inform acceptance, a bounded revision, or abstention.</p></article>
+import recorded from '../../artifacts/phase5a/results-v1/summary.json'
+
+const requirements = [
+  {title:'Computational components', icon:Cpu, text:'Two Qwen 2.5 sizes, bounded SymPy, MiniLM retrieval and a CPU NLI verifier.'},
+  {title:'Dynamic routing', icon:Workflow, text:'Choose a typed graph from task capabilities, provider residency and a resource budget. Compare the authorized learned policy.'},
+  {title:'Verification and uncertainty', icon:ShieldCheck, text:'Inspect exact, structural, citation and NLI findings. Route scores estimate candidate success. Calibrated answer confidence is unavailable.'},
+  {title:'Compute and latency', icon:Activity, text:'Separate model loading, generation, verification, token usage and host telemetry.'},
+  {title:'Bounded escalation', icon:GitBranch, text:'Follow symbolic correction, larger-model retries and additional retrieval across graph revisions.'},
+  {title:'Held-out evaluation', icon:ChartNoAxesCombined, text:'Compare five policies, with paired uncertainty and the original performance targets.'},
+]
+
+function RoutingIllustration() {
+  return <figure className="route-figure" aria-label="Illustrative architecture diagram">
+    <figcaption><span><Workflow size={17}/> Computational graph</span><span>Architecture illustration</span></figcaption>
+    <div className="route-map">
+      <div className="route-node route-input"><Braces size={18}/><span>Task + budget</span></div>
+      <div className="route-wire"><i/></div>
+      <div className="route-node route-router"><GitBranch size={18}/><span>Capability router</span></div>
+      <div className="route-split"><i/><i/><i/></div>
+      <div className="route-engines">
+        <div className="route-node"><Braces size={16}/><span>SymPy</span><small>Exact computation</small></div>
+        <div className="route-node"><Cpu size={16}/><span>Qwen</span><small>Local inference</small></div>
+        <div className="route-node"><Layers3 size={16}/><span>MiniLM</span><small>Evidence retrieval</small></div>
       </div>
+      <div className="route-split route-merge"><i/><i/><i/></div>
+      <div className="route-node route-result"><ShieldCheck size={17}/><span>Verify or revise</span></div>
+    </div>
+    <div className="route-caption"><span>Typed inputs</span><ArrowRight size={14}/><span>Measured execution</span><ArrowRight size={14}/><span>Auditable outcome</span></div>
+  </figure>
+}
+
+export default function Landing() {
+  const capability = recorded.policies.C
+  const baseline = recorded.policies.B
+  const reduction = (100 * recorded.comparisons.C_vs_B.effects.latency_reduction).toFixed(1)
+  return <main className="landing public-home">
+    <header className="public-nav"><Brand/><nav aria-label="Public navigation"><a href="#architecture">Architecture</a><Link href="/evaluation">Evaluation</Link><Link className="button primary" href="/studio">Launch Studio <ArrowUpRight size={16}/></Link></nav></header>
+    <section className="hero wrap">
+      <div className="hero-copy">
+        <div className="eyebrow"><span className="dot"/> Computational orchestration · SNH-AI-02</div>
+        <h1>Adaptive inference.<br/><em>Visible decisions.</em></h1>
+        <p>Route each task through models, retrieval and exact computation. Inspect what ran, why it was selected, and how verification changed the outcome.</p>
+        <div className="actions"><Link className="button primary" href="/studio">Launch Studio <ArrowUpRight size={17}/></Link><Link className="button" href="/evaluation">Explore recorded results <ArrowRight size={16}/></Link></div>
+      </div>
+      <RoutingIllustration/>
     </section>
-    <section id="evaluation" className="wrap public-section"><div className="eyebrow">Phase 5A · 30 held-out tasks per policy</div><h2>Observed gains and limits</h2>
-      <div className="component-grid"><article className="panel"><strong>19/30</strong><h3>Capability routing</h3><p>11.18 s observed mean latency and zero Qwen 7B calls.</p></article><article className="panel"><strong>18/30</strong><h3>Fixed Qwen 7B</h3><p>12.88 s observed mean latency.</p></article><article className="panel"><strong>5/30</strong><h3>Capability with verification</h3><p>Five correct answers and 25 abstentions.</p></article></div>
-      <p>Statistical superiority was not established. The complete verified system missed the original joint performance target. R6 performance acceptance remains open.</p>
-      <p>Five accepted correct answers describe a small subset of tasks. The evaluation used six task families and one laptop, which limits generalization.</p>
+    <div className="architecture-strip"><div className="wrap">
+      <span><GitBranch size={18}/> Typed execution graphs</span><span><ShieldCheck size={18}/> Bounded verification</span><span><Activity size={18}/> Replayable execution journal</span>
+    </div></div>
+    <section id="architecture" className="wrap public-section editorial-section">
+      <header><div className="eyebrow">The architecture</div><h2>From a task to an auditable result.</h2><p>The router chooses feasible components. The compiler connects typed inputs and outputs. The journal records each attempt and any verification-driven revision.</p></header>
+      <div className="requirement-grid">{requirements.map(({title,icon:Icon,text})=><article key={title}><Icon size={21}/><h3>{title}</h3><p>{text}</p></article>)}</div>
     </section>
-    <footer className="wrap public-footer"><Brand/><span>Adaptive inference orchestration · SNH-AI-02</span></footer>
+    <section id="evaluation" className="public-section evidence-band"><div className="wrap editorial-section">
+      <header><div className="eyebrow">Recorded Phase 5A · 30 held-out tasks per policy</div><h2>What the evaluation measured.</h2><p>Capability routing compared with fixed Qwen 7B. Statistical superiority was not established.</p></header>
+      <div className="public-metrics">
+        <div><span>Correct submissions</span><strong>{capability.overall_correct}/{capability.submitted}</strong><p>Fixed Qwen 7B scored {baseline.overall_correct}/{baseline.submitted}.</p></div>
+        <div><span>Mean latency reduction</span><strong>{reduction}% <ArrowDownRight size={21}/></strong><p>{(capability.all_submission_latency_ms.mean/1000).toFixed(2)} s versus {(baseline.all_submission_latency_ms.mean/1000).toFixed(2)} s.</p></div>
+        <div><span>Strong-model calls</span><strong>{capability.strong_calls}</strong><p>Fixed Qwen 7B dispatched {baseline.strong_calls}.</p></div>
+      </div>
+      <div className="evidence-footer"><p>The verified policies missed the original joint target. R6 performance acceptance remains open.</p><Link className="button evidence-link" href="/evaluation">View all five policies and intervals <ArrowUpRight size={16}/></Link></div>
+    </div></section>
+    <footer className="wrap public-footer"><Brand/><span>SpectoV 2026 · AI Track</span></footer>
   </main>
 }
