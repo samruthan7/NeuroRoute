@@ -51,3 +51,55 @@ def test_write_quota_has_owner_and_global_bounds_and_resets(monkeypatch):
     assert limiter.retry_after(third) == 58
     now = 60
     assert limiter.retry_after(third) is None
+
+
+def test_dockerfile_copies_all_runtime_ml_and_benchmark_modules():
+    import ast
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[3]
+    visited: set[Path] = set()
+    queue = list((root / "backend" / "app").rglob("*.py"))
+    needed: set[str] = set()
+
+    while queue:
+        path = queue.pop()
+        if path in visited or not path.exists():
+            continue
+        visited.add(path)
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            mods: list[str] = []
+            if isinstance(node, ast.Import):
+                mods = [alias.name for alias in node.names]
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                mods = [node.module]
+                mods.extend(f"{node.module}.{alias.name}" for alias in node.names)
+            for mod in mods:
+                if mod.startswith(("ml.", "benchmarks.", "backend.")):
+                    rel_py = Path(*mod.split(".")).with_suffix(".py")
+                    rel_pkg = Path(*mod.split(".")) / "__init__.py"
+                    for cand in (rel_py, rel_pkg):
+                        full = root / cand
+                        if full.exists():
+                            needed.add(cand.as_posix())
+                            queue.append(full)
+
+    dockerfile = (root / "backend" / "Dockerfile").read_text(encoding="utf-8")
+    final_stage = dockerfile.split("FROM python:3.12.14-slim")[-1]
+    copied_sources: set[str] = set()
+    for line in final_stage.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("COPY ") and "--from=" not in stripped:
+            parts = stripped.split()[1:-1]
+            copied_sources.update(parts)
+
+    missing = sorted(
+        mod
+        for mod in needed
+        if not mod.startswith("backend/") and mod not in copied_sources
+    )
+    assert missing == [], f"Missing runtime modules in backend/Dockerfile: {missing}"
+    assert "ca-certificates" in final_stage
+    assert "backend.app.main" in final_stage
+    assert "backend.app.agent" in final_stage
