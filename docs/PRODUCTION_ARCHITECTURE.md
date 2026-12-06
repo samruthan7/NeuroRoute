@@ -109,3 +109,11 @@ flowchart LR
   E --> H[Owner-approved aggregate publication]
   G --> H
 ```
+
+## Public recorded Studio
+
+Anonymous Studio launches redirect to a static recorded workspace. Replay position, scenario selection and budget controls exist only in browser memory. The workspace issues no owner credentials and submits no execution requests. Visitors share immutable public evidence and maintain independent playback state. The existing owner-authenticated Studio remains the live path.
+
+The release projection selects five synthetic development cases from the checksummed Phase 4 paired journal. It includes typed node ports, event order, selected outcomes and measured fields, and omits owner IDs, document identifiers, vectors and raw private journals. Predictive estimates are labeled separately from measurements. The budget tool screens recorded candidates without invoking a provider. The Phase 5A aggregate remains byte-for-byte unchanged.
+
+The optional public readiness endpoint is read-only and uses a dedicated server-only status token. Leaving it unset keeps the recorded demo independent of backend availability. Live guest work requires an approved inference host, expiring owner credentials, durable per-owner and global admission limits, and tested cleanup and RLS isolation. The public recorded build does not enable anonymous live jobs.

@@ -35,3 +35,31 @@ In Studio open **Execution Playground**. For adaptive graphs select **Capability
 ## Windows-native and recorded fallback
 
 Prepare the same judge inputs in an authorized isolated local workspace. Use the Windows-native commands in [Deployment](DEPLOYMENT_GUIDE.md#windows-native-startup) and [Public quickstart](PUBLIC_QUICKSTART.md). Run backend and Studio in separate terminals and use the launcher health check from the repository root. Open http://localhost:3000. If the authorized database, providers or judge identity are unavailable, open public Recorded Evaluation or the local copy of the Phase 5A report and show the Phase 4 report alongside it. Label screenshots and earlier runs as recorded. Keep token entry, private paths and owner history out of the recording.
+
+## Public video walkthrough
+
+| Time | Show |
+| --- | --- |
+| 0:00–0:20 | Click Launch Studio in a fresh browser. Point to the Recorded mode label and the service availability indicator. |
+| 0:20–0:55 | Choose Symbolic correction. Step from the original graph to revision 1, inspect a node and show the exact final answer. |
+| 0:55–1:25 | Open the learned and capability examples. Change the constraint screen and explain the distinction between recorded predictions and measured attempts. |
+| 1:25–1:50 | Replay the stronger-model retry and evidence retry. Inspect the verification reason and the abstention, then download a structured report. |
+| 1:50–2:20 | Open the comparison arena. Show all five policies and paired uncertainty. State that the full verified pipeline missed the original performance target. |
+
+Use the private Studio only for the separate live demonstration after availability is verified.
+
+Start FastAPI, Ollama and the Studio as described in the README. Sign in with a development workspace token. Open the Playground and choose an illustrative example.
+
+The Studio sidebar groups authoring and history under Workspace, and graph analysis under Inspect. On mobile, open the navigation drawer from the top bar. Use the execution tabs to move among Graph, Routing, Verification, Escalation and Resources while retaining the current execution. **Open in Playground** keeps the selected journal and outcome alongside the task composer.
+
+| Demonstration | Studio interaction |
+| --- | --- |
+| Direct symbolic and verified arithmetic | Choose Direct symbolic computation or Exact verification. Compile, execute and inspect the calculation node and outcome. |
+| Small and strong models | Run the two fixed examples serially and open the direct component result and attempt telemetry. |
+| Symbolic-assisted and multibranch graphs | Use Symbolic-assisted explanation or Parallel calculations and inspect the declared dependencies. |
+| Evidence retrieval | In Evidence, ingest an illustrative source such as “Pine observatory memo” with “The observatory maintenance code is LARK-72.” Choose it under Evidence and retry budgets in Playground. Inspect the retrieval node for the quoted excerpt and similarity when recorded. |
+| Automatic escalation | Try Arithmetic escalation candidate and open Escalation Timeline. For a document query, reserve some output tokens for retrieval retry under a verified graph policy. Escalation depends on findings and budget. |
+| Budget rejection | Try Budget rejection. A 0.1-second cap can exhaust admission time. Inspect any backend reason or terminal outcome. |
+| Cancellation | Run Cancellation practice and select Cancel execution while the graph is active. Verify the durable cancelled state in Graph Studio and History. |
+
+Live examples use development inputs. Provider availability, model residency and generated output affect each run. A task can finish before cancellation or pass verification without revision. Open `/evaluation` for the public recorded comparison and development revision summaries. The authenticated Benchmark Laboratory includes additional owner-scoped evidence.

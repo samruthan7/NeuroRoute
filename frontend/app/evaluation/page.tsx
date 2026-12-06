@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { Brand } from '@/components/brand'
+import { PipelineArena } from '@/components/pipeline-arena'
 import summary from '../../../artifacts/phase5a/results-v1/summary.json'
 
 const labels = {
@@ -33,6 +34,12 @@ export default function Evaluation() {
         <h1>Five policies, one held-out comparison</h1>
         <p>Each policy ran on the same 30 tasks across six families. The recorded results are available without a workspace session.</p>
       </div>
+      <PipelineArena policies={keys.map(id=>{
+        const row = summary.policies[id]
+        return {id,label:labels[id],accuracy:row.overall_accuracy,coverage:row.answer_coverage,
+          latencyMs:row.all_submission_latency_ms.mean,abstained:'abstained' in row.statuses?row.statuses.abstained:0,
+          strongCalls:row.strong_calls,inputTokens:row.input_tokens.total,outputTokens:row.output_tokens.total}
+      })}/>
       <section className="evaluation-figures" aria-label="Primary measurements">
         <figure className="panel"><figcaption><h2>Overall accuracy</h2><p>Correct answers among all submissions.</p></figcaption>
           <ul className="distribution">{keys.map(key=><li key={key}><span>{key} · {labels[key]}</span><strong>{percent(summary.policies[key].overall_accuracy)}</strong><progress aria-label={labels[key]} max={1} value={summary.policies[key].overall_accuracy}/></li>)}</ul>
@@ -47,14 +54,16 @@ export default function Evaluation() {
         <p className="mobile-scroll-note">Scroll the table horizontally for all metrics.</p>
         <div className="table-scroll" tabIndex={0} role="region" aria-label="Scrollable primary policy outcomes">
           <table aria-describedby="primary-method">
-            <thead><tr>{['Policy','Correct','Coverage','Abstained','Mean','Median','P95','7B calls'].map((label)=><th key={label} scope="col">{label}</th>)}</tr></thead>
+            <thead><tr>{['Policy','Correct','Coverage','Abstained','Mean','Median','P95','7B calls','Observed input tokens','Observed output tokens'].map((label)=><th key={label} scope="col">{label}</th>)}</tr></thead>
             <tbody>{keys.map((key) => {
               const policy = summary.policies[key]
               return <tr key={key}><th scope="row">{key} · {labels[key]}</th>
                 <td>{policy.overall_correct}/{policy.submitted} ({percent(policy.overall_accuracy)})</td>
                 <td>{percent(policy.answer_coverage)}</td><td>{'abstained' in policy.statuses ? policy.statuses.abstained : 0}</td>
                 <td>{seconds(policy.all_submission_latency_ms.mean)}</td><td>{seconds(policy.all_submission_latency_ms.median)}</td>
-                <td>{seconds(policy.all_submission_latency_ms.p95)}</td><td>{policy.strong_calls}</td></tr>
+                <td>{seconds(policy.all_submission_latency_ms.p95)}</td><td>{policy.strong_calls}</td>
+                <td>{policy.input_tokens.total} ({policy.input_tokens.observed} measurements)</td>
+                <td>{policy.output_tokens.total} ({policy.output_tokens.observed} measurements)</td></tr>
             })}</tbody>
           </table>
         </div>

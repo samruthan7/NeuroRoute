@@ -222,6 +222,11 @@ textarea {resize:vertical}
 .source-list li svg {color:var(--accent);flex:none;margin-top:.16rem}
 .source-list li div {display:grid;gap:.2rem}
 .source-list code {color:var(--muted)}
+.guided-requirements {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:1rem}
+.recorded-canvas .flow {background:#1c2520;color-scheme:dark;--card:#1e3026;--text:#f3f8ef;--muted:#c0cec1;--line:#4a5d4f;--accent:#b7f39c;--graph-wire:#a4b7a5}
+.recorded-canvas .flow .badge {color:#e1efdc}
+.replay-controls {flex-wrap:wrap}
+.replay-events {max-height:21rem;overflow:auto}
 
 @media(max-width:1050px) {
   .dashboard-split,.graph-results {grid-template-columns:1fr}

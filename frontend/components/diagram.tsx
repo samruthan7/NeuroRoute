@@ -6,6 +6,7 @@ import '@xyflow/react/dist/style.css'
 import { layout } from '@/lib/journal'
 import type { Graph, JournalEvent } from '@/lib/contracts'
 import { Details, Label } from './ui'
+type NodeStates = ReadonlyMap<string,Pick<JournalEvent,'kind'|'payload'>>
 
 const compactQuery = '(max-width: 700px)'
 const isCompact = () => window.matchMedia(compactQuery).matches
@@ -24,7 +25,7 @@ function GraphControls() {
   </Controls>
 }
 
-function DiagramRevision({definition,states}: {definition:Graph;states:Map<string,JournalEvent>}) {
+function DiagramRevision({definition,states}: {definition:Graph;states:NodeStates}) {
   const [selected,setSelected] = useState('')
   const compact = useSyncExternalStore(subscribeCompact,isCompact,()=>false)
   const items = useMemo(()=>layout(definition),[definition])
@@ -59,6 +60,6 @@ function DiagramRevision({definition,states}: {definition:Graph;states:Map<strin
   </div>
 }
 
-export default function Diagram(props: {definition:Graph;states:Map<string,JournalEvent>}) {
+export default function Diagram(props: {definition:Graph;states:NodeStates}) {
   return <DiagramRevision key={props.definition.id+':'+props.definition.revision} {...props}/>
 }

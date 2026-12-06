@@ -43,7 +43,7 @@ export default function Landing() {
         <div className="eyebrow"><span className="dot"/> Computational orchestration · SNH-AI-02</div>
         <h1>Adaptive inference.<br/><em>Visible decisions.</em></h1>
         <p>Route each task through models, retrieval and exact computation. Inspect what ran, why it was selected, and how verification changed the outcome.</p>
-        <div className="actions"><Link className="button primary" href="/studio">Launch Studio <ArrowUpRight size={17}/></Link><Link className="button" href="/evaluation">Explore recorded results <ArrowRight size={16}/></Link></div>
+        <div className="actions"><Link className="button primary" href="/studio">Launch Studio <ArrowUpRight size={17}/></Link><Link className="button" href="/replay#guided-demo">Guided Demo <ArrowRight size={16}/></Link></div>
       </div>
       <RoutingIllustration/>
     </section>

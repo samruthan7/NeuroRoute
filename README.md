@@ -1,5 +1,11 @@
 # NeuroRoute
 
+**Public demo build.** Launch Studio to open the recorded workspace without a token. It plays five genuine Phase 4 development journals with graph revisions, candidate estimates, budget screening, measured attempts and downloadable JSON reports. The frozen five-policy evaluation is available separately. Private workspaces retain owner-token authentication for live execution. The recorded workspace has no public inference or document writes.
+
+The release candidate includes `/replay`, `/requirements` and the `/evaluation` comparison arena. See the [demo walkthrough](docs/DEMO_GUIDE.md) and [hosting boundary](docs/PRODUCTION_ARCHITECTURE.md#public-recorded-studio).
+
+**Adaptive inference with visible decisions.** NeuroRoute compiles tasks into typed computational graphs and chooses among locally running language, retrieval and symbolic components. It records why a route was chosen, how it executed, and whether an eligible correction improved the answer.
+
 NeuroRoute is an adaptive inference orchestration engine for SpectoV National Hackathon 2026, AI Track SNH-AI-02. It compiles requests into typed graphs, selects feasible components under a resource budget and exposes routing, execution, verification and revision decisions.
 
 The public landing page and recorded benchmark are available on Vercel. Hosted workspace sign-in returned HTTP 503 during release verification, so authenticated inference remains pending. [Live frontend](https://neuro-route-orpin.vercel.app) · [Recorded Evaluation](https://neuro-route-orpin.vercel.app/evaluation)
