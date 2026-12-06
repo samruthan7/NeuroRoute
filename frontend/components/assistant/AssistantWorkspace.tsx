@@ -149,6 +149,11 @@ export function AssistantWorkspace({
       if (saved !== 'light') setTheme(saved)
       if (window.innerWidth < 1024) setSidebarOpen(false)
     })
+    const onResize = () => {
+      if (window.innerWidth < 1024) setSidebarOpen(false)
+    }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
   }, [])
 
   const toggleTheme = () => {
@@ -160,7 +165,7 @@ export function AssistantWorkspace({
 
   useEffect(() => {
     let active = true
-    const retryDelaysMs = [4000, 8000]
+    const retryDelaysMs = [4000, 8000, 12000, 15000]
     ;(async () => {
       for (let attempt = 0; attempt <= retryDelaysMs.length; attempt += 1) {
         if (!active) return

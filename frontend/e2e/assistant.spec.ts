@@ -115,7 +115,7 @@ test('homepage opens directly into assistant and streams execution transparency 
 
   await page.getByLabel('Ask NeuroRoute').fill('Calculate 17 * 13')
   await page.getByRole('button', { name: 'Send' }).click()
-  await expect(page.getByText('Exact answer: 221')).toBeVisible()
+  await expect(page.getByText('Exact answer: 221', { exact: true })).toBeVisible()
 
   await page.getByRole('button', { name: 'Inspector', exact: true }).click()
   await expect(page.getByText('Execution Inspector')).toBeVisible()
