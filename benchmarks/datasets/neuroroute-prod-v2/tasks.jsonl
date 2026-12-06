@@ -1,0 +1,12 @@
+{"id":"v2-01","category":"general_qa","difficulty":"easy","prompt":"What is the purpose of PostgreSQL row-level security in multi-tenant APIs?","expected_keywords":["row","policy","isolation","tenant"]}
+{"id":"v2-02","category":"math_symbolic","difficulty":"easy","prompt":"Calculate 19 * 23 exactly.","expected_exact":"437"}
+{"id":"v2-03","category":"math_symbolic","difficulty":"medium","prompt":"Solve x^2 - 9x + 20 = 0","expected_keywords":["4","5"]}
+{"id":"v2-04","category":"math_symbolic","difficulty":"medium","prompt":"Differentiate 3x^3 + 2x^2 - 5x + 1 with respect to x.","expected_keywords":["9","4","5"]}
+{"id":"v2-05","category":"conversion","difficulty":"easy","prompt":"Convert 100 C to F","expected_keywords":["212"]}
+{"id":"v2-06","category":"conversion","difficulty":"easy","prompt":"Convert 26 miles to km","expected_keywords":["41.84"]}
+{"id":"v2-07","category":"data_analysis","difficulty":"medium","prompt":"Analyze this CSV:\nregion,latency_ms\nus,120\neu,180\nap,240","expected_keywords":["180","3"]}
+{"id":"v2-08","category":"coding","difficulty":"high","prompt":"Write a Python function to detect a cycle in a directed graph using Kahn's topological sort.","expected_keywords":["deque","indegree"]}
+{"id":"v2-09","category":"coding","difficulty":"high","prompt":"Write a Python function implementing binary search on a sorted list and returning the index or -1.","expected_keywords":["def ","mid","return"]}
+{"id":"v2-10","category":"multi_step_reasoning","difficulty":"high","prompt":"Compare token-bucket and sliding-window log rate limiting for distributed inference gateways across memory, burstiness, and consistency.","expected_keywords":["memory","burst","window"]}
+{"id":"v2-11","category":"multi_step_reasoning","difficulty":"high","prompt":"Explain why mixing two different 384-dimensional embedding models in one pgvector cosine index degrades retrieval quality.","expected_keywords":["vector","space","cosine"]}
+{"id":"v2-12","category":"structured_output","difficulty":"medium","prompt":"Return ONLY a valid JSON object with keys 'status' and 'summary' describing HTTP 429 Too Many Requests.","required_fields":["status","summary"]}

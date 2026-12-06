@@ -522,3 +522,81 @@ def test_openai_compat_stream_preserves_numeric_tokens() -> None:
             return "".join(chunks)
 
     assert asyncio.run(_run()) == "x=0, 221"
+
+
+def test_persistent_symbolic_worker_handles_multiple_calls() -> None:
+    from backend.app.adapters.contracts import ExecutionContext
+    from backend.app.adapters.symbolic import Symbolic
+    from backend.app.schemas import RunBudgetV1, SymbolicInput
+
+    sym = Symbolic(persistent=True)
+
+    async def _run() -> None:
+        ctx = ExecutionContext(
+            deadline=asyncio.get_running_loop().time() + 30.0,
+            budget=RunBudgetV1(),
+        )
+        r1 = await sym.execute(
+            SymbolicInput(operation="solve", expression="x**2 - 7*x + 12 = 0"), ctx
+        )
+        assert r1.output is not None
+        assert r1.output.result == ["3", "4"]
+        r2 = await sym.execute(
+            SymbolicInput(operation="arithmetic", expression="17 * 13"), ctx
+        )
+        assert r2.output is not None
+        assert r2.output.result == "221"
+        sym._kill_proc()
+
+    asyncio.run(_run())
+
+
+def test_verification_citation_lexical_overlap_when_nli_disabled() -> None:
+    from backend.app.agent.analyzer import InputAnalyzer
+    from backend.app.agent.contracts import RetrievedCitation
+    from backend.app.agent.verifier import VerificationEngine
+    from backend.app.config import LocalSettings
+
+    settings = LocalSettings(
+        database_url="postgresql://user:pass@localhost:5432/neuroroute",
+        neuroroute_enable_nli=False,
+    )
+
+    async def _run() -> None:
+        async with httpx.AsyncClient() as client:
+            verifier = VerificationEngine(
+                ToolRegistry(settings, client), nli_enabled=False
+            )
+            req = AgentTurnRequest(
+                prompt="What is the Zephyr-9 threshold?",
+                document_ids=(uuid4(),),
+            )
+            assessment = InputAnalyzer().analyze(req)
+            citations = (
+                RetrievedCitation(
+                    document_id=uuid4(),
+                    chunk_id=uuid4(),
+                    source="zephyr_note.txt",
+                    excerpt="The Zephyr-9 thermal threshold is 74.5 Celsius.",
+                    similarity=0.89,
+                    retrieval_method="pgvector_cosine",
+                ),
+            )
+            summary, trigger = await verifier.verify(
+                request=req,
+                assessment=assessment,
+                answer="The Zephyr-9 thermal threshold is 74.5 Celsius.",
+                tool_results=(),
+                citations=citations,
+                route_success_estimate=None,
+                route_estimate_scope="original_qwen_reference_only",
+                deadline=asyncio.get_running_loop().time() + 10.0,
+            )
+            assert trigger is None
+            assert summary.status == "evidence_supported"
+            assert summary.calibrated_answer_confidence is None
+            assert any(
+                f.verifier == "citation-lexical-overlap" for f in summary.findings
+            )
+
+    asyncio.run(_run())

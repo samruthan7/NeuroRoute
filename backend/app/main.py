@@ -72,6 +72,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 app.state.daily_quota = DailyQuotaTracker(
                     per_owner_daily_requests=config.neuroroute_per_guest_daily_requests,
                     global_daily_neurons=config.neuroroute_global_daily_neurons,
+                    database=database,
                 )
                 app.state.inference_semaphore = asyncio.Semaphore(
                     config.neuroroute_max_concurrent_executions

@@ -7,17 +7,19 @@ from uuid import UUID
 
 
 class DailyQuotaTracker:
-    """Process-local UTC-day quota accounting for guest requests and free-tier provider Neurons."""
+    """UTC-day quota accounting backed atomically by PostgreSQL when configured."""
 
     def __init__(
         self,
         *,
         per_owner_daily_requests: int = 40,
         global_daily_neurons: int = 9000,
+        database: object | None = None,
     ) -> None:
         self.day = datetime.now(UTC).date()
         self.per_owner_daily_requests = per_owner_daily_requests
         self.global_daily_neurons = global_daily_neurons
+        self.database = database
         self.owner_requests: dict[UUID, int] = {}
         self.neurons_used = 0
 
@@ -41,6 +43,29 @@ class DailyQuotaTracker:
         self.neurons_used += max(0, estimated_neurons)
         return None
 
+    async def reserve(self, owner: UUID, *, estimated_neurons: int = 120) -> str | None:
+        if self.database is None:
+            return self.check_and_reserve(owner, estimated_neurons=estimated_neurons)
+        today = datetime.now(UTC).date()
+        async with self.database.transaction(owner) as db:  # type: ignore[attr-defined]
+            cur = await db.execute(
+                "SELECT neuroroute.reserve_daily_quota(%s, %s, %s, %s, %s) AS reason",
+                (
+                    owner,
+                    today,
+                    self.per_owner_daily_requests,
+                    self.global_daily_neurons,
+                    max(0, estimated_neurons),
+                ),
+            )
+            row = await cur.fetchone()
+        reason = row["reason"] if row else None
+        if reason is None:
+            self._rollover()
+            self.owner_requests[owner] = self.owner_requests.get(owner, 0) + 1
+            self.neurons_used += max(0, estimated_neurons)
+        return str(reason) if reason is not None else None
+
     def record_usage(self, *, delta_neurons: int) -> None:
         self._rollover()
         self.neurons_used = max(0, self.neurons_used + delta_neurons)
@@ -54,7 +79,30 @@ class DailyQuotaTracker:
             "global_neurons_limit": self.global_daily_neurons,
             "global_neurons_remaining": remaining,
             "per_owner_daily_requests": self.per_owner_daily_requests,
+            "durable": self.database is not None,
         }
+
+    async def async_snapshot(self) -> dict[str, object]:
+        if self.database is None:
+            return self.snapshot()
+        today = datetime.now(UTC).date()
+        try:
+            async with self.database.transaction() as db:  # type: ignore[attr-defined]
+                cur = await db.execute(
+                    "SELECT neurons_used, request_count FROM neuroroute.read_daily_quota_snapshot(%s)",
+                    (today,),
+                )
+                row = await cur.fetchone()
+            if row is not None:
+                self._rollover()
+                self.neurons_used = int(row["neurons_used"] or 0)
+        except Exception as exc:  # noqa: BLE001
+            import logging
+
+            logging.getLogger(__name__).warning(
+                "Durable quota snapshot fallback (%s)", type(exc).__name__
+            )
+        return self.snapshot()
 
 
 class WriteLimit:

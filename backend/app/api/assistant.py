@@ -145,7 +145,7 @@ async def assistant_status(request: Request) -> dict[str, Any]:
             }
             for h in health
         ],
-        "quota": state.daily_quota.snapshot()
+        "quota": await state.daily_quota.async_snapshot()
         if getattr(state, "daily_quota", None) is not None
         else None,
     }
@@ -213,9 +213,7 @@ async def chat_stream(
     if not payload.preview_only and daily_quota is not None:
         est_neurons = 220 if (payload.images or payload.audio) else 120
         if (
-            quota_err := daily_quota.check_and_reserve(
-                owner, estimated_neurons=est_neurons
-            )
+            quota_err := await daily_quota.reserve(owner, estimated_neurons=est_neurons)
         ) is not None:
             raise HTTPException(429, quota_err)
     for doc_id in payload.document_ids:

@@ -86,15 +86,30 @@ def compute(operation: str, expression: str) -> str | list[str]:
     return result
 
 
-def main() -> None:
-    data = json.loads(sys.stdin.read(1024))
+def _handle_line(raw: str) -> str:
+    data = json.loads(raw)
     try:
         response = {"result": compute(data["operation"], data["expression"])}
     except (OverflowError, RecursionError):
         response = {"error": "resource_limit"}
     except (ValueError, SyntaxError, TypeError, sp.PolynomialError):
         response = {"error": "invalid_expression"}
-    print(json.dumps(response))
+    return json.dumps(response)
+
+
+def main() -> None:
+    if "--loop" in sys.argv[1:]:
+        while True:
+            line = sys.stdin.readline(2048)
+            if not line:
+                break
+            stripped = line.strip()
+            if not stripped:
+                continue
+            sys.stdout.write(_handle_line(stripped) + "\n")
+            sys.stdout.flush()
+        return
+    print(_handle_line(sys.stdin.read(1024)))
 
 
 if __name__ == "__main__":

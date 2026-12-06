@@ -31,7 +31,7 @@ class LocalSettings(BaseSettings):
     cloudflare_account_id: str | None = None
     cloudflare_api_token: SecretStr | None = None
     cloudflare_fast_model: str = "@cf/meta/llama-3.1-8b-instruct-fast"
-    cloudflare_strong_model: str = "@cf/qwen/qwen3-30b-a3b-fp8"
+    cloudflare_strong_model: str = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
     cloudflare_vision_model: str = "@cf/meta/llama-3.2-11b-vision-instruct"
     cloudflare_audio_model: str = "@cf/openai/whisper"
     cloudflare_embedding_model: str = "@cf/baai/bge-small-en-v1.5"

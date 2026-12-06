@@ -214,12 +214,38 @@ class VerificationEngine:
                         )
                     )
             else:
+                excerpt_text = " ".join(c.excerpt for c in citations).lower()
+                ans_tokens = {
+                    t
+                    for t in re.findall(r"[a-z0-9.]+", answer.lower())
+                    if len(t) >= 3
+                    and t
+                    not in {
+                        "the",
+                        "and",
+                        "for",
+                        "with",
+                        "that",
+                        "this",
+                        "from",
+                        "are",
+                        "was",
+                    }
+                }
+                exc_tokens = set(re.findall(r"[a-z0-9.]+", excerpt_text))
+                overlap = sorted(ans_tokens & exc_tokens)
+                overlap_ok = len(overlap) >= 2
                 findings.append(
                     VerificationFindingRecord(
-                        verifier="citation-grounding",
-                        status="inconclusive",
-                        reason="citations_attached_nli_unavailable",
+                        verifier="citation-lexical-overlap",
+                        status="verified" if overlap_ok else "inconclusive",
+                        reason=(
+                            "lexical_overlap_supported"
+                            if overlap_ok
+                            else "citations_attached_nli_unavailable"
+                        ),
                         wall_ms=(perf_counter() - started) * 1000,
+                        details={"matched_terms": overlap[:8], "nli_enabled": False},
                     )
                 )
 

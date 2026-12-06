@@ -21,7 +21,7 @@ from backend.app.tools.contracts import ToolHandler, ToolInvocationResult, ToolM
 
 class ToolRegistry:
     def __init__(self, settings: Settings, http_client: httpx.AsyncClient) -> None:
-        self.symbolic = Symbolic()
+        self.symbolic = Symbolic(persistent=True)
         self.metadata: dict[str, ToolMetadata] = {}
         self.handlers: dict[str, ToolHandler] = {}
         schemas = build_tool_schemas()
@@ -33,7 +33,7 @@ class ToolRegistry:
                 description="Exact arithmetic, simplification, polynomial solving, differentiation, and integration in an isolated CPU worker.",
                 category="math",
                 permission="public_safe",
-                timeout_seconds=15.0,
+                timeout_seconds=25.0,
                 available=True,
                 input_schema=schemas["sympy"][0],
                 output_schema=schemas["sympy"][1],
